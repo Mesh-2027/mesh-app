@@ -1,0 +1,67 @@
+import type { Metadata, Viewport } from "next";
+import { Roboto, Roboto_Slab } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+import { getT } from "@/lib/i18n";
+import { currentUser, isAdminEmail } from "@/lib/auth";
+import { Logo } from "@/components/Logo";
+
+const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"], weight: ["400", "500", "700"] });
+const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["latin"], weight: ["400", "700", "800"] });
+
+export const metadata: Metadata = {
+  title: "The Munich Circuit – the healthy pub crawl",
+  description: "Collect stamps at Munich's best studios and run clubs and unlock vouchers from brands you love.",
+};
+
+export const viewport: Viewport = { themeColor: "#a3243b", width: "device-width", initialScale: 1 };
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { lang, t } = await getT();
+  const user = await currentUser();
+  return (
+    <html lang={lang} className={`${roboto.variable} ${robotoSlab.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 backdrop-blur">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
+            <Link href={user ? "/me" : "/"} aria-label="The Munich Circuit">
+              <Logo />
+            </Link>
+            <nav className="flex items-center gap-3 text-sm">
+              {user && isAdminEmail(user.email) && (
+                <Link href="/admin" className="font-medium text-burgundy">
+                  {t.nav.admin}
+                </Link>
+              )}
+              {user ? (
+                <form action="/auth/logout" method="post">
+                  <button className="text-neutral-600 hover:text-ink">{t.nav.logout}</button>
+                </form>
+              ) : (
+                <Link href="/login" className="font-medium">
+                  {t.nav.login}
+                </Link>
+              )}
+              <a
+                href={`/lang?l=${lang === "de" ? "en" : "de"}`}
+                className="rounded-md border border-neutral-300 px-2 py-0.5 text-xs font-bold uppercase"
+              >
+                {lang === "de" ? "EN" : "DE"}
+              </a>
+            </nav>
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
+        <footer className="bg-ink text-sm text-neutral-300">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-6">
+            <span>{t.footer.made}</span>
+            <span className="flex gap-4">
+              <Link href="/impressum">{t.footer.impressum}</Link>
+              <Link href="/datenschutz">{t.footer.privacy}</Link>
+            </span>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

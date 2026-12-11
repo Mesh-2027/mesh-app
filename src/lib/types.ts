@@ -1,0 +1,77 @@
+export type Profile = {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  age_range: string | null;
+  gender: string | null;
+  ref: string | null;
+  lang: string | null;
+  created_at: Date;
+};
+
+export type Studio = {
+  id: string;
+  slug: string;
+  name: string;
+  address: string;
+  district: string;
+  disciplines: string[];
+  website: string;
+  active: boolean;
+};
+
+export type Brand = {
+  id: string;
+  slug: string;
+  name: string;
+  logo: string | null;
+  website: string;
+  show_on_home: boolean;
+  about_de: string;
+  about_en: string;
+};
+
+export type Challenge = {
+  id: string;
+  slug: string;
+  brand_id: string;
+  title_de: string;
+  title_en: string;
+  description_de: string;
+  description_en: string;
+  stamps_required: number;
+  min_spots: number;
+  discipline_minimums: Record<string, number>;
+  voucher_code: string;
+  voucher_text_de: string;
+  voucher_text_en: string;
+  shop_url: string;
+  active: boolean;
+  brand_name?: string;
+  brand_logo?: string | null;
+  brand_about_de?: string;
+  brand_about_en?: string;
+  brand_website?: string;
+};
+
+export type Checkin = {
+  id: string;
+  profile_id: string;
+  studio_id: string;
+  challenge_id: string;
+  day: Date | string;
+  first_time: boolean | null;
+  created_at: Date;
+  studio_name?: string;
+  studio_slug?: string;
+  disciplines?: string[];
+};
+
+export type Enrollment = {
+  profile_id: string;
+  challenge_id: string;
+  joined_at: Date;
+  completed_at: Date | null;
+  voucher_code: string | null;
+};
