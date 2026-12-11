@@ -96,9 +96,10 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
   for finishers), the user's stamp card, and an **"About <brand>" section** where the brand introduces itself
   (brand field "about", DE + EN, edited in admin).
 
-### 8b. Spots tab (bottom navigation)
-- A bottom bar with two tabs, separate from the 3 tabs at the top: **Circuit** (stamp cards; start page when logged out)
-  and **Spots**.
+### 8b. Spots (big round button at the bottom)
+- One **big round button** centred at the bottom (separate from the 3 tabs at the top) switches between the two parts of
+  the app: on the Circuit pages (stamp cards, challenges) it reads **"Spots"** and opens the map; on the Spots pages it
+  reads **"Challenges"** and goes back to the stamp cards (start page when logged out).
 - **Spots** (`/spots`, public): a map (OpenStreetMap via CARTO tiles, no API key) with a pin for every active studio, plus a
   list with photo, district, disciplines and star rating. The address is turned into a map pin automatically when the studio is saved
   (OpenStreetMap geocoder); the admin can correct the coordinates by hand.

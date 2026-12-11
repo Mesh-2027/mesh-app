@@ -2,28 +2,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// App-style bottom bar: "Circuit" (stamp cards / start) and "Spots" (map of all partner studios).
-export function BottomNav({ loggedIn, labels }: { loggedIn: boolean; labels: { home: string; circuit: string; spots: string } }) {
+// One big round button at the bottom that switches between the two worlds of the app:
+// on the Circuit (stamp cards, challenges) it leads to "Spots"; on Spots it leads back to "Challenges".
+export function BottomNav({ loggedIn, labels }: { loggedIn: boolean; labels: { spots: string; challenges: string } }) {
   const path = usePathname();
   if (path.startsWith("/admin")) return null;
-  const items = [
-    { href: loggedIn ? "/me" : "/", label: loggedIn ? labels.circuit : labels.home, icon: "card", active: path === "/" || path.startsWith("/me") || path.startsWith("/challenges") || path.startsWith("/voucher") },
-    { href: "/spots", label: labels.spots, icon: "pin", active: path.startsWith("/spots") },
-  ];
+  const onSpots = path.startsWith("/spots");
+  const href = onSpots ? (loggedIn ? "/me" : "/") : "/spots";
+  const label = onSpots ? labels.challenges : labels.spots;
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-3xl grid-cols-2">
-        {items.map((it) => (
-          <Link key={it.href} href={it.href} className={`flex flex-col items-center gap-0.5 py-2.5 text-xs font-semibold ${it.active ? "text-burgundy" : "text-neutral-500"}`}>
-            {it.icon === "card" ? (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18" /></svg>
-            ) : (
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-            )}
-            {it.label}
-          </Link>
-        ))}
-      </div>
-    </nav>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center pb-[calc(env(safe-area-inset-bottom)+14px)]">
+      <Link
+        href={href}
+        aria-label={label}
+        className="pointer-events-auto flex h-[84px] w-[84px] flex-col items-center justify-center gap-0.5 rounded-full border-4 border-white bg-burgundy text-white shadow-[0_6px_20px_rgba(0,0,0,0.3)] transition active:scale-95"
+      >
+        {onSpots ? (
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18" /></svg>
+        ) : (
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+        )}
+        <span className="text-[11px] font-bold">{label}</span>
+      </Link>
+    </div>
   );
 }

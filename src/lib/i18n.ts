@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 export type Lang = "de" | "en";
 
 const de = {
-  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Mein Circuit", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots" },
+  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Mein Circuit", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     title: "Partner-Spots",
     lead: "Alle Studios und Run Clubs im Circuit. Tippe auf einen Spot für Details und Bewertungen.",
@@ -169,7 +169,7 @@ const de = {
 type Dict = typeof de;
 
 const en: Dict = {
-  nav: { login: "Log in", logout: "Log out", myCircuit: "My Circuit", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots" },
+  nav: { login: "Log in", logout: "Log out", myCircuit: "My Circuit", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     title: "Partner spots",
     lead: "All studios and run clubs in the Circuit. Tap a spot for details and reviews.",

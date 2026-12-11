@@ -52,8 +52,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
-        <footer className="bg-ink pb-16 text-sm text-neutral-300">
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-24">{children}</main>
+        <footer className="bg-ink pb-24 text-sm text-neutral-300">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-6">
             <span>{t.footer.made}</span>
             <span className="flex gap-4">
