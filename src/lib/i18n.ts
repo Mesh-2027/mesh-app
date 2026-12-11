@@ -104,6 +104,7 @@ const de = {
   checkin: {
     title: "Check-in",
     countsFor: "Dieser Stempel zählt für",
+    whichClass: "Welchen Kurs hast du heute gemacht?",
     change: "Andere Challenge wählen",
     pick: "Für welche Challenge zählt dieser Stempel?",
     firstTime: "Bist du zum ersten Mal hier?",
@@ -117,7 +118,7 @@ const de = {
     unknown: "Diesen Spot kennen wir nicht.",
     loginFirst: "Bitte melde dich an, um deinen Stempel zu holen.",
     back: "Zu meinem Circuit",
-    pickError: "Bitte wähle eine Challenge und beantworte die Frage.",
+    pickError: "Bitte beantworte alle Fragen.",
   },
   voucher: {
     unlocked: "Gutschein freigeschaltet!",
@@ -133,7 +134,9 @@ const de = {
   },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Laufen", strength: "Kraft", boxing: "Boxen", cycling: "Cycling",
-    bouldering: "Bouldern", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Tanz", swimming: "Schwimmen", other: "Sonstiges",
+    bouldering: "Bouldern", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Tanz", swimming: "Schwimmen",
+    reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
+    other: "Sonstiges",
   } as Record<string, string>,
   footer: { impressum: "Impressum", privacy: "Datenschutz", made: "Ein Projekt von Mesh" },
 };
@@ -241,6 +244,7 @@ const en: Dict = {
   checkin: {
     title: "Check-in",
     countsFor: "This stamp counts toward",
+    whichClass: "Which class did you take today?",
     change: "Pick another challenge",
     pick: "Which challenge should this stamp count toward?",
     firstTime: "Is this your first time here?",
@@ -254,7 +258,7 @@ const en: Dict = {
     unknown: "We don't know this spot.",
     loginFirst: "Please sign up or log in to get your stamp.",
     back: "To my Circuit",
-    pickError: "Please pick a challenge and answer the question.",
+    pickError: "Please answer all questions.",
   },
   voucher: {
     unlocked: "Voucher unlocked!",
@@ -270,7 +274,9 @@ const en: Dict = {
   },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Running", strength: "Strength", boxing: "Boxing", cycling: "Cycling",
-    bouldering: "Bouldering", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Dance", swimming: "Swimming", other: "Other",
+    bouldering: "Bouldering", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Dance", swimming: "Swimming",
+    reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
+    other: "Other",
   },
   footer: { impressum: "Imprint", privacy: "Privacy", made: "A Mesh project" },
 };

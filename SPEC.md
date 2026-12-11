@@ -30,6 +30,9 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 - Not logged in: go to sign-up/login, then come back to the check-in.
 - Logged in: the user picks **which of their joined challenges** the stamp counts toward (can join a challenge right there if none).
 - **Max 1 stamp per studio per user per day** (Europe/Berlin calendar day).
+- If the studio has **several disciplines** (e.g. Pilates, Reformer, Strength, Hyrox, Breathwork, Soundbath), the user also
+  picks **which class they took**; that class decides which discipline minimum the stamp counts toward. Studios with one
+  discipline skip this question.
 - Every stamp / check-in button is labelled **"Stempel holen"** (EN "Get stamp").
 - One-tap question at check-in: **"First time here?"** yes / no (stored with the check-in).
 - After the stamp: show the updated stamp card; if the challenge is now complete, go to the voucher screen.
@@ -55,8 +58,9 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 ### 4. Challenges
 - A user can join several challenges at once; each stamp counts toward exactly one.
 - Completion rule per challenge: **6 stamps**, **at least 3 different spots**, plus brand-defined **discipline minimums**
-  (e.g. ≥2 Pilates). Studios carry discipline tags (pilates, yoga, running, strength, boxing, cycling, bouldering, hyrox, …).
-  A stamp counts toward a discipline minimum if the studio has that tag.
+  (e.g. ≥2 Pilates). Studios carry any number of discipline tags (pilates, reformer, yoga, running, strength, boxing,
+  cycling, bouldering, hyrox, breathwork, soundbath, …). A stamp counts toward a discipline minimum if the class picked at
+  check-in (or the studio's only discipline) matches.
 - No tiers. Stamps beyond 6 are allowed until the rules are met (the card shows what is still missing).
 
 ### 5. Look & language

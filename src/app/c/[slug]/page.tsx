@@ -90,6 +90,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
       {header}
       <form action={checkinAction} className="space-y-6">
         <input type="hidden" name="studio" value={slug} />
+        {preset && <input type="hidden" name="for" value={preset.challenge.slug} />}
         {preset ? (
           <div className="card border-burgundy">
             <input type="hidden" name="challenge_id" value={preset.challenge.id} />
@@ -117,6 +118,19 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             ))}
           </div>
         </fieldset>
+        )}
+        {studio.disciplines.length > 1 && (
+          <fieldset>
+            <legend className="mb-3 font-bold">{t.checkin.whichClass}</legend>
+            <div className="flex flex-wrap gap-2">
+              {studio.disciplines.map((d) => (
+                <label key={d} className="cursor-pointer rounded-xl border border-neutral-300 px-4 py-3 font-semibold has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-white">
+                  <input type="radio" name="discipline" value={d} className="sr-only" required />
+                  {t.disc[d] || d}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         )}
         <fieldset>
           <legend className="mb-3 font-bold">{t.checkin.firstTime}</legend>

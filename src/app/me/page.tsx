@@ -55,6 +55,7 @@ export default async function MePage() {
               <li key={k.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span>
                   <span className="font-medium">{k.studio_name}</span>
+                  {k.discipline && <span className="text-neutral-500"> · {t.disc[k.discipline] || k.discipline}</span>}
                   <span className="text-neutral-500"> · {loc(challenges.find((c) => c.id === k.challenge_id) || {}, "title", lang)}</span>
                 </span>
                 <span className="shrink-0 text-neutral-500">{fmt.format(new Date(k.created_at))}</span>

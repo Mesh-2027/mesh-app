@@ -16,6 +16,7 @@ body {
   color: var(--color-ink);
 }
 
+@layer components {
 .btn {
   @apply inline-flex items-center justify-center rounded-xl bg-burgundy px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-burgundy-dark disabled:opacity-50;
 }
@@ -37,6 +38,8 @@ body {
 .kicker {
   @apply text-xs font-bold uppercase tracking-[0.2em] text-burgundy;
 }
+}
+
 h1, h2, h3, .slab {
   font-family: var(--font-roboto-slab), serif;
 }

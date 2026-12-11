@@ -62,6 +62,7 @@ export type Checkin = {
   challenge_id: string;
   day: Date | string;
   first_time: boolean | null;
+  discipline?: string | null;
   created_at: Date;
   studio_name?: string;
   studio_slug?: string;

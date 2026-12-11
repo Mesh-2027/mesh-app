@@ -101,6 +101,9 @@ create table if not exists events (
   created_at timestamptz not null default now()
 );
 
+-- Added Dec 2026: which class the visitor took (for studios with several disciplines).
+alter table checkins add column if not exists discipline text;
+
 -- Added Dec 2026: brands can introduce themselves on their challenge page.
 alter table brands add column if not exists about_de text not null default '';
 alter table brands add column if not exists about_en text not null default '';

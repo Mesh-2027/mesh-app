@@ -28,7 +28,7 @@ export const listEnrollments = (profileId: string) =>
 
 export const listCheckins = (profileId: string) =>
   q<Checkin>(
-    `select k.*, s.name as studio_name, s.slug as studio_slug, s.disciplines
+    `select k.*, s.name as studio_name, s.slug as studio_slug, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines
      from checkins k join studios s on s.id = k.studio_id
      where k.profile_id = $1 order by k.created_at desc`,
     [profileId],
@@ -59,8 +59,12 @@ export async function checkIn(
   studio: Studio,
   challengeId: string,
   firstTime: boolean | null,
+  discipline: string | null,
   lang: Lang,
 ): Promise<CheckinResult> {
+  // Studios with one discipline: that's the class. Several: the visitor picks which class they took.
+  const disc = studio.disciplines.length === 1 ? studio.disciplines[0] : discipline;
+  if (studio.disciplines.length > 1 && (!disc || !studio.disciplines.includes(disc))) return { ok: false, reason: "invalid" };
   const enr = await q1<Enrollment>(
     "select * from enrollments where profile_id = $1 and challenge_id = $2",
     [user.id, challengeId],
@@ -69,13 +73,13 @@ export async function checkIn(
   if (!enr || enr.completed_at || !challenge || !challenge.active) return { ok: false, reason: "invalid" };
 
   const inserted = await q(
-    `insert into checkins (profile_id, studio_id, challenge_id, day, first_time)
-     values ($1, $2, $3, (now() at time zone 'Europe/Berlin')::date, $4)
+    `insert into checkins (profile_id, studio_id, challenge_id, day, first_time, discipline)
+     values ($1, $2, $3, (now() at time zone 'Europe/Berlin')::date, $4, $5)
      on conflict (profile_id, studio_id, day) do nothing returning id`,
-    [user.id, studio.id, challengeId, firstTime],
+    [user.id, studio.id, challengeId, firstTime, disc || null],
   );
   if (!inserted.length) return { ok: false, reason: "already" };
-  await track(user.id, "checkin", { studio_id: studio.id, challenge_id: challengeId, first_time: firstTime });
+  await track(user.id, "checkin", { studio_id: studio.id, challenge_id: challengeId, first_time: firstTime, discipline: disc });
 
   const completed = await maybeComplete(user, challenge, lang);
   return { ok: true, completed, challengeSlug: challenge.slug };
@@ -83,7 +87,7 @@ export async function checkIn(
 
 export async function stampsFor(profileId: string, challengeId: string) {
   return q<{ studio_id: string; disciplines: string[] }>(
-    `select k.studio_id, s.disciplines from checkins k join studios s on s.id = k.studio_id
+    `select k.studio_id, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines from checkins k join studios s on s.id = k.studio_id
      where k.profile_id = $1 and k.challenge_id = $2`,
     [profileId, challengeId],
   );
@@ -155,5 +159,8 @@ export async function dashboard() {
   const perRef = await q<{ ref: string; n: number }>(
     `select coalesce(nullif(ref, ''), '(direct)') as ref, count(*)::int as n from profiles group by 1 order by n desc`,
   );
-  return { totals, perDay, perStudio, perChallenge, perRef };
+  const perDiscipline = await q<{ discipline: string; n: number }>(
+    `select coalesce(k.discipline, '(not asked)') as discipline, count(*)::int as n from checkins k group by 1 order by n desc`,
+  );
+  return { totals, perDay, perStudio, perChallenge, perRef, perDiscipline };
 }

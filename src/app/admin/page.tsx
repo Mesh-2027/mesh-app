@@ -59,6 +59,16 @@ export default async function AdminDashboard() {
       </section>
 
       <section className="card overflow-x-auto">
+        <h2 className="mb-3 font-bold">Check-ins per class type</h2>
+        <table className="table">
+          <thead><tr><th>Class</th><th>Check-ins</th></tr></thead>
+          <tbody>
+            {d.perDiscipline.map((x) => <tr key={x.discipline}><td>{x.discipline}</td><td>{x.n}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="card overflow-x-auto">
         <h2 className="mb-3 font-bold">Challenges</h2>
         <table className="table">
           <thead><tr><th>Challenge</th><th>Brand</th><th>Joined</th><th>Finishers</th></tr></thead>

@@ -22,9 +22,13 @@ export async function checkinAction(form: FormData) {
   if (!studio || !studio.active) redirect("/me");
   const challengeId = String(form.get("challenge_id") || "");
   const ft = form.get("first_time");
-  if (!challengeId || (ft !== "yes" && ft !== "no")) redirect(`/c/${slug}?error=pick`);
-  const res = await checkIn(user, studio, challengeId, ft === "yes", await getLang());
-  if (!res.ok) redirect(`/c/${slug}?error=${res.reason}`);
+  const discipline = String(form.get("discipline") || "") || null;
+  const forSlug = String(form.get("for") || "");
+  const back = `/c/${slug}?error=pick${forSlug ? `&for=${encodeURIComponent(forSlug)}` : ""}`;
+  if (!challengeId || (ft !== "yes" && ft !== "no")) redirect(back);
+  if (studio.disciplines.length > 1 && !discipline) redirect(back);
+  const res = await checkIn(user, studio, challengeId, ft === "yes", discipline, await getLang());
+  if (!res.ok) redirect(res.reason === "already" ? `/c/${slug}?error=already` : back);
   revalidatePath("/me");
   if (res.completed) redirect(`/voucher/${res.challengeSlug}?new=1`);
   redirect(`/c/${slug}?done=${res.challengeSlug}`);
