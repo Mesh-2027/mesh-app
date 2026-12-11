@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { q, q1 } from "@/lib/db";
+import { geocode } from "@/lib/geocode";
 import { uniqueSlug, slugify } from "@/lib/slug";
 import { DISCIPLINES } from "@/lib/i18n";
 
@@ -14,28 +15,55 @@ export async function saveStudio(form: FormData) {
   const name = s(form, "name");
   if (!name) redirect(`/admin/studios/${id || "new"}?error=name`);
   const disciplines = form.getAll("disciplines").map(String).filter((d) => DISCIPLINES.includes(d));
-  const vals = [name, s(form, "address"), s(form, "district"), disciplines, s(form, "website"), form.get("active") === "on"];
+  const address = s(form, "address");
+  let photo: string | null;
+  try {
+    photo = await readImage(form, "photo_file", 700_000);
+  } catch {
+    redirect(`/admin/studios/${id || "new"}?error=photo`);
+  }
+  // Map pin: typed coordinates win; otherwise look the address up when it is new or changed.
+  let lat = parseFloat(s(form, "lat").replace(",", "."));
+  let lng = parseFloat(s(form, "lng").replace(",", "."));
+  const prev = id ? await q1<{ address: string; lat: number | null }>("select address, lat from studios where id = $1", [id]) : undefined;
+  const manual = Number.isFinite(lat) && Number.isFinite(lng);
+  if (!manual || (prev && prev.address !== address && prev.lat === lat)) {
+    const g = await geocode(address);
+    if (g) ({ lat, lng } = g);
+  }
+  const vals = [
+    name, address, s(form, "district"), disciplines, s(form, "website"), form.get("active") === "on",
+    Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null,
+    s(form, "description_de"), s(form, "description_en"), s(form, "offer_de"), s(form, "offer_en"),
+    s(form, "instagram").replace(/^@/, ""), photo, form.get("remove_photo") === "on",
+  ];
   if (id) {
     const slug = s(form, "slug") ? slugify(s(form, "slug")) : undefined;
     await q(
-      `update studios set name=$1, address=$2, district=$3, disciplines=$4, website=$5, active=$6, slug=coalesce($8, slug) where id=$7`,
+      `update studios set name=$1, address=$2, district=$3, disciplines=$4, website=$5, active=$6, lat=$7, lng=$8,
+         description_de=$9, description_en=$10, offer_de=$11, offer_en=$12, instagram=$13,
+         photo = case when $15::boolean then null when $14::text is not null then $14 else photo end,
+         slug=coalesce($17, slug)
+       where id=$16`,
       [...vals, id, slug ? await uniqueSlug("studios", slug, id) : null],
     );
   } else {
     const slug = await uniqueSlug("studios", name);
     await q(
-      `insert into studios (name, address, district, disciplines, website, active, slug) values ($1,$2,$3,$4,$5,$6,$7)`,
-      [...vals, slug],
+      `insert into studios (name, address, district, disciplines, website, active, lat, lng, description_de, description_en,
+         offer_de, offer_en, instagram, photo, slug)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
+      [...vals.slice(0, 14), slug],
     );
   }
   revalidatePath("/", "layout");
   redirect("/admin/studios?saved=1");
 }
 
-async function readLogo(form: FormData): Promise<string | null> {
-  const file = form.get("logo_file");
+async function readImage(form: FormData, field: string, max: number): Promise<string | null> {
+  const file = form.get(field);
   if (file && typeof file === "object" && "arrayBuffer" in file && file.size > 0) {
-    if (file.size > 400_000) throw new Error("Logo too large (max 400 KB)");
+    if (file.size > max) throw new Error("Image too large");
     const buf = Buffer.from(await file.arrayBuffer());
     return `data:${file.type || "image/png"};base64,${buf.toString("base64")}`;
   }
@@ -49,7 +77,7 @@ export async function saveBrand(form: FormData) {
   if (!name) redirect(`/admin/brands/${id || "new"}?error=name`);
   let logo: string | null;
   try {
-    logo = await readLogo(form);
+    logo = await readImage(form, "logo_file", 400_000);
   } catch {
     redirect(`/admin/brands/${id || "new"}?error=logo`);
   }
@@ -114,4 +142,11 @@ export async function saveChallenge(form: FormData) {
   }
   revalidatePath("/", "layout");
   redirect("/admin/challenges?saved=1");
+}
+
+export async function setReviewHidden(form: FormData) {
+  await requireAdmin();
+  await q("update reviews set hidden = $2 where id = $1", [s(form, "id"), form.get("hidden") === "true"]);
+  revalidatePath("/", "layout");
+  redirect("/admin/reviews");
 }

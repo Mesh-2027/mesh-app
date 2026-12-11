@@ -4,13 +4,35 @@ import { evaluate } from "./rules";
 import { sendMail } from "./mail";
 import { dictFor, fill, loc, type Lang } from "./i18n";
 import { track } from "./auth";
-import type { Brand, Challenge, Checkin, Enrollment, Profile, Studio } from "./types";
+import type { Brand, Challenge, Checkin, Enrollment, Profile, Review, Studio } from "./types";
 
 const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website from challenges c join brands b on b.id = c.brand_id`;
 
+// Studio columns without the (large) photo; has_photo tells whether one exists.
+const STUDIO_COLS = `s.id, s.slug, s.name, s.address, s.district, s.disciplines, s.website, s.active, s.lat, s.lng,
+  s.description_de, s.description_en, s.offer_de, s.offer_en, s.instagram, (s.photo is not null) as has_photo,
+  (select round(avg(r.rating)::numeric, 1)::float from reviews r where r.studio_id = s.id and not r.hidden) as rating_avg,
+  (select count(*)::int from reviews r where r.studio_id = s.id and not r.hidden) as rating_count`;
+
 export const listStudios = (activeOnly = true) =>
-  q<Studio>(`select * from studios ${activeOnly ? "where active" : ""} order by name`);
-export const getStudioBySlug = (slug: string) => q1<Studio>("select * from studios where slug = $1", [slug]);
+  q<Studio & { has_photo: boolean }>(`select ${STUDIO_COLS} from studios s ${activeOnly ? "where s.active" : ""} order by s.name`);
+export const getStudioBySlug = (slug: string) =>
+  q1<Studio & { has_photo: boolean }>(`select ${STUDIO_COLS} from studios s where s.slug = $1`, [slug]);
+export const getStudioPhoto = async (slug: string) =>
+  (await q1<{ photo: string | null }>("select photo from studios where slug = $1", [slug]))?.photo ?? null;
+
+export const listReviews = (studioId: string) =>
+  q<Review>(
+    `select r.*, p.first_name || ' ' || left(p.last_name, 1) || '.' as author
+     from reviews r join profiles p on p.id = r.profile_id
+     where r.studio_id = $1 and not r.hidden order by r.updated_at desc`,
+    [studioId],
+  );
+export const myReview = (studioId: string, profileId: string) =>
+  q1<Review>("select * from reviews where studio_id = $1 and profile_id = $2", [studioId, profileId]);
+export async function hasVisited(studioId: string, profileId: string) {
+  return !!(await q1("select 1 from checkins where studio_id = $1 and profile_id = $2 limit 1", [studioId, profileId]));
+}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const getStudio = async (id: string) => (UUID.test(id) ? q1<Studio>("select * from studios where id = $1", [id]) : undefined);
 

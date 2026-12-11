@@ -63,6 +63,17 @@ export default async function Datenschutz() {
         können, erfolgt dies auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln.
       </p>
 
+      <h2>6a. Karte und Bewertungen</h2>
+      <p>
+        Auf der Seite „Spots“ zeigen wir eine Karte. Die Kartenbilder werden von CARTO (CARTO Inc., USA) auf Basis von OpenStreetMap
+        geladen. Dabei wird technisch bedingt deine IP-Adresse an CARTO übermittelt (berechtigtes Interesse an einer nutzbaren Karte,
+        Art. 6 Abs. 1 lit. f DSGVO). Die Karte wird nur geladen, wenn du die Seite „Spots“ oder ein Spot-Profil öffnest.
+      </p>
+      <p>
+        Wenn du einen Spot bewertest, veröffentlichen wir deine Bewertung mit deinem Vornamen und dem ersten Buchstaben deines
+        Nachnamens. Du kannst deine Bewertung jederzeit ändern oder uns per E-Mail um Löschung bitten.
+      </p>
+
       <h2>7. Cookies</h2>
       <p>
         Wir verwenden nur technisch notwendige Cookies: ein Login-Cookie (90 Tage), ein Cookie für deine Spracheinstellung und ein Cookie,

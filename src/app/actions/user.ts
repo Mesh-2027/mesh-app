@@ -1,8 +1,9 @@
 "use server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireUser } from "@/lib/auth";
-import { checkIn, getChallenge, getStudioBySlug, joinChallenge } from "@/lib/data";
+import { requireUser, track } from "@/lib/auth";
+import { q } from "@/lib/db";
+import { checkIn, getChallenge, getStudioBySlug, hasVisited, joinChallenge } from "@/lib/data";
 import { getLang } from "@/lib/i18n";
 import { safeNext } from "@/lib/url";
 
@@ -32,4 +33,23 @@ export async function checkinAction(form: FormData) {
   revalidatePath("/me");
   if (res.completed) redirect(`/voucher/${res.challengeSlug}?new=1`);
   redirect(`/c/${slug}?done=${res.challengeSlug}`);
+}
+
+export async function reviewAction(form: FormData) {
+  const slug = String(form.get("studio") || "");
+  const user = await requireUser(`/spots/${slug}`);
+  const studio = await getStudioBySlug(slug);
+  if (!studio) redirect("/spots");
+  const rating = parseInt(String(form.get("rating") || ""), 10);
+  const body = String(form.get("body") || "").trim().slice(0, 1000);
+  // Only people who checked in at this studio can review it.
+  if (!(rating >= 1 && rating <= 5) || !(await hasVisited(studio.id, user.id))) redirect(`/spots/${slug}?review=error#reviews`);
+  await q(
+    `insert into reviews (studio_id, profile_id, rating, body) values ($1, $2, $3, $4)
+     on conflict (studio_id, profile_id) do update set rating = excluded.rating, body = excluded.body, updated_at = now()`,
+    [studio.id, user.id, rating, body],
+  );
+  await track(user.id, "review", { studio_id: studio.id, rating });
+  revalidatePath(`/spots/${slug}`);
+  redirect(`/spots/${slug}?review=saved#reviews`);
 }

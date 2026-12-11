@@ -19,6 +19,27 @@ export type Studio = {
   disciplines: string[];
   website: string;
   active: boolean;
+  lat: number | null;
+  lng: number | null;
+  description_de: string;
+  description_en: string;
+  offer_de: string;
+  offer_en: string;
+  instagram: string;
+  photo: string | null;
+  rating_avg?: number | null;
+  rating_count?: number;
+};
+
+export type Review = {
+  id: string;
+  studio_id: string;
+  profile_id: string;
+  rating: number;
+  body: string;
+  hidden: boolean;
+  created_at: Date;
+  author?: string;
 };
 
 export type Brand = {

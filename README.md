@@ -20,6 +20,11 @@ Log in at **/login** with `patrickduell24@gmail.com`. You'll see an **Admin** li
 5. Under each studio there's also a **referral link** and a **QR (PNG)** for its Instagram story / newsletter.
    Sign-ups that come through it are counted in the dashboard under `studio-<name>`.
 
+The studio's **profile** (tab "Spots" at the bottom of the app) uses the same form: add a photo, a short description,
+the Circuit offer ("Erste Stunde 15 € · Wellpass & USC") and Instagram. The map pin is set from the address automatically;
+if it lands in the wrong place, paste the coordinates from Google Maps into the two map-pin fields.
+Reviews can only be written by people who checked in at that studio. Hide unfair ones under Admin → **Reviews**.
+
 Don't change a studio's "link name" after printing its poster, or the printed QR code stops working.
 To pause a studio, untick **Active** instead of deleting it.
 
@@ -69,6 +74,7 @@ Optional ones are listed in `.env.example`.
 | `/signup`, `/login` | Sign-up and magic-link login |
 | `/me`, `/me/challenges`, `/me/finished` | Wallet of stamp cards, all challenges, finished challenges with codes |
 | `/challenges/<slug>` | Challenge page with rules, reward and the brand's intro |
+| `/spots`, `/spots/<studio-slug>` | Map of all spots, studio profiles with reviews |
 | `/c/<studio-slug>` | Check-in (target of the QR poster) |
 | `/voucher/<challenge-slug>` | Voucher screen (finishers only) |
 | `/admin` | Admin (dashboard, studios, brands, challenges, posters, CSV) |

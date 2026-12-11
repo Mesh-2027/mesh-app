@@ -101,6 +101,29 @@ create table if not exists events (
   created_at timestamptz not null default now()
 );
 
+-- Added Dec 2026: studio profiles (map pin, description, offer, photo) and reviews.
+alter table studios add column if not exists lat double precision;
+alter table studios add column if not exists lng double precision;
+alter table studios add column if not exists description_de text not null default '';
+alter table studios add column if not exists description_en text not null default '';
+alter table studios add column if not exists offer_de text not null default '';
+alter table studios add column if not exists offer_en text not null default '';
+alter table studios add column if not exists instagram text not null default '';
+alter table studios add column if not exists photo text;
+
+create table if not exists reviews (
+  id uuid primary key default gen_random_uuid(),
+  studio_id uuid not null references studios(id) on delete cascade,
+  profile_id uuid not null references profiles(id) on delete cascade,
+  rating int not null check (rating between 1 and 5),
+  body text not null default '',
+  hidden boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (studio_id, profile_id)
+);
+alter table reviews enable row level security;
+
 -- Added Dec 2026: which class the visitor took (for studios with several disciplines).
 alter table checkins add column if not exists discipline text;
 
@@ -126,10 +149,16 @@ alter table events enable row level security;
 `;
 
 export const SEED = /* sql */ `
-insert into studios (slug, name, address, district, disciplines, website) values
-  ('sample-pilates', 'Sample Pilates Studio', 'Leopoldstraße 10, 80802 München', 'Schwabing', '{pilates}', ''),
-  ('sample-run-club', 'Sample Run Club', 'Treffpunkt Chinesischer Turm, Englischer Garten, 80538 München', 'Lehel', '{running}', ''),
-  ('sample-boulder', 'Sample Boulder Hall', 'Rosenheimer Straße 50, 81669 München', 'Haidhausen', '{bouldering,strength}', '');
+insert into studios (slug, name, address, district, disciplines, website, lat, lng, description_de, description_en, offer_de, offer_en) values
+  ('sample-pilates', 'Sample Pilates Studio', 'Leopoldstraße 10, 80802 München', 'Schwabing', '{pilates}', '', 48.1546, 11.5838,
+   'Helles Boutique-Studio mit Matten- und Reformer-Kursen in kleinen Gruppen.', 'Bright boutique studio with mat and reformer classes in small groups.',
+   'Erste Stunde für Circuit-Teilnehmer 15 € · Wellpass & USC', 'First class for Circuit members €15 · Wellpass & USC'),
+  ('sample-run-club', 'Sample Run Club', 'Treffpunkt Chinesischer Turm, Englischer Garten, 80538 München', 'Lehel', '{running}', '', 48.1527, 11.5921,
+   'Jeden Mittwoch 19 Uhr: 5 oder 8 km durch den Englischen Garten, danach Kaffee.', 'Every Wednesday 7 pm: 5 or 8 km through the English Garden, coffee afterwards.',
+   'Kostenlos, einfach vorbeikommen', 'Free, just show up'),
+  ('sample-boulder', 'Sample Boulder Hall', 'Rosenheimer Straße 50, 81669 München', 'Haidhausen', '{bouldering,strength}', '', 48.1291, 11.5941,
+   'Boulderhalle mit Kraftbereich und Café.', 'Bouldering gym with a strength area and a café.',
+   'Schnuppertag inkl. Schuhe 12 €', 'Taster day incl. shoes €12');
 
 insert into brands (slug, name, website, about_de, about_en) values ('sample-drinks', 'Sample Drinks', 'https://example.com',
   'Sample Drinks macht natürliche Erfrischung für aktive Menschen. Hier stellt sich die Marke in ein paar Sätzen vor.',

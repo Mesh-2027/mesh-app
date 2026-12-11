@@ -27,6 +27,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
                   <p className="font-bold">{s.name} {!s.active && <span className="ml-2 rounded bg-neutral-200 px-2 py-0.5 text-xs">inactive</span>}</p>
                   <p className="text-sm text-neutral-600">{s.address}</p>
                   <p className="text-xs text-burgundy">{s.disciplines.map((d) => t.disc[d] || d).join(" · ")}</p>
+                  {s.lat == null && <p className="text-xs text-amber-700">No map pin – open Edit and add coordinates.</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a href={`/admin/studios/${s.id}/poster`} className="btn btn-sm" target="_blank">QR poster (PDF)</a>

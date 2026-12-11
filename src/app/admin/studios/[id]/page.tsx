@@ -16,13 +16,41 @@ export default async function StudioEdit({ params, searchParams }: PageProps<"/a
     <div className="max-w-xl">
       <Link href="/admin/studios" className="text-sm underline">← Studios</Link>
       <h1 className="mt-2 mb-5 text-2xl font-extrabold">{s ? `Edit ${s.name}` : "Add studio / run club"}</h1>
-      {sp.error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
+      {sp.error === "name" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
+      {sp.error === "photo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The photo is too large (max 700 KB). Make it smaller, e.g. with squoosh.app, and try again.</p>}
       <form action={saveStudio} className="space-y-4">
         <input type="hidden" name="id" value={s?.id || ""} />
         <div><label className="label">Name</label><input className="input" name="name" defaultValue={s?.name} required /></div>
         <div><label className="label">Address (street, postcode, city)</label><input className="input" name="address" defaultValue={s?.address} placeholder="Leopoldstraße 10, 80802 München" /></div>
         <div><label className="label">District</label><input className="input" name="district" defaultValue={s?.district} placeholder="Schwabing" /></div>
-        <div><label className="label">Website / Instagram</label><input className="input" name="website" defaultValue={s?.website} /></div>
+        <div className="grid grid-cols-2 gap-3">
+          <div><label className="label">Website</label><input className="input" name="website" defaultValue={s?.website} placeholder="https://" /></div>
+          <div><label className="label">Instagram handle</label><input className="input" name="instagram" defaultValue={s?.instagram} placeholder="tutti.munich" /></div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div><label className="label">Offer for Circuit members (DE)</label><input className="input" name="offer_de" defaultValue={s?.offer_de} placeholder="Erste Stunde 15 € · Wellpass & USC" /></div>
+          <div><label className="label">Offer (EN, optional)</label><input className="input" name="offer_en" defaultValue={s?.offer_en} placeholder="First class €15 · Wellpass & USC" /></div>
+          <div><label className="label">About the studio (DE)</label><textarea className="input" rows={4} name="description_de" defaultValue={s?.description_de} /></div>
+          <div><label className="label">About (EN, optional)</label><textarea className="input" rows={4} name="description_en" defaultValue={s?.description_en} /></div>
+        </div>
+        <div>
+          <label className="label">Photo for the profile (JPG/PNG, max 700 KB, landscape works best)</label>
+          {s?.photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.photo} alt="" className="mb-2 h-28 w-48 rounded-lg object-cover" />
+          )}
+          <input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp" className="text-sm" />
+          {s?.photo && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_photo" /> Remove photo</label>}
+        </div>
+        <div>
+          <p className="label">Map pin</p>
+          <p className="mb-2 text-xs text-neutral-500">Filled in automatically from the address when you save. If the pin is wrong: in Google Maps, right-click the spot, click the numbers at the top to copy them, and paste them here (first number = latitude).</p>
+          <div className="grid grid-cols-2 gap-3">
+            <input className="input" name="lat" defaultValue={s?.lat ?? ""} placeholder="Latitude, e.g. 48.1546" />
+            <input className="input" name="lng" defaultValue={s?.lng ?? ""} placeholder="Longitude, e.g. 11.5838" />
+          </div>
+          {s && s.lat == null && <p className="mt-1 text-xs text-amber-700">No map pin yet: this studio is not shown on the map.</p>}
+        </div>
         <fieldset>
           <legend className="label">Disciplines</legend>
           <div className="flex flex-wrap gap-2">

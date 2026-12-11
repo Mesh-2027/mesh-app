@@ -70,7 +70,8 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 
 ### 6. Admin (only Patrick)
 - `/admin`, allowed for emails listed in `ADMIN_EMAILS`. No studio or brand logins.
-- Studios: add/edit (name, address, Google Maps link auto-built from the address, discipline tags, active).
+- Studios: add/edit (name, address, Google Maps link auto-built from the address, map pin, discipline tags, description,
+  offer, website, Instagram, photo, active). Reviews: list all, hide/show.
   Each studio gets a **printable A4 QR poster PDF** and a referral link + QR.
 - Brands: add/edit (name, logo upload, website, "about us" text DE/EN). Referral link + QR per brand.
 - Challenges: add/edit (brand, title + description DE/EN, rules: stamps, min spots, discipline minimums, shared code,
@@ -94,6 +95,19 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 - **Challenge page** (`/challenges/<slug>`, from the Challenges tab or a card): description, rules, reward text (code only
   for finishers), the user's stamp card, and an **"About <brand>" section** where the brand introduces itself
   (brand field "about", DE + EN, edited in admin).
+
+### 8b. Spots tab (bottom navigation)
+- A bottom bar with two tabs, separate from the 3 tabs at the top: **Circuit** (stamp cards; start page when logged out)
+  and **Spots**.
+- **Spots** (`/spots`, public): a map (OpenStreetMap via CARTO tiles, no API key) with a pin for every active studio, plus a
+  list with photo, district, disciplines and star rating. The address is turned into a map pin automatically when the studio is saved
+  (OpenStreetMap geocoder); the admin can correct the coordinates by hand.
+- **Studio profile** (`/spots/<slug>`), like a Google Maps entry: photo, name, district, rating, "Directions" (Google Maps),
+  website, Instagram, the offer for Circuit members (e.g. "first class €15 · Wellpass & USC"), disciplines, description,
+  address with a small map, and reviews.
+- **Reviews:** 1–5 stars + optional text. Only users who have **checked in at that studio** can review it (verified
+  reviews); one review per user per studio, editable. Shown with first name + last initial. Admin can hide reviews; hidden
+  reviews don't count toward the rating.
 
 ### 9. Legal
 - Impressum (Patrick Düll, Rosenbuschstraße 6, 80538 München, patrickduell24@gmail.com).

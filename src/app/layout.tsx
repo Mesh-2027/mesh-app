@@ -5,6 +5,7 @@ import "./globals.css";
 import { getT } from "@/lib/i18n";
 import { currentUser, isAdminEmail } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
+import { BottomNav } from "@/components/BottomNav";
 
 const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"], weight: ["400", "500", "700"] });
 const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["latin"], weight: ["400", "700", "800"] });
@@ -52,7 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
-        <footer className="bg-ink text-sm text-neutral-300">
+        <footer className="bg-ink pb-16 text-sm text-neutral-300">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-6">
             <span>{t.footer.made}</span>
             <span className="flex gap-4">
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </span>
           </div>
         </footer>
+        <BottomNav loggedIn={!!user} labels={t.nav} />
       </body>
     </html>
   );
