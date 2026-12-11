@@ -101,7 +101,7 @@ const de = {
     tabs: { cards: "Meine Karten", challenges: "Challenges", finished: "Geschafft" },
     noCards: "Du hast noch keine Challenge gestartet. Wähle eine aus, dann bekommst du hier deine Stempelkarte.",
     toChallenges: "Challenges ansehen",
-    tapCard: "Tippe auf eine Karte, um sie nach vorne zu holen.",
+    tapCard: "Tippe auf eine Karte, um einen Stempel zu holen.",
     details: "Details",
     started: "Gestartet",
     finishedTitle: "Geschaffte Challenges",
@@ -118,6 +118,7 @@ const de = {
     yourCard: "Deine Stempelkarte",
     website: "Website",
     scan: "Stempel holen",
+    done: "Fertig",
   },
   scanner: {
     title: "QR-Code am Empfang scannen",
@@ -266,7 +267,7 @@ const en: Dict = {
     tabs: { cards: "My cards", challenges: "Challenges", finished: "Finished" },
     noCards: "You haven't started a challenge yet. Pick one and your stamp card will show up here.",
     toChallenges: "See challenges",
-    tapCard: "Tap a card to bring it to the front.",
+    tapCard: "Tap a card to get a stamp.",
     details: "Details",
     started: "Started",
     finishedTitle: "Finished challenges",
@@ -283,6 +284,7 @@ const en: Dict = {
     yourCard: "Your stamp card",
     website: "Website",
     scan: "Get stamp",
+    done: "Done",
   },
   scanner: {
     title: "Scan the QR code at reception",

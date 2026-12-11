@@ -36,7 +36,7 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 - Every stamp / check-in button is labelled **"Stempel holen"** (EN "Get stamp").
 - One-tap question at check-in: **"First time here?"** yes / no (stored with the check-in).
 - After the stamp: show the updated stamp card; if the challenge is now complete, go to the voucher screen.
-- **In-app check-in:** tapping a stamp card in the wallet brings it to the front and shows a **"Stempel holen" (EN "Get stamp")** button that
+- **In-app check-in:** tapping a stamp card in the wallet focuses it and only then shows a **"Stempel holen" (EN "Get stamp")** button that
   opens the phone camera inside the app (no extra app). Scanning the studio's poster opens its check-in with the stamp
   already assigned to that card's challenge (no challenge picker; the user only answers "First time here?").
   If the camera is blocked, the user can still scan the poster with the phone's own camera app.
@@ -87,8 +87,9 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 
 ### 8. Logged-in user area (3 tabs)
 - **My cards** (main view): an **Apple-Wallet-style stack of stamp cards**, one per started challenge. Each card shows the
-  brand, challenge title, stamps (6 slots) and the rule checklist (spots, discipline minimums); tapping a card brings it
-  to the front and offers the "Stempel holen" camera button (see 1). If the user hasn't started a challenge yet, show a note that they need to pick one, linking to the
+  brand, challenge title, stamps (6 slots) and the rule checklist (spots, discipline minimums). Like Apple Pay, tapping
+  a card **focuses** it: the card moves up on its own, the other cards drop into a slim pile below, and **only then** the
+  "Stempel holen" camera button appears (see 1). "Fertig" or tapping the card again returns to the stack. If the user hasn't started a challenge yet, show a note that they need to pick one, linking to the
   Challenges tab. Below the stack: check-in history.
 - **Challenges**: browse all active challenges, join with one tap, see status (joined x/6, finished).
 - **Finished**: finished challenges with their voucher code, copy button and shop link.
