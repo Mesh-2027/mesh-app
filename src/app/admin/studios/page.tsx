@@ -3,14 +3,17 @@ import { listStudios } from "@/lib/data";
 import { baseUrl } from "@/lib/url";
 import { getT } from "@/lib/i18n";
 import { ToggleActive } from "@/components/ToggleActive";
+import { AdminSearch, matches } from "@/components/AdminSearch";
 
 export const dynamic = "force-dynamic";
 
 export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/studios">) {
   const sp = await searchParams;
-  const studios = await listStudios(false);
-  const base = await baseUrl();
+  const query = typeof sp.q === "string" ? sp.q : "";
+  const all = await listStudios(false);
   const { t } = await getT();
+  const studios = all.filter((s) => matches(query, s.name, s.address, s.district, s.slug, ...s.disciplines.map((d) => t.disc[d] || d)));
+  const base = await baseUrl();
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
@@ -18,6 +21,8 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
         <Link href="/admin/studios/new" className="btn btn-sm">+ Add studio</Link>
       </div>
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
+      <AdminSearch value={query} base="/admin/studios" placeholder="Name, Adresse, Stadtteil oder Disziplin" />
+      {query && <p className="mb-3 text-sm text-neutral-600">{studios.length} von {all.length} Studios</p>}
       <div className="space-y-3">
         {studios.map((s) => {
           const ref = `${base}/?ref=studio-${s.slug}`;
