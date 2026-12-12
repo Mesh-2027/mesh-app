@@ -4,7 +4,7 @@ import { getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { UserTabs } from "@/components/UserTabs";
 import { BrandMark } from "@/components/BrandMark";
-import { GiftIcon } from "@/components/GiftIcon";
+import { RewardBox } from "@/components/RewardBox";
 import { joinAction } from "@/app/actions/user";
 
 export default async function ChallengesTab() {
@@ -33,15 +33,7 @@ export default async function ChallengesTab() {
                 </div>
                 <span className="text-neutral-400">›</span>
               </Link>
-              {loc(c, "voucher_text", lang) && (
-                <div className="mt-4 flex items-center gap-3 rounded-2xl bg-burgundy px-4 py-3 text-white">
-                  <GiftIcon size={22} className="shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-white/75">{t.me.reward}</p>
-                    <p className="slab text-lg font-extrabold leading-snug">{loc(c, "voucher_text", lang)}</p>
-                  </div>
-                </div>
-              )}
+              <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
               <p className="mt-3 text-sm text-neutral-700">{loc(c, "description", lang)}</p>
               <div className="mt-4 flex items-center justify-between gap-3">
                 {s ? (

@@ -6,6 +6,7 @@ import { userOverview } from "@/lib/progress";
 import { checkinAction, joinAction } from "@/app/actions/user";
 import { StampCard } from "@/components/StampCard";
 import { BrandMark } from "@/components/BrandMark";
+import { RewardBox } from "@/components/RewardBox";
 
 export default async function CheckinPage({ params, searchParams }: PageProps<"/c/[slug]">) {
   const { slug } = await params;
@@ -67,17 +68,19 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
         <p className="mb-4 font-medium">{joined.length ? t.checkin.noOpen : t.checkin.joinFirst}</p>
         <div className="space-y-3">
           {open.map((c) => (
-            <form key={c.id} action={joinAction} className="card flex items-center justify-between gap-3">
+            <form key={c.id} action={joinAction} className="card">
               <input type="hidden" name="challenge_id" value={c.id} />
               <input type="hidden" name="back" value={`/c/${slug}`} />
               <div className="flex items-center gap-3">
-                <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={32} />
-                <div>
+                <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={40} />
+                <div className="min-w-0">
+                  <p className="text-xs uppercase tracking-widest text-neutral-500">{c.brand_name}</p>
                   <p className="font-bold">{loc(c, "title", lang)}</p>
-                  <p className="text-sm text-neutral-600">{loc(c, "description", lang)}</p>
                 </div>
               </div>
-              <button className="btn btn-sm">{t.me.join}</button>
+              <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
+              <p className="mt-3 text-sm text-neutral-600">{loc(c, "description", lang)}</p>
+              <button className="btn mt-4 w-full">{t.me.join}</button>
             </form>
           ))}
         </div>
