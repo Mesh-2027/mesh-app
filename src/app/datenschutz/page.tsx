@@ -67,7 +67,7 @@ export default async function Datenschutz() {
       <p>
         Auf der Seite „Spots“ zeigen wir eine Karte. Die Kartendaten stammen von OpenStreetMap und werden vom Dienst
         OpenFreeMap (openfreemap.org, betrieben von Zsolt Ero) geladen. Dabei wird technisch bedingt deine IP-Adresse an
-        OpenFreeMap übermittelt (berechtigtes Interesse an einer nutzbaren Karte, Art. 6 Abs. 1 lit. f DSGVO). Die Karte wird nur geladen, wenn du die Seite „Spots“ oder ein Spot-Profil öffnest.
+        OpenFreeMap übermittelt (berechtigtes Interesse an einer nutzbaren Karte, Art. 6 Abs. 1 lit. f DSGVO). Die Karte wird nur geladen, wenn du die Seite „Spots“ oder ein Spot-Profil öffnest. Beim Öffnen der Karte fragt dein Browser, ob deine Position angezeigt werden darf. Wenn du zustimmst, erscheint sie als blauer Punkt auf der Karte. Dein Standort wird dabei nur auf deinem Gerät verarbeitet und nicht an uns übertragen oder gespeichert.
       </p>
       <p>
         Wenn du einen Spot bewertest, veröffentlichen wir deine Bewertung mit deinem Vornamen und dem ersten Buchstaben deines
