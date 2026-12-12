@@ -43,4 +43,3 @@ next-env.d.ts
 # local embedded database
 /.data
 !.env.example
-public/maplibre-gl-worker.js

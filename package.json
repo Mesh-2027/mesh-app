@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.js')\"",
     "dev": "next dev",
-    "prebuild": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.js')\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -16,7 +14,7 @@
     "@vercel/functions": "^4.0.0",
     "jose": "^6.3.1",
     "jsqr": "^1.4.0",
-    "maplibre-gl": "^6.22.0",
+    "maplibre-gl": "6.22.0",
     "next": "16.5.1",
     "nodemailer": "^10.6.6",
     "pdf-lib": "^1.17.1",
