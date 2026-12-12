@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 export type MapSpot = { slug: string; name: string; lat: number; lng: number; sub: string };
 
-// OpenStreetMap-based map (CARTO light tiles, no API key). Pins open the studio's profile.
+// OpenStreetMap map (standard OSM tiles, no API key; softened with a CSS filter to match the app). Pins open the studio's profile.
 export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[]; linkLabel: string; height?: number }) {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -14,10 +14,10 @@ export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[];
       const L = (await import("leaflet")).default;
       if (cancelled || !el.current) return;
       map = L.map(el.current, { scrollWheelZoom: false, zoomControl: true, fadeAnimation: false, zoomAnimation: false, markerZoomAnimation: false }).setView([48.145, 11.58], 13);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
+        className: "mc-tiles",
       }).addTo(map);
       const icon = L.divIcon({
         className: "",
