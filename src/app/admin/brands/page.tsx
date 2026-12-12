@@ -3,12 +3,15 @@ import { listBrands } from "@/lib/data";
 import { baseUrl } from "@/lib/url";
 import { BrandMark } from "@/components/BrandMark";
 import { ToggleActive } from "@/components/ToggleActive";
+import { AdminSearch, matches } from "@/components/AdminSearch";
 
 export const dynamic = "force-dynamic";
 
 export default async function BrandsAdmin({ searchParams }: PageProps<"/admin/brands">) {
   const sp = await searchParams;
-  const brands = await listBrands();
+  const query = typeof sp.q === "string" ? sp.q : "";
+  const all = await listBrands();
+  const brands = all.filter((b) => matches(query, b.name, b.website, b.slug));
   const base = await baseUrl();
   return (
     <div>
@@ -17,6 +20,8 @@ export default async function BrandsAdmin({ searchParams }: PageProps<"/admin/br
         <Link href="/admin/brands/new" className="btn btn-sm">+ Add brand</Link>
       </div>
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
+      <AdminSearch value={query} base="/admin/brands" placeholder="Brand suchen" />
+      {query && <p className="mb-3 text-sm text-neutral-600">{brands.length} von {all.length} Brands</p>}
       <div className="space-y-3">
         {brands.map((b) => {
           const ref = `${base}/?ref=brand-${b.slug}`;
