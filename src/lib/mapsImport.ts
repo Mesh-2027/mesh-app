@@ -26,8 +26,10 @@ async function expand(url: string): Promise<string> {
   return current;
 }
 
-export function parseMapsUrl(url: string): { name?: string; lat?: number; lng?: number } {
-  const out: { name?: string; lat?: number; lng?: number } = {};
+type Parsed = { name?: string; address?: string; lat?: number; lng?: number };
+
+export function parseMapsUrl(url: string): Parsed {
+  const out: Parsed = {};
   const u = decodeURIComponent(url.replace(/\+/g, " "));
   const place = u.match(/\/maps\/place\/([^/@]+)/);
   if (place) out.name = place[1].trim();
@@ -40,6 +42,12 @@ export function parseMapsUrl(url: string): { name?: string; lat?: number; lng?: 
   if (!out.name) {
     const q = u.match(/[?&](?:q|query)=([^&]+)/);
     if (q && !/^-?\d/.test(q[1])) out.name = q[1].trim();
+  }
+  // Shared links often carry "Name, Street 12, 80331 München" in one piece: split name and address.
+  if (out.name && out.name.includes(",")) {
+    const [first, ...rest] = out.name.split(",").map((x) => x.trim()).filter(Boolean);
+    out.name = first;
+    if (rest.length) out.address = rest.filter((x) => !/^(deutschland|germany)$/i.test(x)).join(", ");
   }
   return out;
 }
@@ -92,11 +100,23 @@ export async function importFromMaps(link: string): Promise<MapsImport> {
     return { error: "link" };
   }
   const p = parseMapsUrl(url);
+  console.log("maps import:", url.slice(0, 300), JSON.stringify(p));
   if (p.lat == null && !p.name) return { error: "parse" };
   const out: MapsImport = { ...p };
 
   // Look the place up in OpenStreetMap: first by name near the pin (has website/hours), then plain reverse geocoding.
   try {
+    if (out.lat == null && out.address) {
+      const r = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=de&q=${encodeURIComponent(out.address)}`,
+        { headers: UA, signal: AbortSignal.timeout(6000) },
+      );
+      const hit = r.ok ? ((await r.json()) as NomPlace[])[0] : undefined;
+      if (hit?.lat && hit.lon) {
+        out.lat = parseFloat(hit.lat); out.lng = parseFloat(hit.lon);
+        out.district = districtOf(hit.address);
+      }
+    }
     if (p.name) {
       const box = p.lat != null && p.lng != null ? `&viewbox=${p.lng - 0.01},${p.lat + 0.01},${p.lng + 0.01},${p.lat - 0.01}&bounded=1` : "";
       const r = await fetch(
@@ -106,8 +126,8 @@ export async function importFromMaps(link: string): Promise<MapsImport> {
       const hit = r.ok ? ((await r.json()) as NomPlace[])[0] : undefined;
       if (hit) {
         const x = hit.extratags || {};
-        out.address = formatAddress(hit.address);
-        out.district = districtOf(hit.address);
+        out.address = formatAddress(hit.address) || out.address;
+        out.district = districtOf(hit.address) || out.district;
         out.website = x.website || x["contact:website"] || undefined;
         out.instagram = (x["contact:instagram"] || "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/[/@]/g, "") || undefined;
         out.opening_hours = x.opening_hours ? readableHours(x.opening_hours) : undefined;
