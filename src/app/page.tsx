@@ -9,7 +9,7 @@ export default async function Home() {
   const { t } = await getT();
   const [studios, brands, challenges, user] = await Promise.all([listStudios(), listBrands(), listChallenges(), currentUser()]);
   const activeBrandIds = new Set(challenges.map((c) => c.brand_id));
-  const shownBrands = brands.filter((b) => b.show_on_home && activeBrandIds.has(b.id));
+  const shownBrands = brands.filter((b) => b.show_on_home && b.active && activeBrandIds.has(b.id));
 
   return (
     <div className="space-y-14">

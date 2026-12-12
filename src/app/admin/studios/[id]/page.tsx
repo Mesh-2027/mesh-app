@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getStudio } from "@/lib/data";
 import { DISCIPLINES, getT } from "@/lib/i18n";
 import { saveStudio } from "@/app/actions/admin";
+import { MapsImport } from "@/components/MapsImport";
+import { ToggleActive } from "@/components/ToggleActive";
 
 export const dynamic = "force-dynamic";
 
@@ -15,17 +17,25 @@ export default async function StudioEdit({ params, searchParams }: PageProps<"/a
   return (
     <div className="max-w-xl">
       <Link href="/admin/studios" className="text-sm underline">← Studios</Link>
-      <h1 className="mt-2 mb-5 text-2xl font-extrabold">{s ? `Edit ${s.name}` : "Add studio / run club"}</h1>
+      <div className="mt-2 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-extrabold">{s ? `Edit ${s.name}` : "Add studio / run club"}{s && !s.active && <span className="ml-2 rounded bg-neutral-200 px-2 py-0.5 align-middle text-xs font-normal">inactive</span>}</h1>
+        {s && <ToggleActive kind="studio" id={s.id} active={s.active} back={`/admin/studios/${s.id}`} />}
+      </div>
       {sp.error === "name" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
       {sp.error === "photo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The photo is too large (max 700 KB). Make it smaller, e.g. with squoosh.app, and try again.</p>}
       <form action={saveStudio} className="space-y-4">
         <input type="hidden" name="id" value={s?.id || ""} />
+        <MapsImport />
         <div><label className="label">Name</label><input className="input" name="name" defaultValue={s?.name} required /></div>
         <div><label className="label">Address (street, postcode, city)</label><input className="input" name="address" defaultValue={s?.address} placeholder="Leopoldstraße 10, 80802 München" /></div>
         <div><label className="label">District</label><input className="input" name="district" defaultValue={s?.district} placeholder="Schwabing" /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label className="label">Website</label><input className="input" name="website" defaultValue={s?.website} placeholder="https://" /></div>
           <div><label className="label">Instagram handle</label><input className="input" name="instagram" defaultValue={s?.instagram} placeholder="tutti.munich" /></div>
+        </div>
+        <div>
+          <label className="label">Opening hours (one line per rule)</label>
+          <textarea className="input" rows={3} name="opening_hours" defaultValue={s?.opening_hours} placeholder={"Mo–Fr 07:00–21:00\nSa–So 09:00–18:00"} />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label">Offer for Circuit members (DE)</label><input className="input" name="offer_de" defaultValue={s?.offer_de} placeholder="Erste Stunde 15 € · Wellpass & USC" /></div>

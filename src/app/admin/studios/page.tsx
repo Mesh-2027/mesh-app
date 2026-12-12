@@ -2,6 +2,7 @@ import Link from "next/link";
 import { listStudios } from "@/lib/data";
 import { baseUrl } from "@/lib/url";
 import { getT } from "@/lib/i18n";
+import { ToggleActive } from "@/components/ToggleActive";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
         {studios.map((s) => {
           const ref = `${base}/?ref=studio-${s.slug}`;
           return (
-            <div key={s.id} className="card">
+            <div key={s.id} className={`card ${s.active ? "" : "opacity-60"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-bold">{s.name} {!s.active && <span className="ml-2 rounded bg-neutral-200 px-2 py-0.5 text-xs">inactive</span>}</p>
@@ -32,6 +33,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
                 <div className="flex flex-wrap gap-2">
                   <a href={`/admin/studios/${s.id}/poster`} className="btn btn-sm" target="_blank">QR poster (PDF)</a>
                   <Link href={`/admin/studios/${s.id}`} className="btn-outline btn-sm">Edit</Link>
+                  <ToggleActive kind="studio" id={s.id} active={s.active} back="/admin/studios" />
                 </div>
               </div>
               <div className="mt-3 grid gap-1 text-xs text-neutral-600">

@@ -64,6 +64,12 @@ export default async function SpotProfile({ params, searchParams }: PageProps<"/
             <p className="whitespace-pre-line text-sm leading-relaxed">{about}</p>
           </>
         )}
+        {s.opening_hours && (
+          <>
+            <h2 className="mt-5 mb-2 font-bold">{t.spots.hours}</h2>
+            <p className="whitespace-pre-line text-sm leading-relaxed">{s.opening_hours}</p>
+          </>
+        )}
         <p className="mt-5 text-sm text-neutral-600">{s.address}</p>
         {s.lat != null && s.lng != null && (
           <div className="mt-3">

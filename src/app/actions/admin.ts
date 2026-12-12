@@ -6,6 +6,31 @@ import { q, q1 } from "@/lib/db";
 import { geocode } from "@/lib/geocode";
 import { uniqueSlug, slugify } from "@/lib/slug";
 import { DISCIPLINES } from "@/lib/i18n";
+import { importFromMaps, type MapsImport } from "@/lib/mapsImport";
+
+// Admin: paste a Google Maps link, get the studio fields back to fill the form.
+export async function mapsImportAction(link: string): Promise<MapsImport> {
+  await requireAdmin();
+  if (!/^https?:\/\//.test(link.trim())) return { error: "link" };
+  return importFromMaps(link);
+}
+
+// Admin: switch a studio on/off (off = hidden from map/start page, no check-ins).
+export async function toggleStudio(form: FormData) {
+  await requireAdmin();
+  await q("update studios set active = not active where id = $1", [s(form, "id")]);
+  revalidatePath("/", "layout");
+  redirect(s(form, "back") || "/admin/studios");
+}
+
+// Admin: switch a brand on/off. Off also switches its challenges off; on switches them back on.
+export async function toggleBrand(form: FormData) {
+  await requireAdmin();
+  const b = await q1<{ active: boolean }>("update brands set active = not active where id = $1 returning active", [s(form, "id")]);
+  if (b) await q("update challenges set active = $2 where brand_id = $1", [s(form, "id"), b.active]);
+  revalidatePath("/", "layout");
+  redirect(s(form, "back") || "/admin/brands");
+}
 
 const s = (f: FormData, k: string) => String(f.get(k) || "").trim();
 
@@ -35,7 +60,7 @@ export async function saveStudio(form: FormData) {
     name, address, s(form, "district"), disciplines, s(form, "website"), form.get("active") === "on",
     Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null,
     s(form, "description_de"), s(form, "description_en"), s(form, "offer_de"), s(form, "offer_en"),
-    s(form, "instagram").replace(/^@/, ""), photo, form.get("remove_photo") === "on",
+    s(form, "instagram").replace(/^@/, ""), photo, form.get("remove_photo") === "on", s(form, "opening_hours"),
   ];
   if (id) {
     const slug = s(form, "slug") ? slugify(s(form, "slug")) : undefined;
@@ -43,17 +68,17 @@ export async function saveStudio(form: FormData) {
       `update studios set name=$1, address=$2, district=$3, disciplines=$4, website=$5, active=$6, lat=$7, lng=$8,
          description_de=$9, description_en=$10, offer_de=$11, offer_en=$12, instagram=$13,
          photo = case when $15::boolean then null when $14::text is not null then $14 else photo end,
-         slug=coalesce($17, slug)
-       where id=$16`,
+         opening_hours=$16, slug=coalesce($18, slug)
+       where id=$17`,
       [...vals, id, slug ? await uniqueSlug("studios", slug, id) : null],
     );
   } else {
     const slug = await uniqueSlug("studios", name);
     await q(
       `insert into studios (name, address, district, disciplines, website, active, lat, lng, description_de, description_en,
-         offer_de, offer_en, instagram, photo, slug)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
-      [...vals.slice(0, 14), slug],
+         offer_de, offer_en, instagram, photo, opening_hours, slug)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+      [...vals.slice(0, 14), vals[15], slug],
     );
   }
   revalidatePath("/", "layout");
