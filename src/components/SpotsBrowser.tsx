@@ -135,7 +135,7 @@ export function SpotsBrowser({ spots, labels }: { spots: BrowserSpot[]; labels: 
                 {s.hasLogo ? (
                   <img src={`/spots/${s.slug}/logo`} alt="" className="h-16 w-16 shrink-0 rounded-xl border border-neutral-200 bg-white object-contain p-1" />
                 ) : s.hasPhoto ? (
-                  <img src={`/spots/${s.slug}/photo`} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                  <img src={`/spots/${s.slug}/photo`} alt="" className="h-16 w-16 shrink-0 rounded-xl border border-neutral-200 bg-white object-contain p-1" />
                 ) : (
                   <span className="slab flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-sky text-xl font-extrabold text-burgundy">{s.name.slice(0, 1)}</span>
                 )}
