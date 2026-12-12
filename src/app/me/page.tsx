@@ -16,6 +16,7 @@ export default async function MePage() {
     title: loc(c, "title", lang),
     brand: c.brand_name || "",
     logo: c.brand_logo || null,
+    reward: loc(c, "voucher_text", lang),
     stamps: p.stamps,
     required: p.required,
     complete: !!e.completed_at,
