@@ -90,6 +90,7 @@ export type Checkin = {
   created_at: Date;
   studio_name?: string;
   studio_slug?: string;
+  studio_has_logo?: boolean;
   disciplines?: string[];
 };
 

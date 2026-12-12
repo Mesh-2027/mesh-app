@@ -22,7 +22,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
       </div>
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
       {sp.deleted && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Studio gelöscht.</p>}
-      <AdminSearch value={query} base="/admin/studios" placeholder="Name, Adresse, Stadtteil oder Disziplin" />
+      <AdminSearch value={query} base="/admin/studios" placeholder="Name, Adresse, Stadtteil oder Disziplin" suggestions={[...all.map((s) => s.name), ...all.map((s) => s.district), ...all.flatMap((s) => s.disciplines.map((d) => t.disc[d] || d))]} />
       {query && <p className="mb-3 text-sm text-neutral-600">{studios.length} von {all.length} Studios</p>}
       <div className="space-y-3">
         {studios.map((s) => {

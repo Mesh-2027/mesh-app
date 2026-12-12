@@ -11,13 +11,14 @@ export default async function MePage() {
   const { joined, checkins, challenges } = await userOverview(user.id);
   const fmt = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
 
-  const cards: WalletCard[] = joined.map(({ challenge: c, progress: p, enrollment: e }) => ({
+  const cards: WalletCard[] = joined.map(({ challenge: c, progress: p, enrollment: e, stamps: ks }) => ({
     slug: c.slug,
     title: loc(c, "title", lang),
     brand: c.brand_name || "",
     logo: c.brand_logo || null,
     reward: loc(c, "voucher_text", lang),
     stamps: p.stamps,
+    marks: ks.map((k) => ({ studio_name: k.studio_name, studio_slug: k.studio_slug, studio_has_logo: k.studio_has_logo })),
     required: p.required,
     complete: !!e.completed_at,
     reqs: [

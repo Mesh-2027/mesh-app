@@ -1,6 +1,7 @@
 import type { Progress } from "@/lib/rules";
+import { StampMark, type StampInfo } from "./StampMark";
 
-type Stamp = { studio_name?: string };
+type Stamp = StampInfo;
 
 export function StampCard({
   progress, stamps, labels,
@@ -15,15 +16,13 @@ export function StampCard({
       <div className="grid grid-cols-6 gap-2">
         {Array.from({ length: slots }).map((_, i) => {
           const s = stamps[i];
+          if (s) return <StampMark key={i} stamp={s} className="bg-burgundy text-white ring-2 ring-burgundy" />;
           return (
             <div
               key={i}
-              title={s?.studio_name}
-              className={`flex aspect-square items-center justify-center rounded-full text-sm font-bold ${
-                s ? "bg-burgundy text-white" : "border-2 border-dashed border-neutral-300 text-neutral-400"
-              }`}
+              className="flex aspect-square items-center justify-center rounded-full border-2 border-dashed border-neutral-300 text-sm font-bold text-neutral-400"
             >
-              {s ? "✓" : i + 1}
+              {i + 1}
             </div>
           );
         })}

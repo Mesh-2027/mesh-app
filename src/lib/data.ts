@@ -52,7 +52,7 @@ export const listEnrollments = (profileId: string) =>
 
 export const listCheckins = (profileId: string) =>
   q<Checkin>(
-    `select k.*, s.name as studio_name, s.slug as studio_slug, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines
+    `select k.*, s.name as studio_name, s.slug as studio_slug, (s.logo is not null) as studio_has_logo, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines
      from checkins k join studios s on s.id = k.studio_id
      where k.profile_id = $1 order by k.created_at desc`,
     [profileId],
