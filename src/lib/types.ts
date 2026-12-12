@@ -26,6 +26,7 @@ export type Studio = {
   offer_de: string;
   offer_en: string;
   instagram: string;
+  opening_hours: string;
   photo: string | null;
   rating_avg?: number | null;
   rating_count?: number;
@@ -49,6 +50,7 @@ export type Brand = {
   logo: string | null;
   website: string;
   show_on_home: boolean;
+  active: boolean;
   about_de: string;
   about_en: string;
 };

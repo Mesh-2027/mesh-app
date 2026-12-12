@@ -130,6 +130,8 @@ alter table checkins add column if not exists discipline text;
 -- Added Dec 2026: brands can introduce themselves on their challenge page.
 alter table brands add column if not exists about_de text not null default '';
 alter table brands add column if not exists about_en text not null default '';
+alter table brands add column if not exists active boolean not null default true;
+alter table studios add column if not exists opening_hours text not null default '';
 
 create index if not exists checkins_profile_idx on checkins(profile_id);
 create index if not exists checkins_challenge_idx on checkins(challenge_id);

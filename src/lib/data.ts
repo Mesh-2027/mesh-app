@@ -10,7 +10,7 @@ const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo
 
 // Studio columns without the (large) photo; has_photo tells whether one exists.
 const STUDIO_COLS = `s.id, s.slug, s.name, s.address, s.district, s.disciplines, s.website, s.active, s.lat, s.lng,
-  s.description_de, s.description_en, s.offer_de, s.offer_en, s.instagram, (s.photo is not null) as has_photo,
+  s.description_de, s.description_en, s.offer_de, s.offer_en, s.instagram, s.opening_hours, (s.photo is not null) as has_photo,
   (select round(avg(r.rating)::numeric, 1)::float from reviews r where r.studio_id = s.id and not r.hidden) as rating_avg,
   (select count(*)::int from reviews r where r.studio_id = s.id and not r.hidden) as rating_count`;
 
