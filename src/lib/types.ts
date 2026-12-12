@@ -91,6 +91,7 @@ export type Checkin = {
   studio_name?: string;
   studio_slug?: string;
   studio_has_logo?: boolean;
+  studio_has_photo?: boolean;
   disciplines?: string[];
 };
 
