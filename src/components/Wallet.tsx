@@ -16,7 +16,7 @@ export type WalletCard = {
 };
 
 const COLORS = ["bg-burgundy", "bg-ink", "bg-[#2f5d8a]", "bg-[#6b2a5c]", "bg-[#1f6f5c]"];
-const CARD_H = 220;
+const CARD_H = 224; // with max width 360px this is about the 1.6 : 1 shape of a credit card
 const PEEK = 68; // visible part of each card in the stack
 
 type Labels = { details: string; voucher: string; hint: string; scan: string; done: string };
@@ -29,7 +29,8 @@ export function Wallet({ cards, labels, scanner }: { cards: WalletCard[]; labels
   const focused = focus !== null ? cards[focus] : null;
 
   return (
-    <div>
+    // Credit-card proportions on every screen: the card never grows wider than a real wallet card.
+    <div className="mx-auto w-full max-w-[360px]">
       {scanFor && <Scanner challengeSlug={scanFor} labels={scanner} onClose={() => setScanFor(null)} />}
 
       {focused ? (
