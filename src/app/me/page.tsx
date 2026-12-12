@@ -44,6 +44,15 @@ export default async function MePage() {
           scanner={t.scanner}
         />
       )}
+      {cards.length > 0 && (
+        <Link
+          href="/me/challenges"
+          className="mx-auto mt-4 flex w-full max-w-[360px] items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-neutral-300 py-4 font-semibold text-neutral-600 transition hover:border-burgundy hover:text-burgundy"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy text-lg leading-none text-white">+</span>
+          {t.me.addChallenge}
+        </Link>
+      )}
 
       <section className="mt-10">
         <h2 className="mb-3 text-xl font-bold">{t.me.history}</h2>
