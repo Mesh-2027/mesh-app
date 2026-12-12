@@ -1,46 +1,22 @@
-import Link from "next/link";
 import { listStudios } from "@/lib/data";
-import { fill, getT } from "@/lib/i18n";
-import { SpotsMap } from "@/components/SpotsMap";
-import { Stars } from "@/components/Stars";
+import { getT } from "@/lib/i18n";
+import { SpotsBrowser, type BrowserSpot } from "@/components/SpotsBrowser";
 
 export default async function SpotsPage() {
-  const { t } = await getT();
+  const { t, lang } = await getT();
   const studios = await listStudios();
-  const pins = studios
-    .filter((s) => s.lat != null && s.lng != null)
-    .map((s) => ({ slug: s.slug, name: s.name, lat: s.lat!, lng: s.lng!, sub: s.disciplines.map((d) => t.disc[d] || d).join(" · ") }));
+  const spots: BrowserSpot[] = studios.map((s) => ({
+    id: s.id, slug: s.slug, name: s.name, area: s.district || s.address || "", disciplines: s.disciplines,
+    lat: s.lat, lng: s.lng, hasPhoto: !!s.has_photo, ratingAvg: s.rating_avg ?? null, ratingCount: s.rating_count ?? 0,
+  }));
   return (
     <div>
       <h1 className="text-3xl font-extrabold">{t.spots.title}</h1>
-      <p className="mt-1 mb-4 text-sm text-neutral-600">{t.spots.lead}</p>
-      <SpotsMap spots={pins} linkLabel={t.spots.profile} height={380} />
-      <h2 className="mt-8 mb-3 text-xl font-bold">{t.spots.list}</h2>
-      <ul className="space-y-3">
-        {studios.map((s) => (
-          <li key={s.id}>
-            <Link href={`/spots/${s.slug}`} className="card flex items-center gap-4">
-              {s.has_photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/spots/${s.slug}/photo`} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
-              ) : (
-                <span className="slab flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-sky text-xl font-extrabold text-burgundy">{s.name.slice(0, 1)}</span>
-              )}
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold">{s.name}</span>
-                <span className="block truncate text-sm text-neutral-600">{s.district || s.address}</span>
-                <span className="block text-xs font-medium text-burgundy">{s.disciplines.map((d) => t.disc[d] || d).join(" · ")}</span>
-                {s.rating_count ? (
-                  <span className="mt-0.5 flex items-center gap-1 text-xs text-neutral-600">
-                    <Stars value={s.rating_avg || 0} size={12} /> {s.rating_avg?.toFixed(1)} ({s.rating_count === 1 ? t.spots.oneReview : fill(t.spots.reviewsCount, { n: String(s.rating_count) })})
-                  </span>
-                ) : null}
-              </span>
-              <span className="text-neutral-400">›</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <p className="mt-1 mb-5 text-sm text-neutral-600">{t.spots.lead}</p>
+      <SpotsBrowser
+        spots={spots}
+        labels={{ ...t.spots.browse, locale: lang === "de" ? "de-DE" : "en-GB", list: t.spots.list, profile: t.spots.profile, oneReview: t.spots.oneReview, reviewsCount: t.spots.reviewsCount, disc: t.disc }}
+      />
     </div>
   );
 }

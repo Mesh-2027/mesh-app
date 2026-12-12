@@ -6,6 +6,17 @@ export type Lang = "de" | "en";
 const de = {
   nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Mein Circuit", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
+    browse: {
+      goalsTitle: "Was ist dein Ziel?",
+      goals: { relax: "Runterkommen", strong: "Stärker werden", endurance: "Ausdauer", flexible: "Beweglicher werden", social: "Leute kennenlernen", sweat: "Richtig auspowern" } as Record<string, string>,
+      discTitle: "Oder direkt nach Sportart",
+      all: "Alle",
+      sortTitle: "Sortieren:",
+      sortName: "A–Z",
+      sortDistance: "Entfernung",
+      noLocation: "Wir kennen deinen Standort nicht. Erlaube den Standortzugriff in deinem Browser, um nach Entfernung zu sortieren.",
+      none: "Keine Spots für diese Auswahl. Probier ein anderes Ziel oder eine andere Sportart.",
+    },
     title: "Partner-Spots",
     lead: "Alle Studios und Run Clubs im Circuit. Tippe auf einen Spot für Details und Bewertungen.",
     list: "Alle Spots",
@@ -173,6 +184,17 @@ type Dict = typeof de;
 const en: Dict = {
   nav: { login: "Log in", logout: "Log out", myCircuit: "My Circuit", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
+    browse: {
+      goalsTitle: "What's your goal?",
+      goals: { relax: "Unwind", strong: "Get stronger", endurance: "Build stamina", flexible: "Get more flexible", social: "Meet people", sweat: "Sweat it out" } as Record<string, string>,
+      discTitle: "Or pick a sport",
+      all: "All",
+      sortTitle: "Sort:",
+      sortName: "A–Z",
+      sortDistance: "Distance",
+      noLocation: "We don't know your location. Allow location access in your browser to sort by distance.",
+      none: "No spots for this selection. Try another goal or sport.",
+    },
     title: "Partner spots",
     lead: "All studios and run clubs in the Circuit. Tap a spot for details and reviews.",
     list: "All spots",
