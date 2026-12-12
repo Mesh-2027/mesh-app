@@ -54,7 +54,7 @@ export default async function Datenschutz() {
 
       <h2>6. Dienstleister (Auftragsverarbeiter)</h2>
       <ul>
-        <li><strong>Supabase</strong> (Supabase Inc., USA) – Datenbank. Unsere Daten werden in einem Rechenzentrum in der EU (Frankfurt) gespeichert.</li>
+        <li><strong>Supabase</strong> (Supabase Inc., USA) – Datenbank. Unsere Daten werden in einem Rechenzentrum in der EU (Irland) gespeichert.</li>
         <li><strong>Vercel</strong> (Vercel Inc., USA) – Hosting der Website.</li>
         <li><strong>Google</strong> (Google Ireland Ltd.) – Versand der Login- und Gutschein-E-Mails über Gmail.</li>
       </ul>
