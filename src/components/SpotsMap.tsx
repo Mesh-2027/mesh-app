@@ -28,6 +28,9 @@ export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[];
       });
       map.scrollZoom.disable();
       map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-left");
+      // "Show my location" button. The browser asks for permission first; the position stays on the device.
+      const geo = new maplibre.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, fitBoundsOptions: { maxZoom: 15 } });
+      map.addControl(geo, "top-left");
 
       const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
       const bounds = new maplibre.LngLatBounds();
@@ -46,6 +49,29 @@ export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[];
       }
       if (spots.length > 1) map.fitBounds(bounds, { padding: 40, maxZoom: 15, animate: false });
       else if (spots.length === 1) map.jumpTo({ center: [spots[0].lng, spots[0].lat], zoom: 15 });
+
+      // Show the user's own position by default (blue dot). If they are in or near Munich,
+      // zoom so that both they and the spots are visible. Nothing is sent to our server.
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            if (cancelled || !map) return;
+            const me: [number, number] = [pos.coords.longitude, pos.coords.latitude];
+            const dot = document.createElement("div");
+            dot.style.cssText = "width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)";
+            const meMarker = new maplibre.Marker({ element: dot }).setLngLat(me).addTo(map);
+            geo.on("geolocate", () => meMarker.remove()); // the button draws its own dot
+            const nearMunich = Math.abs(me[1] - 48.14) < 0.3 && Math.abs(me[0] - 11.58) < 0.45;
+            if (nearMunich && spots.length) {
+              const b = new maplibre.LngLatBounds(me, me);
+              for (const s of spots) b.extend([s.lng, s.lat]);
+              map.fitBounds(b, { padding: 50, maxZoom: 15 });
+            }
+          },
+          () => {},
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+        );
+      }
     })();
     return () => {
       cancelled = true;
