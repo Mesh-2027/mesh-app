@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { GiftIcon } from "@/components/GiftIcon";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Scanner, type ScannerLabels } from "./Scanner";
 import { StampMark, type StampInfo } from "./StampMark";
 
@@ -39,15 +39,23 @@ export function Wallet({ cards, labels, scanner }: { cards: WalletCard[]; labels
 
       {focused ? (
         <div className="animate-[wallet-in_.28s_ease-out]">
-          <CardFace card={focused} color={COLORS[focus! % COLORS.length]} labels={labels} focused onClick={() => setFocus(null)} />
-          <div className="mt-4 space-y-2">
-            {!focused.complete ? (
-              <button onClick={() => setScanFor(focused.slug)} className="btn w-full py-4 text-lg">
-                📷 {labels.scan}
-              </button>
-            ) : (
-              <Link href={`/voucher/${focused.slug}`} className="btn w-full py-4 text-lg">{labels.voucher}</Link>
-            )}
+          <CardFace
+            card={focused}
+            color={COLORS[focus! % COLORS.length]}
+            labels={labels}
+            focused
+            onClick={() => setFocus(null)}
+            action={
+              !focused.complete ? (
+                <button onClick={() => setScanFor(focused.slug)} className={ACTION}>
+                  <ScanIcon /> {labels.scan}
+                </button>
+              ) : (
+                <Link href={`/voucher/${focused.slug}`} className={ACTION}>{labels.voucher}</Link>
+              )
+            }
+          />
+          <div className="mt-3 space-y-2">
             <div className="flex items-center justify-between px-1 text-sm">
               <Link href={`/challenges/${focused.slug}`} className="font-medium underline">{labels.details}</Link>
               <button onClick={() => setFocus(null)} className="font-semibold text-neutral-600">{labels.done}</button>
@@ -89,8 +97,21 @@ export function Wallet({ cards, labels, scanner }: { cards: WalletCard[]; labels
   );
 }
 
-function CardFace({ card: c, color, labels, focused = false, onClick }: {
-  card: WalletCard; color: string; labels: Labels; focused?: boolean; onClick: () => void;
+// The main action sits inside the focused card: white on the card colour, like Apple Pay.
+const ACTION =
+  "flex w-full items-center justify-center gap-2.5 rounded-2xl bg-white py-3.5 text-lg font-extrabold text-burgundy shadow-[0_4px_0_rgba(0,0,0,0.18)] transition active:translate-y-0.5 active:shadow-none";
+
+function ScanIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+      <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+      <rect x="7" y="7" width="10" height="10" rx="1" />
+    </svg>
+  );
+}
+
+function CardFace({ card: c, color, labels, focused = false, onClick, action }: {
+  card: WalletCard; color: string; labels: Labels; focused?: boolean; onClick: () => void; action?: ReactNode;
 }) {
   return (
     <div
@@ -98,7 +119,7 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
-      style={{ height: CARD_H }}
+      style={{ height: action ? CARD_H + 56 : CARD_H }}
       className={`relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
         focused ? "shadow-[0_18px_40px_rgba(0,0,0,0.35)]" : "shadow-[0_-4px_16px_rgba(0,0,0,0.18)]"
       }`}
@@ -147,6 +168,11 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
           </span>
         ))}
       </div>
+      {action && (
+        <div className="absolute inset-x-5 bottom-5" onClick={(e) => e.stopPropagation()}>
+          {action}
+        </div>
+      )}
     </div>
   );
 }
