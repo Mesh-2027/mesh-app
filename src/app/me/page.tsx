@@ -18,7 +18,7 @@ export default async function MePage() {
     logo: c.brand_logo || null,
     reward: loc(c, "voucher_text", lang),
     stamps: p.stamps,
-    marks: ks.map((k) => ({ studio_name: k.studio_name, studio_slug: k.studio_slug, studio_has_logo: k.studio_has_logo })),
+    marks: ks.map((k) => ({ studio_name: k.studio_name, studio_slug: k.studio_slug, studio_has_logo: k.studio_has_logo, studio_has_photo: k.studio_has_photo })),
     required: p.required,
     complete: !!e.completed_at,
     reqs: [
