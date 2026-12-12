@@ -65,10 +65,9 @@ export default async function Datenschutz() {
 
       <h2>6a. Karte und Bewertungen</h2>
       <p>
-        Auf der Seite „Spots“ zeigen wir eine Karte. Die Kartenbilder werden von den Servern der OpenStreetMap Foundation
-        (St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich) geladen. Dabei wird technisch bedingt
-        deine IP-Adresse an die OpenStreetMap Foundation übermittelt (berechtigtes Interesse an einer nutzbaren Karte,
-        Art. 6 Abs. 1 lit. f DSGVO). Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission. Die Karte wird nur geladen, wenn du die Seite „Spots“ oder ein Spot-Profil öffnest.
+        Auf der Seite „Spots“ zeigen wir eine Karte. Die Kartendaten stammen von OpenStreetMap und werden vom Dienst
+        OpenFreeMap (openfreemap.org, betrieben von Zsolt Ero) geladen. Dabei wird technisch bedingt deine IP-Adresse an
+        OpenFreeMap übermittelt (berechtigtes Interesse an einer nutzbaren Karte, Art. 6 Abs. 1 lit. f DSGVO). Die Karte wird nur geladen, wenn du die Seite „Spots“ oder ein Spot-Profil öffnest.
       </p>
       <p>
         Wenn du einen Spot bewertest, veröffentlichen wir deine Bewertung mit deinem Vornamen und dem ersten Buchstaben deines
