@@ -66,3 +66,6 @@ h1, h2, h3, .slab {
   from { opacity: 0.4; transform: translateY(24px) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
+
+/* Softer, app-coloured look for the OpenStreetMap tiles */
+.mc-tiles { filter: grayscale(0.85) brightness(1.06) contrast(0.92); }
