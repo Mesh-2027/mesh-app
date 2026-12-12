@@ -16,7 +16,7 @@ export function UserTabs({ active, labels, counts }: {
         <Link
           key={key}
           href={href}
-          className={`rounded-xl px-2 py-2.5 text-center transition ${active === key ? "bg-white text-burgundy shadow-sm" : "text-neutral-600"}`}
+          className={`flex items-center justify-center rounded-xl px-2 py-2 text-center leading-tight transition ${active === key ? "bg-white text-burgundy shadow-sm" : "text-neutral-600"}`}
         >
           {labels[key]}
           {counts?.[key] ? <span className="ml-1 text-xs text-neutral-400">{counts[key]}</span> : null}
