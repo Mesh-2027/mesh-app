@@ -101,7 +101,7 @@ This is **one repo for all of Mesh**. The Circuit is the first campaign: studios
 - One **big round button** centred at the bottom (separate from the 3 tabs at the top) switches between the two parts of
   the app: on the Circuit pages (stamp cards, challenges) it reads **"Spots"** and opens the map; on the Spots pages it
   reads **"Challenges"** and goes back to the stamp cards (start page when logged out).
-- **Spots** (`/spots`, public): a map (standard OpenStreetMap tiles, no API key) with a pin for every active studio, plus a
+- **Spots** (`/spots`, public): a map (MapLibre with the free OpenFreeMap "Liberty" style on OpenStreetMap data, Google-Maps-like look, no API key) with a pin for every active studio, plus a
   list with photo, district, disciplines and star rating. The address is turned into a map pin automatically when the studio is saved
   (OpenStreetMap geocoder); the admin can correct the coordinates by hand.
 - **Studio profile** (`/spots/<slug>`), like a Google Maps entry: photo, name, district, rating, "Directions" (Google Maps),
