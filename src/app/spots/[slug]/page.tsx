@@ -30,8 +30,16 @@ export default async function SpotProfile({ params, searchParams }: PageProps<"/
           <img src={`/spots/${s.slug}/photo`} alt={s.name} className="h-52 w-full object-cover" />
         )}
         <div className="p-5">
-          <p className="kicker">{s.district}</p>
-          <h1 className="mt-1 text-3xl font-extrabold">{s.name}</h1>
+          <div className="flex items-center gap-4">
+            {s.has_logo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/spots/${s.slug}/logo`} alt="" className={`h-16 w-16 shrink-0 rounded-2xl bg-white object-contain p-1.5 shadow ${s.has_photo ? "-mt-12" : ""}`} />
+            )}
+            <div className="min-w-0">
+              <p className="kicker">{s.district}</p>
+              <h1 className="mt-1 text-3xl font-extrabold">{s.name}</h1>
+            </div>
+          </div>
           {s.rating_count ? (
             <p className="mt-1 flex items-center gap-2 text-sm">
               <span className="font-bold">{s.rating_avg?.toFixed(1)}</span> <Stars value={s.rating_avg || 0} />

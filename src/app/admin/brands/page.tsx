@@ -20,6 +20,7 @@ export default async function BrandsAdmin({ searchParams }: PageProps<"/admin/br
         <Link href="/admin/brands/new" className="btn btn-sm">+ Add brand</Link>
       </div>
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
+      {sp.deleted && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Brand gelöscht.</p>}
       <AdminSearch value={query} base="/admin/brands" placeholder="Brand suchen" />
       {query && <p className="mb-3 text-sm text-neutral-600">{brands.length} von {all.length} Brands</p>}
       <div className="space-y-3">

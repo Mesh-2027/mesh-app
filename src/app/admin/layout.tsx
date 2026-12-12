@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await requireAdmin();
   return (
     <div lang="en">
-      <nav className="-mx-4 -mt-6 mb-6 flex gap-1 overflow-x-auto bg-ink px-4 py-2 text-sm text-white">
+      <nav className="sticky top-[63px] z-10 -mx-4 -mt-6 mb-6 flex gap-1 overflow-x-auto bg-ink px-4 py-2 text-sm text-white">
         {[
           ["/admin", "Dashboard"],
           ["/admin/studios", "Studios"],

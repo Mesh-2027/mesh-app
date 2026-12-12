@@ -7,7 +7,7 @@ import { Stars } from "@/components/Stars";
 
 export type BrowserSpot = {
   id: string; slug: string; name: string; area: string; disciplines: string[];
-  lat: number | null; lng: number | null; hasPhoto: boolean; ratingAvg: number | null; ratingCount: number;
+  lat: number | null; lng: number | null; hasPhoto: boolean; hasLogo?: boolean; ratingAvg: number | null; ratingCount: number;
 };
 
 // Goals map to disciplines, for people who don't know yet what they want to do.
@@ -132,7 +132,9 @@ export function SpotsBrowser({ spots, labels }: { spots: BrowserSpot[]; labels: 
           {shown.map((s) => (
             <li key={s.id}>
               <Link href={`/spots/${s.slug}`} className="card flex items-center gap-4">
-                {s.hasPhoto ? (
+                {s.hasLogo ? (
+                  <img src={`/spots/${s.slug}/logo`} alt="" className="h-16 w-16 shrink-0 rounded-xl border border-neutral-200 bg-white object-contain p-1" />
+                ) : s.hasPhoto ? (
                   <img src={`/spots/${s.slug}/photo`} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                 ) : (
                   <span className="slab flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-sky text-xl font-extrabold text-burgundy">{s.name.slice(0, 1)}</span>

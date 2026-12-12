@@ -4,6 +4,7 @@ import { getBrand } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
 import { BrandMark } from "@/components/BrandMark";
 import { ToggleActive } from "@/components/ToggleActive";
+import { DeleteEntity } from "@/components/DeleteEntity";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +49,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
         </label>
         <button className="btn">Save</button>
       </form>
+      {b && <DeleteEntity kind="brand" id={b.id} name={b.name} />}
     </div>
   );
 }
