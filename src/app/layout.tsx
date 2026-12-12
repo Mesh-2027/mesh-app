@@ -53,13 +53,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-24">{children}</main>
-        <footer className="bg-ink pb-24 text-sm text-neutral-300">
-          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-6">
-            <span>{t.footer.made}</span>
-            <span className="flex gap-4">
-              <Link href="/impressum">{t.footer.impressum}</Link>
-              <Link href="/datenschutz">{t.footer.privacy}</Link>
-            </span>
+        {/* Compact footer with a fixed height. The middle stays empty because the round button sits there,
+            so it never covers Impressum or Datenschutz. */}
+        <footer className="box-content h-16 bg-ink pb-[env(safe-area-inset-bottom)] text-xs text-neutral-300">
+          <div className="mx-auto grid h-full max-w-3xl grid-cols-[1fr_110px_1fr] items-center px-4">
+            <Link href="/impressum" className="justify-self-start py-2">{t.footer.impressum}</Link>
+            <span aria-hidden />
+            <Link href="/datenschutz" className="justify-self-end py-2">{t.footer.privacy}</Link>
           </div>
         </footer>
         <BottomNav loggedIn={!!user} labels={t.nav} />
