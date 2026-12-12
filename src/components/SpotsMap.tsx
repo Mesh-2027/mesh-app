@@ -16,6 +16,8 @@ export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[];
     (async () => {
       const maplibre = await import("maplibre-gl");
       if (cancelled || !el.current) return;
+      // The bundler can't locate MapLibre's web worker on its own, so we serve it from /public (copied at build time).
+      maplibre.setWorkerUrl(new URL("/maplibre-gl-worker.js", window.location.origin).href);
       map = new maplibre.Map({
         container: el.current,
         style: STYLE,
