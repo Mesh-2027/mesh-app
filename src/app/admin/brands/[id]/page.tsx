@@ -4,6 +4,7 @@ import { getBrand } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
 import { BrandMark } from "@/components/BrandMark";
 import { ToggleActive } from "@/components/ToggleActive";
+import { DeleteEntity } from "@/components/DeleteEntity";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
         {b && <ToggleActive kind="brand" id={b.id} active={b.active} back={`/admin/brands/${b.id}`} />}
       </div>
       {b && <p className="-mt-3 mb-5 text-xs text-neutral-500">Deaktivieren hides the brand and switches off all its challenges. Aktivieren switches them back on.</p>}
+      {sp.error === "inuse" && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Löschen geht nicht: {String(sp.n)} Teilnehmer haben Challenges dieser Brand gestartet. Sonst wären deren Stempel weg. Bitte stattdessen Deaktivieren.</p>}
       {sp.error === "name" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
       {sp.error === "logo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The logo is too large (max 400 KB). PNG or SVG with a transparent background works best.</p>}
       <form action={saveBrand} className="space-y-4">
@@ -48,6 +50,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
         </label>
         <button className="btn">Save</button>
       </form>
+      {b && <DeleteEntity kind="brand" id={b.id} name={b.name} />}
     </div>
   );
 }

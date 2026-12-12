@@ -15,6 +15,33 @@ export async function mapsImportAction(link: string): Promise<MapsImport> {
   return importFromMaps(link);
 }
 
+// Admin: delete a studio or brand for good. Blocked once members have stamps / joined challenges,
+// because deleting would also wipe their stamps (cascade); deactivate those instead.
+export async function deleteStudio(form: FormData) {
+  await requireAdmin();
+  const id = s(form, "id");
+  if (form.get("confirm") !== "on") redirect(`/admin/studios/${id}?error=confirm`);
+  const used = await q1<{ n: number }>("select count(*)::int as n from checkins where studio_id = $1", [id]);
+  if (used && used.n > 0) redirect(`/admin/studios/${id}?error=inuse&n=${used.n}`);
+  await q("delete from studios where id = $1", [id]);
+  revalidatePath("/", "layout");
+  redirect("/admin/studios?deleted=1");
+}
+
+export async function deleteBrand(form: FormData) {
+  await requireAdmin();
+  const id = s(form, "id");
+  if (form.get("confirm") !== "on") redirect(`/admin/brands/${id}?error=confirm`);
+  const used = await q1<{ n: number }>(
+    "select count(*)::int as n from enrollments e join challenges c on c.id = e.challenge_id where c.brand_id = $1",
+    [id],
+  );
+  if (used && used.n > 0) redirect(`/admin/brands/${id}?error=inuse&n=${used.n}`);
+  await q("delete from brands where id = $1", [id]);
+  revalidatePath("/", "layout");
+  redirect("/admin/brands?deleted=1");
+}
+
 // Admin: switch a studio on/off (off = hidden from map/start page, no check-ins).
 export async function toggleStudio(form: FormData) {
   await requireAdmin();
