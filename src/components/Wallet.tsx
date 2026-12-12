@@ -105,8 +105,8 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-white px-1.5">
-            {c.logo ? <img src={c.logo} alt={c.brand} className="h-6 w-auto max-w-[80px] object-contain" /> : <span className="slab text-xs font-bold text-ink">{c.brand.slice(0, 2).toUpperCase()}</span>}
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+            {c.logo ? <img src={c.logo} alt={c.brand} className="h-full w-full object-cover" /> : <span className="slab text-xs font-bold text-ink">{c.brand.slice(0, 2).toUpperCase()}</span>}
           </span>
           <span className="min-w-0">
             <span className="block truncate text-xs uppercase tracking-widest text-white/70">{c.brand}</span>
