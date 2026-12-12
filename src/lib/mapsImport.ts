@@ -26,7 +26,7 @@ async function expand(url: string): Promise<string> {
   return current;
 }
 
-type Parsed = { name?: string; address?: string; lat?: number; lng?: number };
+type Parsed = { name?: string; address?: string; district?: string; lat?: number; lng?: number };
 
 export function parseMapsUrl(url: string): Parsed {
   const out: Parsed = {};
@@ -47,7 +47,18 @@ export function parseMapsUrl(url: string): Parsed {
   if (out.name && out.name.includes(",")) {
     const [first, ...rest] = out.name.split(",").map((x) => x.trim()).filter(Boolean);
     out.name = first;
-    if (rest.length) out.address = rest.filter((x) => !/^(deutschland|germany)$/i.test(x)).join(", ");
+    if (rest.length) {
+      // Google writes "80331 München-Altstadt-Lehel": city + district in one piece.
+      out.address = rest
+        .filter((x) => !/^(deutschland|germany)$/i.test(x))
+        .map((x) => {
+          const m = x.match(/^(\d{5} )?(München|Munich)-(.+)$/);
+          if (!m) return x;
+          out.district = m[3].trim();
+          return `${m[1] || ""}München`;
+        })
+        .join(", ");
+    }
   }
   return out;
 }
@@ -114,11 +125,12 @@ export async function importFromMaps(link: string): Promise<MapsImport> {
       const hit = r.ok ? ((await r.json()) as NomPlace[])[0] : undefined;
       if (hit?.lat && hit.lon) {
         out.lat = parseFloat(hit.lat); out.lng = parseFloat(hit.lon);
-        out.district = districtOf(hit.address);
+        out.district = out.district || districtOf(hit.address);
       }
     }
-    if (p.name) {
-      const box = p.lat != null && p.lng != null ? `&viewbox=${p.lng - 0.01},${p.lat + 0.01},${p.lng + 0.01},${p.lat - 0.01}&bounded=1` : "";
+    if (p.name && out.lat != null && out.lng != null) {
+      const d = 0.003; // ~300 m around the pin, so a same-named place elsewhere is never picked
+      const box = `&viewbox=${out.lng - d},${out.lat + d},${out.lng + d},${out.lat - d}&bounded=1`;
       const r = await fetch(
         `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=1&countrycodes=de&q=${encodeURIComponent(p.name)}${box}`,
         { headers: UA, signal: AbortSignal.timeout(6000) },
@@ -126,13 +138,12 @@ export async function importFromMaps(link: string): Promise<MapsImport> {
       const hit = r.ok ? ((await r.json()) as NomPlace[])[0] : undefined;
       if (hit) {
         const x = hit.extratags || {};
-        out.address = formatAddress(hit.address) || out.address;
-        out.district = districtOf(hit.address) || out.district;
+        out.address = out.address || formatAddress(hit.address);
+        out.district = out.district || districtOf(hit.address);
         out.website = x.website || x["contact:website"] || undefined;
         out.instagram = (x["contact:instagram"] || "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/[/@]/g, "") || undefined;
         out.opening_hours = x.opening_hours ? readableHours(x.opening_hours) : undefined;
         out.disciplines = guessDisciplines(`${p.name} ${hit.name || ""}`, x.sport);
-        if (out.lat == null && hit.lat && hit.lon) { out.lat = parseFloat(hit.lat); out.lng = parseFloat(hit.lon); }
       }
     }
     if (!out.address && out.lat != null && out.lng != null) {
@@ -147,5 +158,6 @@ export async function importFromMaps(link: string): Promise<MapsImport> {
     /* OSM lookup is a bonus; name + pin from the link are still useful */
   }
   if (!out.disciplines?.length && p.name) out.disciplines = guessDisciplines(p.name);
+  console.log("maps import result:", JSON.stringify(out));
   return out;
 }
