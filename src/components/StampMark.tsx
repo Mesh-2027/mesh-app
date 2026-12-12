@@ -9,17 +9,14 @@ export function abbr(name = "") {
 }
 
 export function StampMark({ stamp, className = "" }: { stamp: StampInfo; className?: string }) {
-  if (stamp.studio_has_logo && stamp.studio_slug) {
+  const img = stamp.studio_slug && (stamp.studio_has_logo ? "logo" : stamp.studio_has_photo ? "photo" : null);
+  if (img) {
+    // Round white badge with the whole image centred inside (works for square logos and wide wordmarks alike).
     return (
-      <span className={`flex aspect-square items-center justify-center overflow-hidden rounded-full bg-white p-1 ${className}`} title={stamp.studio_name}>
-        <img src={`/spots/${stamp.studio_slug}/logo`} alt={stamp.studio_name || ""} className="h-full w-full rounded-full object-contain" />
-      </span>
-    );
-  }
-  if (stamp.studio_has_photo && stamp.studio_slug) {
-    return (
-      <span className={`flex aspect-square items-center justify-center overflow-hidden rounded-full bg-white p-1 ${className}`} title={stamp.studio_name}>
-        <img src={`/spots/${stamp.studio_slug}/photo`} alt={stamp.studio_name || ""} className="h-full w-full object-contain" />
+      <span className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-full ${className}`} title={stamp.studio_name}>
+        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-white p-[14%]">
+          <img src={`/spots/${stamp.studio_slug}/${img}`} alt={stamp.studio_name || ""} className="max-h-full max-w-full object-contain" />
+        </span>
       </span>
     );
   }
