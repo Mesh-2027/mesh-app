@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GiftIcon } from "@/components/GiftIcon";
 import { useState } from "react";
 import { Scanner, type ScannerLabels } from "./Scanner";
+import { StampMark, type StampInfo } from "./StampMark";
 
 export type WalletCard = {
   slug: string;
@@ -12,6 +13,7 @@ export type WalletCard = {
   logo: string | null;
   reward: string;
   stamps: number;
+  marks?: StampInfo[];
   required: number;
   reqs: { label: string; ok: boolean }[];
   complete: boolean;
@@ -116,7 +118,10 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
         </span>
       </div>
       <div className="mt-5 grid grid-cols-6 gap-2">
-        {Array.from({ length: c.required }).map((_, k) => (
+        {Array.from({ length: c.required }).map((_, k) =>
+          k < c.stamps && c.marks?.[k] ? (
+            <StampMark key={k} stamp={c.marks[k]} className="bg-white text-ink" />
+          ) : (
           <span
             key={k}
             className={`flex aspect-square items-center justify-center rounded-full text-sm font-bold ${
@@ -125,7 +130,8 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
           >
             {k < c.stamps ? "✓" : k + 1}
           </span>
-        ))}
+          ),
+        )}
       </div>
       {c.reward && (
         <p className="mt-3 flex items-center gap-2 truncate text-sm font-bold">
