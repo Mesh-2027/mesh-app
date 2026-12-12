@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { getChallengeBySlug } from "@/lib/data";
+import { fill, getT, loc } from "@/lib/i18n";
+import { userOverview } from "@/lib/progress";
+import { BrandMark } from "@/components/BrandMark";
+import { StampCard } from "@/components/StampCard";
+import { joinAction } from "@/app/actions/user";
+
+// Challenge page (only after sign-up): rules, reward, the brand's own intro, and the user's stamp card.
+export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
+  const { slug } = await params;
+  const user = await requireUser(`/challenges/${slug}`);
+  const { t, lang } = await getT();
+  const c = await getChallengeBySlug(slug);
+  if (!c) notFound();
+  const { joined } = await userOverview(user.id);
+  const mine = joined.find((j) => j.challenge.id === c.id);
+  const about = lang === "en" && c.brand_about_en?.trim() ? c.brand_about_en : c.brand_about_de;
+  const reward = loc(c, "voucher_text", lang);
+
+  return (
+    <div className="space-y-6">
+      <Link href="/me/challenges" className="text-sm underline">← {t.me.allChallenges}</Link>
+      <div className="rounded-3xl bg-sky p-6">
+        <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} />
+        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-burgundy">{c.brand_name}</p>
+        <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
+        <p className="mt-3">{loc(c, "description", lang)}</p>
+        {!mine && c.active && (
+          <form action={joinAction} className="mt-5">
+            <input type="hidden" name="challenge_id" value={c.id} />
+            <input type="hidden" name="back" value={`/challenges/${c.slug}`} />
+            <button className="btn w-full sm:w-auto">{t.me.join}</button>
+          </form>
+        )}
+      </div>
+
+      {mine && (
+        <section className="card">
+          <h2 className="mb-4 font-bold">{t.me.yourCard}</h2>
+          <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+          {mine.enrollment.completed_at && (
+            <Link href={`/voucher/${c.slug}`} className="btn mt-4 w-full">{t.me.showVoucher}</Link>
+          )}
+        </section>
+      )}
+
+      <section className="card">
+        <h2 className="mb-3 font-bold">{t.me.rulesTitle}</h2>
+        <ul className="space-y-2 text-sm">
+          <li>✓ {fill(t.me.ruleStamps, { n: String(c.stamps_required) })}</li>
+          <li>✓ {fill(t.me.ruleSpots, { n: String(c.min_spots) })}</li>
+          {Object.entries(c.discipline_minimums || {}).map(([d, n]) => (
+            <li key={d}>✓ {fill(t.me.ruleDisc, { n: String(n), d: t.disc[d] || d })}</li>
+          ))}
+          <li className="text-neutral-600">{t.home.steps[1].d}</li>
+        </ul>
+      </section>
+
+      {reward && (
+        <section className="card border-burgundy">
+          <h2 className="mb-1 font-bold">{t.me.reward}</h2>
+          <p className="slab text-xl font-extrabold text-burgundy">{reward}</p>
+          {!mine?.enrollment.completed_at && <p className="mt-1 text-xs text-neutral-500">{t.me.rewardNote}</p>}
+        </section>
+      )}
+
+      {about?.trim() && (
+        <section className="card">
+          <h2 className="mb-3 font-bold">{t.me.about} {c.brand_name}</h2>
+          <p className="whitespace-pre-line text-sm leading-relaxed">{about}</p>
+          {c.brand_website && (
+            <a href={c.brand_website} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

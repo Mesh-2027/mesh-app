@@ -1,0 +1,137 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { useState } from "react";
+import { Scanner, type ScannerLabels } from "./Scanner";
+
+export type WalletCard = {
+  slug: string;
+  title: string;
+  brand: string;
+  logo: string | null;
+  stamps: number;
+  required: number;
+  reqs: { label: string; ok: boolean }[];
+  complete: boolean;
+};
+
+const COLORS = ["bg-burgundy", "bg-ink", "bg-[#2f5d8a]", "bg-[#6b2a5c]", "bg-[#1f6f5c]"];
+const CARD_H = 220;
+const PEEK = 68; // visible part of each card in the stack
+
+type Labels = { details: string; voucher: string; hint: string; scan: string; done: string };
+
+// Apple-Wallet-style stack. Tap a card: it moves into focus, the others drop into a small pile below,
+// and only then the "Stempel holen" button appears (the stamp counts toward the focused card).
+export function Wallet({ cards, labels, scanner }: { cards: WalletCard[]; labels: Labels; scanner: ScannerLabels }) {
+  const [focus, setFocus] = useState<number | null>(null);
+  const [scanFor, setScanFor] = useState<string | null>(null);
+  const focused = focus !== null ? cards[focus] : null;
+
+  return (
+    <div>
+      {scanFor && <Scanner challengeSlug={scanFor} labels={scanner} onClose={() => setScanFor(null)} />}
+
+      {focused ? (
+        <div className="animate-[wallet-in_.28s_ease-out]">
+          <CardFace card={focused} color={COLORS[focus! % COLORS.length]} labels={labels} focused onClick={() => setFocus(null)} />
+          <div className="mt-4 space-y-2">
+            {!focused.complete ? (
+              <button onClick={() => setScanFor(focused.slug)} className="btn w-full py-4 text-lg">
+                📷 {labels.scan}
+              </button>
+            ) : (
+              <Link href={`/voucher/${focused.slug}`} className="btn w-full py-4 text-lg">{labels.voucher}</Link>
+            )}
+            <div className="flex items-center justify-between px-1 text-sm">
+              <Link href={`/challenges/${focused.slug}`} className="font-medium underline">{labels.details}</Link>
+              <button onClick={() => setFocus(null)} className="font-semibold text-neutral-600">{labels.done}</button>
+            </div>
+          </div>
+          {cards.length > 1 && (
+            <div className="mt-8 flex flex-col items-center">
+              {cards.map((c, i) =>
+                i === focus ? null : (
+                  <button
+                    key={c.slug}
+                    onClick={() => setFocus(i)}
+                    aria-label={c.title}
+                    className={`-mt-3 h-10 w-[92%] truncate rounded-t-2xl px-5 pt-2 text-left text-xs font-semibold text-white/85 shadow-[0_-3px_10px_rgba(0,0,0,0.15)] first:mt-0 ${COLORS[i % COLORS.length]}`}
+                  >
+                    {c.brand} · {c.title}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div>
+          <div className="pb-2">
+            {cards.map((c, i) => {
+              const last = i === cards.length - 1;
+              return (
+                <div key={c.slug} style={{ marginBottom: last ? 14 : PEEK - CARD_H, zIndex: i + 1 }} className="relative">
+                  <CardFace card={c} color={COLORS[i % COLORS.length]} labels={labels} onClick={() => setFocus(i)} />
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-center text-xs text-neutral-500">{labels.hint}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CardFace({ card: c, color, labels, focused = false, onClick }: {
+  card: WalletCard; color: string; labels: Labels; focused?: boolean; onClick: () => void;
+}) {
+  return (
+    <div
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
+      style={{ height: CARD_H }}
+      className={`relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
+        focused ? "shadow-[0_18px_40px_rgba(0,0,0,0.35)]" : "shadow-[0_-4px_16px_rgba(0,0,0,0.18)]"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-white px-1.5">
+            {c.logo ? <img src={c.logo} alt={c.brand} className="h-6 w-auto max-w-[80px] object-contain" /> : <span className="slab text-xs font-bold text-ink">{c.brand.slice(0, 2).toUpperCase()}</span>}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-xs uppercase tracking-widest text-white/70">{c.brand}</span>
+            <span className="slab block truncate font-bold">{c.title}</span>
+          </span>
+        </div>
+        <span className="slab shrink-0 text-2xl font-extrabold">
+          {Math.min(c.stamps, c.required)}<span className="text-base text-white/60">/{c.required}</span>
+        </span>
+      </div>
+      <div className="mt-5 grid grid-cols-6 gap-2">
+        {Array.from({ length: c.required }).map((_, k) => (
+          <span
+            key={k}
+            className={`flex aspect-square items-center justify-center rounded-full text-sm font-bold ${
+              k < c.stamps ? "bg-white text-ink" : "border-2 border-dashed border-white/50 text-white/60"
+            }`}
+          >
+            {k < c.stamps ? "✓" : k + 1}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+        {c.complete && <span className="rounded-full bg-white px-2 py-0.5 font-bold text-ink">✓ {labels.voucher}</span>}
+        {c.reqs.map((r) => (
+          <span key={r.label} className={`rounded-full px-2 py-0.5 ${r.ok ? "bg-white/90 text-ink" : "bg-white/15"}`}>
+            {r.ok ? "✓ " : ""}{r.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}

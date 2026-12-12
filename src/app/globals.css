@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-burgundy: #a3243b;
+  --color-burgundy-dark: #7e1a2d;
+  --color-sky: #bcd8f1;
+  --color-sky-light: #e6f0fa;
+  --color-ink: #1d1d20;
+  --color-paper: #f5f3ef;
+  --font-sans: var(--font-roboto);
+  --font-slab: var(--font-roboto-slab);
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+@layer components {
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl bg-burgundy px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-burgundy-dark disabled:opacity-50;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-xl border-2 border-ink px-5 py-3 font-semibold text-ink transition hover:bg-ink hover:text-white;
+}
+.btn-sm {
+  @apply px-3 py-2 text-sm;
+}
+.input {
+  @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base outline-none focus:border-burgundy focus:ring-2 focus:ring-burgundy/20;
+}
+.label {
+  @apply mb-1 block text-sm font-medium;
+}
+.card {
+  @apply rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm;
+}
+.kicker {
+  @apply text-xs font-bold uppercase tracking-[0.2em] text-burgundy;
+}
+}
+
+h1, h2, h3, .slab {
+  font-family: var(--font-roboto-slab), serif;
+}
+.prose-legal h2 {
+  @apply mt-6 mb-2 text-lg font-bold;
+}
+.prose-legal p, .prose-legal li {
+  @apply mb-2 text-sm leading-relaxed;
+}
+.prose-legal ul {
+  @apply list-disc pl-5;
+}
+.table {
+  @apply w-full text-left text-sm;
+}
+.table th {
+  @apply border-b border-neutral-300 py-2 pr-3 font-semibold;
+}
+.table td {
+  @apply border-b border-neutral-100 py-2 pr-3 align-top;
+}
+
+@keyframes wallet-in {
+  from { opacity: 0.4; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
