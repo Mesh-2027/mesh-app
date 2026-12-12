@@ -7,7 +7,7 @@ export default async function SpotsPage() {
   const studios = await listStudios();
   const spots: BrowserSpot[] = studios.map((s) => ({
     id: s.id, slug: s.slug, name: s.name, area: s.district || s.address || "", disciplines: s.disciplines,
-    lat: s.lat, lng: s.lng, hasPhoto: !!s.has_photo, ratingAvg: s.rating_avg ?? null, ratingCount: s.rating_count ?? 0,
+    lat: s.lat, lng: s.lng, hasPhoto: !!s.has_photo, hasLogo: !!s.has_logo, ratingAvg: s.rating_avg ?? null, ratingCount: s.rating_count ?? 0,
   }));
   return (
     <div>

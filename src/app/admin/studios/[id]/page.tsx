@@ -22,6 +22,7 @@ export default async function StudioEdit({ params, searchParams }: PageProps<"/a
         {s && <ToggleActive kind="studio" id={s.id} active={s.active} back={`/admin/studios/${s.id}`} />}
       </div>
       {sp.error === "name" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
+      {sp.error === "logo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The logo is too large (max 400 KB). A square PNG or SVG works best.</p>}
       {sp.error === "photo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The photo is too large (max 700 KB). Make it smaller, e.g. with squoosh.app, and try again.</p>}
       <form action={saveStudio} className="space-y-4">
         <input type="hidden" name="id" value={s?.id || ""} />
@@ -42,6 +43,15 @@ export default async function StudioEdit({ params, searchParams }: PageProps<"/a
           <div><label className="label">Offer (EN, optional)</label><input className="input" name="offer_en" defaultValue={s?.offer_en} placeholder="First class €15 · Wellpass & USC" /></div>
           <div><label className="label">About the studio (DE)</label><textarea className="input" rows={4} name="description_de" defaultValue={s?.description_de} /></div>
           <div><label className="label">About (EN, optional)</label><textarea className="input" rows={4} name="description_en" defaultValue={s?.description_en} /></div>
+        </div>
+        <div>
+          <label className="label">Logo (square PNG/SVG, max 400 KB)</label>
+          {s?.logo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.logo} alt="" className="mb-2 h-16 w-16 rounded-xl border border-neutral-200 bg-white object-contain p-1" />
+          )}
+          <input type="file" name="logo_file" accept="image/png,image/svg+xml,image/jpeg,image/webp" className="text-sm" />
+          {s?.logo && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_logo" /> Remove logo</label>}
         </div>
         <div>
           <label className="label">Photo for the profile (JPG/PNG, max 700 KB, landscape works best)</label>

@@ -28,6 +28,7 @@ export type Studio = {
   instagram: string;
   opening_hours: string;
   photo: string | null;
+  logo?: string | null;
   rating_avg?: number | null;
   rating_count?: number;
 };

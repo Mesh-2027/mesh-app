@@ -47,6 +47,13 @@ export async function saveStudio(form: FormData) {
   } catch {
     redirect(`/admin/studios/${id || "new"}?error=photo`);
   }
+  let logo: string | null;
+  try {
+    logo = await readImage(form, "logo_file", 400_000);
+  } catch {
+    redirect(`/admin/studios/${id || "new"}?error=logo`);
+  }
+  let studioId = id;
   // Map pin: typed coordinates win; otherwise look the address up when it is new or changed.
   let lat = parseFloat(s(form, "lat").replace(",", "."));
   let lng = parseFloat(s(form, "lng").replace(",", "."));
@@ -74,12 +81,16 @@ export async function saveStudio(form: FormData) {
     );
   } else {
     const slug = await uniqueSlug("studios", name);
-    await q(
+    const row = await q1<{ id: string }>(
       `insert into studios (name, address, district, disciplines, website, active, lat, lng, description_de, description_en,
          offer_de, offer_en, instagram, photo, opening_hours, slug)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) returning id`,
       [...vals.slice(0, 14), vals[15], slug],
     );
+    studioId = row?.id || "";
+  }
+  if (studioId && (logo || form.get("remove_logo") === "on")) {
+    await q("update studios set logo = $2 where id = $1", [studioId, logo]);
   }
   revalidatePath("/", "layout");
   redirect("/admin/studios?saved=1");
