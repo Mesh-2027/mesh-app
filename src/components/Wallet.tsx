@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { GiftIcon } from "@/components/GiftIcon";
 import { useState } from "react";
 import { Scanner, type ScannerLabels } from "./Scanner";
 
@@ -9,6 +10,7 @@ export type WalletCard = {
   title: string;
   brand: string;
   logo: string | null;
+  reward: string;
   stamps: number;
   required: number;
   reqs: { label: string; ok: boolean }[];
@@ -16,7 +18,7 @@ export type WalletCard = {
 };
 
 const COLORS = ["bg-burgundy", "bg-ink", "bg-[#2f5d8a]", "bg-[#6b2a5c]", "bg-[#1f6f5c]"];
-const CARD_H = 224; // with max width 360px this is about the 1.6 : 1 shape of a credit card
+const CARD_H = 248; // with max width 360px this is about the 1.6 : 1 shape of a credit card
 const PEEK = 68; // visible part of each card in the stack
 
 type Labels = { details: string; voucher: string; hint: string; scan: string; done: string };
@@ -125,7 +127,13 @@ function CardFace({ card: c, color, labels, focused = false, onClick }: {
           </span>
         ))}
       </div>
-      <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+      {c.reward && (
+        <p className="mt-3 flex items-center gap-2 truncate text-sm font-bold">
+          <GiftIcon size={16} className="shrink-0" />
+          <span className="truncate">{c.reward}</span>
+        </p>
+      )}
+      <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
         {c.complete && <span className="rounded-full bg-white px-2 py-0.5 font-bold text-ink">✓ {labels.voucher}</span>}
         {c.reqs.map((r) => (
           <span key={r.label} className={`rounded-full px-2 py-0.5 ${r.ok ? "bg-white/90 text-ink" : "bg-white/15"}`}>
