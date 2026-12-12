@@ -15,7 +15,7 @@ const STUDIO_COLS = `s.id, s.slug, s.name, s.address, s.district, s.disciplines,
   (select count(*)::int from reviews r where r.studio_id = s.id and not r.hidden) as rating_count`;
 
 export const listStudios = (activeOnly = true) =>
-  q<Studio & { has_photo: boolean; has_logo: boolean }>(`select ${STUDIO_COLS} from studios s ${activeOnly ? "where s.active" : ""} order by s.name`);
+  q<Studio & { has_photo: boolean; has_logo: boolean }>(`select ${STUDIO_COLS} from studios s where ${activeOnly ? "s.active" : "s.deleted_at is null"} order by s.name`);
 export const getStudioBySlug = (slug: string) =>
   q1<Studio & { has_photo: boolean; has_logo: boolean }>(`select ${STUDIO_COLS} from studios s where s.slug = $1`, [slug]);
 export const getStudioPhoto = async (slug: string) =>
@@ -36,10 +36,10 @@ export async function hasVisited(studioId: string, profileId: string) {
   return !!(await q1("select 1 from checkins where studio_id = $1 and profile_id = $2 limit 1", [studioId, profileId]));
 }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export const getStudio = async (id: string) => (UUID.test(id) ? q1<Studio>("select * from studios where id = $1", [id]) : undefined);
+export const getStudio = async (id: string) => (UUID.test(id) ? q1<Studio>("select * from studios where id = $1 and deleted_at is null", [id]) : undefined);
 
-export const listBrands = () => q<Brand>("select * from brands order by name");
-export const getBrand = async (id: string) => (UUID.test(id) ? q1<Brand>("select * from brands where id = $1", [id]) : undefined);
+export const listBrands = () => q<Brand>("select * from brands where deleted_at is null order by name");
+export const getBrand = async (id: string) => (UUID.test(id) ? q1<Brand>("select * from brands where id = $1 and deleted_at is null", [id]) : undefined);
 
 export const listChallenges = (activeOnly = true) =>
   q<Challenge>(`${CHALLENGE_SELECT} ${activeOnly ? "where c.active" : ""} order by c.created_at`);

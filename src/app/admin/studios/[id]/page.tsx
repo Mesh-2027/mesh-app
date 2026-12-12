@@ -22,7 +22,6 @@ export default async function StudioEdit({ params, searchParams }: PageProps<"/a
         <h1 className="text-2xl font-extrabold">{s ? `Edit ${s.name}` : "Add studio / run club"}{s && !s.active && <span className="ml-2 rounded bg-neutral-200 px-2 py-0.5 align-middle text-xs font-normal">inactive</span>}</h1>
         {s && <ToggleActive kind="studio" id={s.id} active={s.active} back={`/admin/studios/${s.id}`} />}
       </div>
-      {sp.error === "inuse" && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Löschen geht nicht: {String(sp.n)} Stempel wurden hier schon geholt. Sonst wären deren Stempel weg. Bitte stattdessen Deaktivieren.</p>}
       {sp.error === "name" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Please enter a name.</p>}
       {sp.error === "logo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The logo is too large (max 400 KB). A square PNG or SVG works best.</p>}
       {sp.error === "photo" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">The photo is too large (max 700 KB). Make it smaller, e.g. with squoosh.app, and try again.</p>}

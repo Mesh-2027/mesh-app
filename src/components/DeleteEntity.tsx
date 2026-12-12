@@ -8,8 +8,8 @@ export function DeleteEntity({ kind, id, name }: { kind: "studio" | "brand"; id:
       <p className="font-bold text-red-800">{kind === "studio" ? "Studio löschen" : "Brand löschen"}</p>
       <p className="mt-1 text-xs text-neutral-600">
         {kind === "studio"
-          ? "Löscht das Studio endgültig, inklusive Bewertungen. Geht nur, solange noch niemand dort einen Stempel geholt hat. Sonst bitte Deaktivieren."
-          : "Löscht die Brand endgültig, inklusive ihrer Challenges und Codes. Geht nur, solange noch niemand eine ihrer Challenges gestartet hat. Sonst bitte Deaktivieren."}
+          ? "Entfernt das Studio aus dem Admin und der App. Stempel, die dort schon geholt wurden, bleiben bei den Teilnehmern erhalten."
+          : "Entfernt die Brand und ihre Challenges aus dem Admin und der App. Wer schon mitmacht, behält seine Stempel und seinen Voucher."}
       </p>
       <label className="mt-3 flex items-center gap-2 text-sm">
         <input type="checkbox" name="confirm" required className="h-4 w-4 accent-red-700" /> Ja, {name} endgültig löschen

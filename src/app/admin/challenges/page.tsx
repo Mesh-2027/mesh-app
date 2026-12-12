@@ -9,8 +9,10 @@ export default async function ChallengesAdmin({ searchParams }: PageProps<"/admi
   const sp = await searchParams;
   const { t } = await getT();
   const brandFilter = typeof sp.brand === "string" ? sp.brand : "";
-  const all = await listChallenges(false);
-  const brands = (await listBrands()).filter((b) => all.some((c) => c.brand_id === b.id));
+  const liveBrands = await listBrands();
+  // Challenges of deleted brands stay in the database (members keep their stamps) but leave the admin list.
+  const all = (await listChallenges(false)).filter((c) => liveBrands.some((b) => b.id === c.brand_id));
+  const brands = liveBrands.filter((b) => all.some((c) => c.brand_id === b.id));
   const challenges = brandFilter ? all.filter((c) => c.brand_id === brandFilter) : all;
   const codes = await q<{ challenge_id: string; total: number; free: number }>(
     "select challenge_id, count(*)::int as total, count(*) filter (where assigned_to is null)::int as free from voucher_codes group by challenge_id",

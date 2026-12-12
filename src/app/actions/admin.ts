@@ -15,15 +15,16 @@ export async function mapsImportAction(link: string): Promise<MapsImport> {
   return importFromMaps(link);
 }
 
-// Admin: delete a studio or brand for good. Blocked once members have stamps / joined challenges,
-// because deleting would also wipe their stamps (cascade); deactivate those instead.
+// Admin: delete a studio or brand. Members' stamps must survive, so once a studio has check-ins
+// (or a brand has members in its challenges) it is only hidden: deleted_at set, switched off,
+// gone from admin and the app, but stamps, progress and vouchers stay. Unused entries are removed for good.
 export async function deleteStudio(form: FormData) {
   await requireAdmin();
   const id = s(form, "id");
   if (form.get("confirm") !== "on") redirect(`/admin/studios/${id}?error=confirm`);
   const used = await q1<{ n: number }>("select count(*)::int as n from checkins where studio_id = $1", [id]);
-  if (used && used.n > 0) redirect(`/admin/studios/${id}?error=inuse&n=${used.n}`);
-  await q("delete from studios where id = $1", [id]);
+  if (used && used.n > 0) await q("update studios set deleted_at = now(), active = false where id = $1", [id]);
+  else await q("delete from studios where id = $1", [id]);
   revalidatePath("/", "layout");
   redirect("/admin/studios?deleted=1");
 }
@@ -36,8 +37,12 @@ export async function deleteBrand(form: FormData) {
     "select count(*)::int as n from enrollments e join challenges c on c.id = e.challenge_id where c.brand_id = $1",
     [id],
   );
-  if (used && used.n > 0) redirect(`/admin/brands/${id}?error=inuse&n=${used.n}`);
-  await q("delete from brands where id = $1", [id]);
+  if (used && used.n > 0) {
+    await q("update brands set deleted_at = now(), active = false where id = $1", [id]);
+    await q("update challenges set active = false where brand_id = $1", [id]);
+  } else {
+    await q("delete from brands where id = $1", [id]);
+  }
   revalidatePath("/", "layout");
   redirect("/admin/brands?deleted=1");
 }
