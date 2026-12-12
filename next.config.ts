@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@electric-sql/pglite", "postgres", "pdf-lib", "@pdf-lib/fontkit", "nodemailer", "qrcode"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg", "pdf-lib", "@pdf-lib/fontkit", "nodemailer", "qrcode"],
   outputFileTracingIncludes: {
     "/admin/studios/[id]/poster": ["./assets/fonts/**"],
   },
