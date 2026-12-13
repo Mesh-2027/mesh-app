@@ -155,6 +155,17 @@ alter table voucher_codes enable row level security;
 alter table enrollments enable row level security;
 alter table checkins enable row level security;
 alter table events enable row level security;
+-- Contact form: kept as a backup copy of what was emailed (and for simple rate limiting).
+create table if not exists contact_messages (
+  id bigserial primary key,
+  profile_id uuid references profiles(id) on delete set null,
+  name text not null default '',
+  email text not null,
+  message text not null,
+  ip text not null default '',
+  created_at timestamptz not null default now()
+);
+alter table contact_messages enable row level security;
 `;
 
 export const SEED = /* sql */ `

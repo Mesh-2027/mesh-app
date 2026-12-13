@@ -57,7 +57,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             so it never covers Impressum or Datenschutz. */}
         <footer className="box-content h-16 bg-ink pb-[env(safe-area-inset-bottom)] text-xs text-neutral-300">
           <div className="mx-auto grid h-full max-w-3xl grid-cols-[1fr_110px_1fr] items-center px-4">
-            <Link href="/impressum" className="justify-self-start py-2">{t.footer.impressum}</Link>
+            <span className="flex gap-4 justify-self-start">
+              <Link href="/impressum" className="py-2">{t.footer.impressum}</Link>
+              <Link href="/kontakt" className="py-2">{t.footer.contact}</Link>
+            </span>
             <span aria-hidden />
             <Link href="/datenschutz" className="justify-self-end py-2">{t.footer.privacy}</Link>
           </div>

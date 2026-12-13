@@ -3,9 +3,9 @@ import "server-only";
 export const mailConfigured = !!(process.env.SMTP_USER && process.env.SMTP_PASS);
 
 // Sends a plain-text email over SMTP (defaults to Gmail). Without SMTP settings it only logs the mail.
-export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
+export async function sendMail(to: string, subject: string, text: string, opts: { replyTo?: string } = {}): Promise<boolean> {
   if (!mailConfigured) {
-    console.log(`\n[mail:dev] To: ${to}\nSubject: ${subject}\n\n${text}\n`);
+    console.log(`\n[mail:dev] To: ${to}${opts.replyTo ? `\nReply-To: ${opts.replyTo}` : ""}\nSubject: ${subject}\n\n${text}\n`);
     return false;
   }
   const nodemailer = (await import("nodemailer")).default;
@@ -21,6 +21,7 @@ export async function sendMail(to: string, subject: string, text: string): Promi
     to,
     subject,
     text,
+    replyTo: opts.replyTo,
   });
   return true;
 }
