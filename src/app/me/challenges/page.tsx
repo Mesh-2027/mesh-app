@@ -49,23 +49,20 @@ export default async function ChallengesTab({ searchParams }: { searchParams: Pr
               </Link>
               <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
               <p className="mt-3 text-sm text-neutral-700">{loc(c, "description", lang)}</p>
-              <div className="mt-4 flex items-center justify-between gap-3">
+              {!s && (
+                <form action={joinAction} className="mt-4">
+                  <input type="hidden" name="challenge_id" value={c.id} />
+                  <button className="btn btn-join w-full">{t.me.join} →</button>
+                </form>
+              )}
+              <div className="mt-4 flex min-h-8 items-center justify-between gap-3 border-t border-neutral-200 pt-3">
                 {s ? (
                   <span className="rounded-full bg-sky px-3 py-1 text-xs font-semibold">
                     {s.enrollment.completed_at ? `✓ ${t.me.complete}` : `${t.me.joined} · ${s.progress.stamps}/${s.progress.required}`}
                   </span>
-                ) : null}
-                {s && <Link href={`/challenges/${c.slug}`} className="text-sm font-medium underline">{t.me.details}</Link>}
+                ) : <span />}
+                <Link href={`/challenges/${c.slug}`} className="text-sm font-semibold text-burgundy hover:underline">{t.me.details} →</Link>
               </div>
-              {!s && (
-                <>
-                  <form action={joinAction}>
-                    <input type="hidden" name="challenge_id" value={c.id} />
-                    <button className="btn btn-join w-full">{t.me.join} →</button>
-                  </form>
-                  <Link href={`/challenges/${c.slug}`} className="mt-2 block text-center text-sm font-medium underline">{t.me.details}</Link>
-                </>
-              )}
             </div>
           );
         })}
