@@ -42,7 +42,7 @@ export default async function MePage() {
       ) : (
         <Wallet
           cards={cards}
-          labels={{ details: t.me.details, voucher: t.me.showVoucher, hint: t.me.tapCard, scan: t.me.scan, done: t.me.done }}
+          labels={{ details: t.me.details, voucher: t.me.showVoucher, cardDone: t.me.cardDone, yourVoucher: t.me.yourVoucher, openVoucher: t.me.openVoucher, hint: t.me.tapCard, scan: t.me.scan, done: t.me.done }}
           scanner={t.scanner}
         />
       )}
