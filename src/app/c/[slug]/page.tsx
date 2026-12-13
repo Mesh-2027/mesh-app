@@ -80,7 +80,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
               </div>
               <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
               <p className="mt-3 text-sm text-neutral-600">{loc(c, "description", lang)}</p>
-              <button className="btn mt-4 w-full">{t.me.join}</button>
+              <button className="btn btn-join mt-4 w-full">{t.me.join} →</button>
             </form>
           ))}
         </div>

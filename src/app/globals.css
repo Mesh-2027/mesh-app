@@ -23,6 +23,10 @@ body {
 .btn-outline {
   @apply inline-flex items-center justify-center rounded-xl border-2 border-ink px-5 py-3 font-semibold text-ink transition hover:bg-ink hover:text-white;
 }
+/* Big join button: the one strong burgundy element on a challenge card. */
+.btn-join {
+  @apply py-3.5 text-lg font-extrabold shadow-[0_4px_0_#6b1c29] active:translate-y-0.5 active:shadow-none;
+}
 .btn-sm {
   @apply px-3 py-2 text-sm;
 }

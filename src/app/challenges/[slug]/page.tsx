@@ -32,7 +32,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
           <form action={joinAction} className="mt-5">
             <input type="hidden" name="challenge_id" value={c.id} />
             <input type="hidden" name="back" value={`/challenges/${c.slug}`} />
-            <button className="btn w-full sm:w-auto">{t.me.join}</button>
+            <button className="btn btn-join w-full sm:w-auto">{t.me.join} →</button>
           </form>
         )}
       </div>
