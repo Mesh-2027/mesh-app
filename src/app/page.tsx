@@ -43,7 +43,9 @@ export default async function Home() {
           <h2 className="mb-2 text-2xl font-bold">{t.home.brandsTitle}</h2>
           <p className="mb-5 text-sm text-neutral-600">{t.home.brandsNote}</p>
           <div className="flex flex-wrap items-center gap-6">
-            {shownBrands.map((b) => <BrandMark key={b.id} name={b.name} logo={b.logo} size={48} />)}
+            {shownBrands.map((b) => (
+              <Link key={b.id} href={`/brands/${b.slug}`} aria-label={b.name} className="transition hover:opacity-80"><BrandMark name={b.name} logo={b.logo} size={48} /></Link>
+            ))}
           </div>
         </section>
       )}

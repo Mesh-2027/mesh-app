@@ -7,7 +7,7 @@ import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
 import { hideFinishedAction, joinAction, leaveAction } from "@/app/actions/user";
-import { extUrl } from "@/lib/extUrl";
+import { instagramHandle } from "@/lib/instagram";
 
 // Challenge page (only after sign-up): rules, reward, the brand's own intro, and the user's stamp card.
 export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
@@ -20,13 +20,14 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
   const mine = joined.find((j) => j.challenge.id === c.id);
   const about = lang === "en" && c.brand_about_en?.trim() ? c.brand_about_en : c.brand_about_de;
   const reward = loc(c, "voucher_text", lang);
+  const tagline = lang === "en" && c.brand_tagline_en?.trim() ? c.brand_tagline_en : c.brand_tagline_de;
 
   return (
     <div className="space-y-6">
       <Link href="/me/challenges" className="text-sm underline">← {t.me.allChallenges}</Link>
       <div className="rounded-3xl bg-sky p-6">
-        <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} />
-        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-burgundy">{c.brand_name}</p>
+        <Link href={`/brands/${c.brand_slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
+        <Link href={`/brands/${c.brand_slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
         <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
         <p className="mt-3">{loc(c, "description", lang)}</p>
         {!mine && c.active && (
@@ -68,15 +69,39 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         </section>
       )}
 
-      {about?.trim() && (
-        <section className="card">
-          <h2 className="mb-3 font-bold">{t.me.about} {c.brand_name}</h2>
-          <p className="whitespace-pre-line text-sm leading-relaxed">{about}</p>
-          {c.brand_website && (
-            <a href={extUrl(c.brand_website)} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
+      {/* Brand story box: cover photo with name + bio, the start of the story, links to profile and Instagram. */}
+      <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+        <Link href={`/brands/${c.brand_slug}`} className="relative block h-44 bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center"
+          style={c.brand_cover_id ? { backgroundImage: `url(/brands/${c.brand_slug}/media/${c.brand_cover_id})` } : undefined}>
+          <span className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/60" />
+          <span className="absolute inset-x-4 bottom-3 flex items-center gap-3 text-white">
+            <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={44} />
+            <span className="min-w-0">
+              <span className="slab block text-lg leading-tight font-extrabold">{c.brand_name}</span>
+              {tagline && <span className="block text-sm opacity-90">{tagline}</span>}
+            </span>
+          </span>
+        </Link>
+        <div className="p-4">
+          {about?.trim() && (
+            <>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">{t.brand.tabs.story}</p>
+              <p className="line-clamp-3 text-sm leading-relaxed">{about.replace(/\s+/g, " ")}</p>
+            </>
           )}
-        </section>
-      )}
+          <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
+            <Link href={`/brands/${c.brand_slug}${about?.trim() ? "?tab=story" : ""}`} className="btn flex-1 py-2.5 text-sm">
+              {about?.trim() ? t.brand.readMore : t.brand.profile} →
+            </Link>
+            {instagramHandle(c.brand_instagram || "") && (
+              <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline btn-sm gap-1.5">
+                <span className="inline-block h-3.5 w-3.5 rounded bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" />
+                {t.brand.follow}
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
       {mine && !mine.enrollment.completed_at && (
         <details className="rounded-2xl border border-neutral-200 bg-white p-4 text-sm">
           <summary className="cursor-pointer font-semibold text-neutral-600">{t.me.leaveTitle}</summary>

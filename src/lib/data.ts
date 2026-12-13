@@ -4,10 +4,11 @@ import { evaluate } from "./rules";
 import { sendMail } from "./mail";
 import { dictFor, fill, loc, type Lang } from "./i18n";
 import { track } from "./auth";
-import type { Brand, Challenge, Checkin, Enrollment, Profile, Review, Studio } from "./types";
+import type { Brand, BrandMedia, BrandProduct, Challenge, Checkin, Enrollment, Profile, Review, Studio } from "./types";
 import { extUrl } from "@/lib/extUrl";
 
-const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website from challenges c join brands b on b.id = c.brand_id`;
+const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website, b.slug as brand_slug, b.tagline_de as brand_tagline_de, b.tagline_en as brand_tagline_en, b.instagram as brand_instagram,
+  (select m.id from brand_media m where m.brand_id = b.id and m.kind = 'cover' limit 1) as brand_cover_id from challenges c join brands b on b.id = c.brand_id`;
 
 // Studio columns without the (large) photo; has_photo tells whether one exists.
 const STUDIO_COLS = `s.id, s.slug, s.name, s.address, s.district, s.disciplines, s.website, s.active, s.lat, s.lng,
@@ -49,6 +50,34 @@ export const getStudio = async (id: string) => (UUID.test(id) ? q1<Studio>("sele
 
 export const listBrands = () => q<Brand>("select * from brands where deleted_at is null order by name");
 export const getBrand = async (id: string) => (UUID.test(id) ? q1<Brand>("select * from brands where id = $1 and deleted_at is null", [id]) : undefined);
+
+export const getBrandBySlug = (slug: string) =>
+  q1<Brand>("select * from brands where slug = $1 and deleted_at is null and active", [slug]);
+export const listBrandMedia = (brandId: string) =>
+  q<BrandMedia>("select id, kind, position from brand_media where brand_id = $1 order by kind, position, created_at", [brandId]);
+export const getBrandMediaImage = async (slug: string, id: string) =>
+  UUID.test(id)
+    ? (await q1<{ image: string }>("select m.image from brand_media m join brands b on b.id = m.brand_id where b.slug = $1 and m.id = $2", [slug, id]))?.image
+    : undefined;
+const PRODUCT_COLS = "p.id, p.brand_id, p.name, p.price::text as price, p.currency, p.url, (p.image is not null) as has_image, p.image_url, p.source, p.available, p.position, p.refreshed_at";
+export const listBrandProducts = (brandId: string, availableOnly = false) =>
+  q<BrandProduct>(`select ${PRODUCT_COLS} from brand_products p where p.brand_id = $1 ${availableOnly ? "and p.available" : ""} order by p.position, p.created_at`, [brandId]);
+export const getProductImage = async (slug: string, id: string) =>
+  UUID.test(id)
+    ? (await q1<{ image: string | null }>("select p.image from brand_products p join brands b on b.id = p.brand_id where b.slug = $1 and p.id = $2", [slug, id]))?.image
+    : undefined;
+export const getBrandProduct = async (brandId: string, id: string) =>
+  UUID.test(id) ? q1<BrandProduct>(`select ${PRODUCT_COLS} from brand_products p where p.brand_id = $1 and p.id = $2`, [brandId, id]) : undefined;
+// Public numbers on the brand profile (only shown when the admin switches them on).
+export const brandStats = async (brandId: string) =>
+  (await q1<{ members: number; stamps: number; spots: number }>(
+    `select (select count(*)::int from enrollments e join challenges c on c.id = e.challenge_id where c.brand_id = $1) as members,
+            (select count(*)::int from checkins k join challenges c on c.id = k.challenge_id where c.brand_id = $1 and k.voided_at is null) as stamps,
+            (select count(*)::int from studios where active and deleted_at is null) as spots`,
+    [brandId],
+  ))!;
+export const listBrandChallenges = (brandId: string) =>
+  q<Challenge>(`${CHALLENGE_SELECT} where c.brand_id = $1 and c.active order by c.created_at desc`, [brandId]);
 
 export const listChallenges = (activeOnly = true) =>
   q<Challenge>(`${CHALLENGE_SELECT} ${activeOnly ? "where c.active" : ""} order by c.created_at`);
