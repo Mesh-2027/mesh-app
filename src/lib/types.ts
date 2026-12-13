@@ -101,6 +101,10 @@ export type Challenge = {
   brand_about_en?: string;
   brand_website?: string;
   brand_slug?: string;
+  brand_tagline_de?: string;
+  brand_tagline_en?: string;
+  brand_instagram?: string;
+  brand_cover_id?: string | null;
 };
 
 export type Checkin = {

@@ -7,7 +7,8 @@ import { track } from "./auth";
 import type { Brand, BrandMedia, BrandProduct, Challenge, Checkin, Enrollment, Profile, Review, Studio } from "./types";
 import { extUrl } from "@/lib/extUrl";
 
-const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website, b.slug as brand_slug from challenges c join brands b on b.id = c.brand_id`;
+const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website, b.slug as brand_slug, b.tagline_de as brand_tagline_de, b.tagline_en as brand_tagline_en, b.instagram as brand_instagram,
+  (select m.id from brand_media m where m.brand_id = b.id and m.kind = 'cover' limit 1) as brand_cover_id from challenges c join brands b on b.id = c.brand_id`;
 
 // Studio columns without the (large) photo; has_photo tells whether one exists.
 const STUDIO_COLS = `s.id, s.slug, s.name, s.address, s.district, s.disciplines, s.website, s.active, s.lat, s.lng,

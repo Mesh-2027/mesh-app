@@ -111,6 +111,8 @@ const de = {
     noChallenge: "Gerade läuft keine Challenge von {brand}. Schau bald wieder vorbei.",
     toShop: "Zum Shop",
     profile: "Zum Brand-Profil",
+    readMore: "Weiterlesen im Profil",
+    follow: "Folgen",
     storyTitle: "Die Story von {brand}",
   },
   me: {
@@ -339,6 +341,8 @@ const en: Dict = {
     noChallenge: "No challenge from {brand} right now. Check back soon.",
     toShop: "Shop now",
     profile: "View brand profile",
+    readMore: "Read more in the profile",
+    follow: "Follow",
     storyTitle: "The {brand} story",
   },
   me: {
