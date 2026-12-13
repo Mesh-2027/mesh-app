@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { getStudioBySlug, stampedToday } from "@/lib/data";
+import { checkinKeyOk, getStudioBySlug, stampedToday } from "@/lib/data";
 import { getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { checkinAction, joinAction } from "@/app/actions/user";
@@ -14,7 +14,9 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
   const { t, lang } = await getT();
   const studio = await getStudioBySlug(slug);
   if (!studio || !studio.active) return <p className="py-10 text-center">{t.checkin.unknown}</p>;
-  const user = await requireUser(`/c/${slug}`);
+  const key = typeof sp.k === "string" ? sp.k : "";
+  const k = `k=${encodeURIComponent(key)}`;
+  const user = await requireUser(`/c/${slug}?${k}`);
   const { joined, open } = await userOverview(user.id);
 
   const header = (
@@ -39,6 +41,19 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
               <StampCard progress={item.progress} stamps={item.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
             </div>
           )}
+          <Link href="/me" className="btn mt-6 w-full">{t.checkin.back}</Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Only the poster link (with its secret key) can give a stamp; a typed /c/<name> link can't.
+  if (!(await checkinKeyOk(studio.id, key))) {
+    return (
+      <div>
+        {header}
+        <div className="card text-center">
+          <p className="text-lg">{t.checkin.scanOnSite}</p>
           <Link href="/me" className="btn mt-6 w-full">{t.checkin.back}</Link>
         </div>
       </div>
@@ -70,7 +85,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
           {open.map((c) => (
             <form key={c.id} action={joinAction} className="card">
               <input type="hidden" name="challenge_id" value={c.id} />
-              <input type="hidden" name="back" value={`/c/${slug}`} />
+              <input type="hidden" name="back" value={`/c/${slug}?${k}`} />
               <div className="flex items-center gap-3">
                 <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={40} />
                 <div className="min-w-0">
@@ -93,6 +108,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
       {header}
       <form action={checkinAction} className="space-y-6">
         <input type="hidden" name="studio" value={slug} />
+        <input type="hidden" name="k" value={key} />
         {preset && <input type="hidden" name="for" value={preset.challenge.slug} />}
         {preset ? (
           <div className="card border-burgundy">
@@ -102,7 +118,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             <p className="text-sm text-neutral-600">
               {preset.progress.stamps}/{preset.progress.required} {t.me.stamps} · {preset.progress.spots}/{preset.progress.minSpots} {t.me.spots}
             </p>
-            {openJoined.length > 1 && <Link href={`/c/${slug}`} className="mt-2 inline-block text-sm underline">{t.checkin.change}</Link>}
+            {openJoined.length > 1 && <Link href={`/c/${slug}?${k}`} className="mt-2 inline-block text-sm underline">{t.checkin.change}</Link>}
           </div>
         ) : (
         <fieldset>

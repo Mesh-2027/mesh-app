@@ -31,11 +31,11 @@ export function Scanner({ challengeSlug, labels, onClose }: { challengeSlug: str
         const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const code = jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
         if (code?.data) {
-          const slug = studioSlugFrom(code.data);
-          if (slug) {
+          const hit = studioLinkFrom(code.data);
+          if (hit) {
             done = true;
             if (navigator.vibrate) navigator.vibrate(60);
-            router.push(`/c/${slug}?for=${encodeURIComponent(challengeSlug)}`);
+            router.push(`/c/${hit.slug}?k=${encodeURIComponent(hit.key)}&for=${encodeURIComponent(challengeSlug)}`);
             return;
           }
           setWrong(true);
@@ -80,11 +80,12 @@ export function Scanner({ challengeSlug, labels, onClose }: { challengeSlug: str
   );
 }
 
-function studioSlugFrom(text: string): string | null {
+// Poster QR = …/c/<studio-slug>?k=<secret key>
+function studioLinkFrom(text: string): { slug: string; key: string } | null {
   try {
     const u = new URL(text, window.location.origin);
     const m = u.pathname.match(/^\/c\/([a-z0-9-]+)\/?$/i);
-    return m ? m[1].toLowerCase() : null;
+    return m ? { slug: m[1].toLowerCase(), key: u.searchParams.get("k") || "" } : null;
   } catch {
     return null;
   }

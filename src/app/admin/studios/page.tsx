@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { listStudios } from "@/lib/data";
+import { listStudios, studioKeys } from "@/lib/data";
 import { baseUrl } from "@/lib/url";
 import { getT } from "@/lib/i18n";
 import { ToggleActive } from "@/components/ToggleActive";
@@ -14,6 +14,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
   const { t } = await getT();
   const studios = all.filter((s) => matches(query, s.name, s.address, s.district, s.slug, ...s.disciplines.map((d) => t.disc[d] || d)));
   const base = await baseUrl();
+  const keys = await studioKeys();
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
@@ -43,7 +44,7 @@ export default async function StudiosAdmin({ searchParams }: PageProps<"/admin/s
                 </div>
               </div>
               <div className="mt-3 grid gap-1 text-xs text-neutral-600">
-                <p>Check-in URL (on poster): <code className="break-all">{base}/c/{s.slug}</code></p>
+                <p>Check-in URL (on poster): <code className="break-all">{base}/c/{s.slug}?k={keys.get(s.id)}</code></p>
                 <p>
                   Referral link: <code className="break-all">{ref}</code> ·{" "}
                   <a className="underline" href={`/admin/qr?text=${encodeURIComponent(ref)}&name=ref-studio-${s.slug}`}>QR (PNG)</a>

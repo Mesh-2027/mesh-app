@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser, track } from "@/lib/auth";
 import { q } from "@/lib/db";
-import { checkIn, getChallenge, getStudioBySlug, hasVisited, hideFinishedChallenge, joinChallenge, leaveChallenge } from "@/lib/data";
+import { checkIn, checkinKeyOk, getChallenge, getStudioBySlug, hasVisited, hideFinishedChallenge, joinChallenge, leaveChallenge } from "@/lib/data";
 import { getLang } from "@/lib/i18n";
 import { safeNext } from "@/lib/url";
 
@@ -35,21 +35,25 @@ export async function hideFinishedAction(form: FormData) {
 
 export async function checkinAction(form: FormData) {
   const slug = String(form.get("studio") || "");
-  const user = await requireUser(`/c/${slug}`);
+  const key = String(form.get("k") || "");
+  const k = `k=${encodeURIComponent(key)}`;
+  const user = await requireUser(`/c/${slug}?${k}`);
   const studio = await getStudioBySlug(slug);
   if (!studio || !studio.active) redirect("/me");
+  // Same check as the page: without the poster's secret key there is no stamp.
+  if (!(await checkinKeyOk(studio.id, key))) redirect(`/c/${slug}?${k}`);
   const challengeId = String(form.get("challenge_id") || "");
   const ft = form.get("first_time");
   const discipline = String(form.get("discipline") || "") || null;
   const forSlug = String(form.get("for") || "");
-  const back = `/c/${slug}?error=pick${forSlug ? `&for=${encodeURIComponent(forSlug)}` : ""}`;
+  const back = `/c/${slug}?${k}&error=pick${forSlug ? `&for=${encodeURIComponent(forSlug)}` : ""}`;
   if (!challengeId || (ft !== "yes" && ft !== "no")) redirect(back);
   if (studio.disciplines.length > 1 && !discipline) redirect(back);
   const res = await checkIn(user, studio, challengeId, ft === "yes", discipline, await getLang());
-  if (!res.ok) redirect(res.reason === "already" ? `/c/${slug}?error=already` : back);
+  if (!res.ok) redirect(res.reason === "already" ? `/c/${slug}?${k}&error=already` : back);
   revalidatePath("/me");
   if (res.completed) redirect(`/voucher/${res.challengeSlug}?new=1`);
-  redirect(`/c/${slug}?done=${res.challengeSlug}`);
+  redirect(`/c/${slug}?${k}&done=${res.challengeSlug}`);
 }
 
 export async function reviewAction(form: FormData) {
