@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -8,6 +7,7 @@ import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { instagramHandle } from "@/lib/instagram";
 import { BrandMark } from "@/components/BrandMark";
+import { GalleryGrid } from "@/components/GalleryGrid";
 
 export const dynamic = "force-dynamic";
 
@@ -137,13 +137,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
           )}
 
           {tab === "gallery" && (
-            <div className="grid grid-cols-3 gap-1.5">
-              {photos.map((m) => (
-                <a key={m.id} href={`/brands/${b.slug}/media/${m.id}`} target="_blank" rel="noopener" className="block aspect-square overflow-hidden rounded-lg bg-neutral-100">
-                  <img src={`/brands/${b.slug}/media/${m.id}`} alt="" loading="lazy" className="h-full w-full object-cover" />
-                </a>
-              ))}
-            </div>
+            <GalleryGrid urls={photos.map((m) => `/brands/${b.slug}/media/${m.id}`)} closeLabel={t.brand.close} />
           )}
 
           {tab === "story" && (

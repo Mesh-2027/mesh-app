@@ -79,10 +79,13 @@ const KEYWORDS: [RegExp, string][] = [
   [/box/i, "boxing"], [/hyrox/i, "hyrox"], [/cycl|spin|ride/i, "cycling"], [/barre/i, "barre"], [/hiit|bootcamp/i, "hiit"],
   [/dance|tanz/i, "dance"], [/swim|schwimm/i, "swimming"], [/breath|atem/i, "breathwork"], [/sound/i, "soundbath"],
   [/medita/i, "meditation"], [/mobility/i, "mobility"], [/gym|fitness|strength|kraft|crossfit/i, "strength"],
+  [/sauna/i, "sauna"], [/cold ?plunge|eisbad|ice ?bath|kaltwasser/i, "coldplunge"], [/kryo|cryo|kältekammer/i, "cryo"],
+  [/infrarot|infrared/i, "infrared"], [/float/i, "floating"], [/massage/i, "massage"], [/kompression|compression|normatec/i, "compression"],
+  [/stretch/i, "stretching"], [/physio/i, "physio"],
 ];
 const OSM_SPORT: Record<string, string> = {
   yoga: "yoga", pilates: "pilates", climbing: "bouldering", boxing: "boxing", running: "running", fitness: "strength",
-  crossfit: "strength", swimming: "swimming", dance: "dance", cycling: "cycling",
+  crossfit: "strength", swimming: "swimming", dance: "dance", cycling: "cycling", sauna: "sauna",
 };
 
 function guessDisciplines(text: string, sport?: string): string[] {

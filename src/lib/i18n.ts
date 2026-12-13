@@ -8,7 +8,7 @@ const de = {
   spots: {
     browse: {
       goalsTitle: "Nach Ziel filtern",
-      goals: { relax: "Runterkommen", strong: "Stärker werden", endurance: "Ausdauer", flexible: "Beweglicher werden", social: "Leute kennenlernen", sweat: "Richtig auspowern" } as Record<string, string>,
+      goals: { relax: "Runterkommen", strong: "Stärker werden", endurance: "Ausdauer", flexible: "Beweglicher werden", social: "Leute kennenlernen", sweat: "Richtig auspowern", recover: "Regenerieren" } as Record<string, string>,
       discTitle: "Nach Sportart filtern",
       all: "Alle",
       sortTitle: "Sortieren:",
@@ -114,6 +114,7 @@ const de = {
     presentedBy: "Präsentiert von",
     backTo: "Zurück zu {title}",
     backHome: "Startseite",
+    close: "Schließen",
     follow: "Folgen",
     storyTitle: "Die Story von {brand}",
   },
@@ -213,6 +214,8 @@ const de = {
     pilates: "Pilates", yoga: "Yoga", running: "Laufen", strength: "Kraft", boxing: "Boxen", cycling: "Cycling",
     bouldering: "Bouldern", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Tanz", swimming: "Schwimmen",
     reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
+    sauna: "Sauna", coldplunge: "Cold Plunge / Eisbad", cryo: "Kältekammer", infrared: "Infrarot", floating: "Floating",
+    massage: "Massage", compression: "Kompression", stretching: "Assisted Stretching", physio: "Physiotherapie",
     other: "Sonstiges",
   } as Record<string, string>,
   contact: {
@@ -240,7 +243,7 @@ const en: Dict = {
   spots: {
     browse: {
       goalsTitle: "Filter by goal",
-      goals: { relax: "Unwind", strong: "Get stronger", endurance: "Build stamina", flexible: "Get more flexible", social: "Meet people", sweat: "Sweat it out" } as Record<string, string>,
+      goals: { relax: "Unwind", strong: "Get stronger", endurance: "Build stamina", flexible: "Get more flexible", social: "Meet people", sweat: "Sweat it out", recover: "Recover" } as Record<string, string>,
       discTitle: "Filter by sport",
       all: "All",
       sortTitle: "Sort:",
@@ -346,6 +349,7 @@ const en: Dict = {
     presentedBy: "Presented by",
     backTo: "Back to {title}",
     backHome: "Home",
+    close: "Close",
     follow: "Follow",
     storyTitle: "The {brand} story",
   },
@@ -445,6 +449,8 @@ const en: Dict = {
     pilates: "Pilates", yoga: "Yoga", running: "Running", strength: "Strength", boxing: "Boxing", cycling: "Cycling",
     bouldering: "Bouldering", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Dance", swimming: "Swimming",
     reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
+    sauna: "Sauna", coldplunge: "Cold Plunge / Ice Bath", cryo: "Cryotherapy", infrared: "Infrared", floating: "Floating",
+    massage: "Massage", compression: "Compression", stretching: "Assisted Stretching", physio: "Physiotherapy",
     other: "Other",
   },
   contact: {

@@ -12,12 +12,13 @@ export type BrowserSpot = {
 
 // Goals map to disciplines, for people who don't know yet what they want to do.
 const GOALS: Record<string, string[]> = {
-  relax: ["yoga", "breathwork", "soundbath", "meditation", "mobility", "pilates"],
+  relax: ["yoga", "breathwork", "soundbath", "meditation", "mobility", "pilates", "sauna", "floating", "massage"],
   strong: ["strength", "hyrox", "bouldering", "boxing", "reformer", "pilates"],
   endurance: ["running", "cycling", "hiit", "hyrox", "boxing", "swimming", "dance"],
   flexible: ["yoga", "pilates", "reformer", "barre", "mobility"],
   social: ["running", "bouldering", "dance"],
-  sweat: ["hiit", "hyrox", "boxing", "cycling", "strength"],
+  sweat: ["hiit", "hyrox", "boxing", "cycling", "strength", "sauna", "infrared"],
+  recover: ["sauna", "coldplunge", "cryo", "infrared", "floating", "massage", "compression", "stretching", "physio", "mobility", "breathwork"],
 };
 
 export type BrowserLabels = {
