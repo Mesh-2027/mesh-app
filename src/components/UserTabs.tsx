@@ -6,8 +6,8 @@ export function UserTabs({ active, labels, counts }: {
   counts?: Partial<Record<"cards" | "challenges" | "finished", number>>;
 }) {
   const tabs = [
-    ["cards", "/me"],
     ["challenges", "/me/challenges"],
+    ["cards", "/me"],
     ["finished", "/me/finished"],
   ] as const;
   return (
