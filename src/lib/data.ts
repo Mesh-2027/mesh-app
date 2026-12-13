@@ -200,3 +200,13 @@ export async function leaveChallenge(profileId: string, challengeId: string) {
   await q("update checkins set voided_at = now() where profile_id = $1 and challenge_id = $2 and voided_at is null", [profileId, challengeId]);
   return true;
 }
+
+// A finished challenge can only be removed from the wallet ("Meine Challenges"); it stays under
+// "Geschaffte Challenges" with its voucher and stamps.
+export async function hideFinishedChallenge(profileId: string, challengeId: string) {
+  const r = await q(
+    "update enrollments set hidden_at = now() where profile_id = $1 and challenge_id = $2 and completed_at is not null and hidden_at is null returning 1",
+    [profileId, challengeId],
+  );
+  return r.length > 0;
+}

@@ -6,7 +6,7 @@ import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
-import { joinAction, leaveAction } from "@/app/actions/user";
+import { hideFinishedAction, joinAction, leaveAction } from "@/app/actions/user";
 
 // Challenge page (only after sign-up): rules, reward, the brand's own intro, and the user's stamp card.
 export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
@@ -88,6 +88,16 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
               <span>{t.me.leaveConfirm}</span>
             </label>
             <button className="btn-outline btn-sm mt-3 border-red-300 text-red-700 hover:border-red-700 hover:bg-red-700">{t.me.leaveButton}</button>
+          </form>
+        </details>
+      )}
+      {mine?.enrollment.completed_at && !mine.enrollment.hidden_at && (
+        <details className="rounded-2xl border border-neutral-200 bg-white p-4 text-sm">
+          <summary className="cursor-pointer font-semibold text-neutral-600">{t.me.hideTitle}</summary>
+          <form action={hideFinishedAction} className="mt-3">
+            <input type="hidden" name="challenge_id" value={c.id} />
+            <p className="text-neutral-700">{t.me.hideText}</p>
+            <button className="btn-outline btn-sm mt-3">{t.me.hideButton}</button>
           </form>
         </details>
       )}

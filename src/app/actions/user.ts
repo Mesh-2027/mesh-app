@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser, track } from "@/lib/auth";
 import { q } from "@/lib/db";
-import { checkIn, getChallenge, getStudioBySlug, hasVisited, joinChallenge, leaveChallenge } from "@/lib/data";
+import { checkIn, getChallenge, getStudioBySlug, hasVisited, hideFinishedChallenge, joinChallenge, leaveChallenge } from "@/lib/data";
 import { getLang } from "@/lib/i18n";
 import { safeNext } from "@/lib/url";
 
@@ -23,6 +23,14 @@ export async function leaveAction(form: FormData) {
   if (await leaveChallenge(user.id, id)) await track(user.id, "challenge_left", { challenge_id: id });
   revalidatePath("/me");
   redirect("/me/challenges");
+}
+
+export async function hideFinishedAction(form: FormData) {
+  const user = await requireUser();
+  const id = String(form.get("challenge_id") || "");
+  if (id && (await hideFinishedChallenge(user.id, id))) await track(user.id, "challenge_hidden", { challenge_id: id });
+  revalidatePath("/me");
+  redirect("/me/finished");
 }
 
 export async function checkinAction(form: FormData) {
