@@ -1,0 +1,142 @@
+"use server";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
+import { q, q1 } from "@/lib/db";
+import { formImage } from "@/lib/images";
+import { copyImage, listShopifyProducts, productFromUrl, safeUrl, type ShopProduct } from "@/lib/productImport";
+import { refreshProducts } from "@/lib/productRefresh";
+import { extUrl } from "@/lib/extUrl";
+
+const MAX_PHOTOS = 12;
+const MAX_PRODUCTS = 12;
+const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+const back = (id: string, params: string) => `/admin/brands/${id}?${params}`;
+
+async function brandId(form: FormData) {
+  await requireAdmin();
+  const id = s(form, "brand_id");
+  const b = await q1<{ id: string }>("select id from brands where id = $1", [id]);
+  if (!b) redirect("/admin/brands");
+  return b.id;
+}
+
+function done(id: string, params: string): never {
+  revalidatePath("/brands", "layout");
+  redirect(back(id, params));
+}
+
+// Gallery: upload one or more photos (each resized to max 1600 px).
+export async function addBrandPhotos(form: FormData) {
+  const id = await brandId(form);
+  const files = form.getAll("photos");
+  const have = (await q1<{ n: number }>("select count(*)::int as n from brand_media where brand_id = $1 and kind = 'photo'", [id]))!.n;
+  let added = 0;
+  for (const f of files) {
+    if (have + added >= MAX_PHOTOS) break;
+    let img: string | null;
+    try {
+      img = await formImage(f, 1600);
+    } catch {
+      done(id, "error=photo#gallery");
+    }
+    if (!img) continue;
+    await q("insert into brand_media (brand_id, kind, image, position) values ($1, 'photo', $2, $3)", [id, img, have + added]);
+    added++;
+  }
+  done(id, `msg=photos-${added}#gallery`);
+}
+
+export async function deleteBrandMedia(form: FormData) {
+  const id = await brandId(form);
+  await q("delete from brand_media where id = $1 and brand_id = $2", [s(form, "id"), id]);
+  done(id, `msg=deleted#${s(form, "kind") === "cover" ? "profile" : "gallery"}`);
+}
+
+// Moves a photo or product one place up or down.
+export async function moveBrandItem(form: FormData) {
+  const id = await brandId(form);
+  const table = s(form, "table") === "products" ? "brand_products" : "brand_media";
+  const extra = table === "brand_media" ? "and kind = 'photo'" : "";
+  const rows = await q<{ id: string }>(`select id from ${table} where brand_id = $1 ${extra} order by position, created_at`, [id]);
+  const i = rows.findIndex((r) => r.id === s(form, "id"));
+  const j = s(form, "dir") === "up" ? i - 1 : i + 1;
+  if (i >= 0 && j >= 0 && j < rows.length) [rows[i], rows[j]] = [rows[j], rows[i]];
+  for (let k = 0; k < rows.length; k++) await q(`update ${table} set position = $2 where id = $1`, [rows[k].id, k]);
+  done(id, `#${table === "brand_products" ? "products" : "gallery"}`);
+}
+
+async function insertProduct(id: string, p: ShopProduct) {
+  const n = (await q1<{ n: number }>("select count(*)::int as n from brand_products where brand_id = $1", [id]))!.n;
+  if (n >= MAX_PRODUCTS) return "full";
+  const dup = await q1("select 1 from brand_products where brand_id = $1 and url = $2", [id, p.url]);
+  if (dup) return "dup";
+  const image = await copyImage(p.imageUrl);
+  await q(
+    `insert into brand_products (brand_id, name, price, currency, url, image, image_url, source, available, position, refreshed_at)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, now())`,
+    [id, p.name.slice(0, 140), p.price, p.currency || "EUR", p.url, image, p.imageUrl, p.source, p.available, n],
+  );
+  return "ok";
+}
+
+// Paste a product page link: name, photo, price and stock come straight from the shop.
+export async function addProductFromUrl(form: FormData) {
+  const id = await brandId(form);
+  const url = s(form, "url");
+  if (!safeUrl(url)) done(id, "error=url#products");
+  const p = await productFromUrl(url);
+  if (!p) done(id, `error=fetch&url=${encodeURIComponent(url)}#products`);
+  const r = await insertProduct(id, p);
+  done(id, r === "ok" ? "msg=product#products" : `error=${r}#products`);
+}
+
+// Shopify: add the products ticked in the list.
+export async function importShopifyProducts(form: FormData) {
+  const id = await brandId(form);
+  const domain = s(form, "domain");
+  const picked = new Set(form.getAll("pick").map(String));
+  const list = await listShopifyProducts(domain);
+  if (!list) done(id, "error=shop#products");
+  await q("update brands set shop_domain = $2 where id = $1", [id, domain]);
+  let added = 0;
+  for (const p of list.filter((x) => picked.has(x.url))) {
+    const r = await insertProduct(id, p);
+    if (r === "full") break;
+    if (r === "ok") added++;
+  }
+  done(id, `msg=imported-${added}#products`);
+}
+
+// Fallback for shops that block automatic reading: enter the product by hand.
+export async function addProductManual(form: FormData) {
+  const id = await brandId(form);
+  const name = s(form, "name");
+  if (!name) done(id, "error=name#products");
+  let image: string | null;
+  try {
+    image = await formImage(form.get("image"), 700);
+  } catch {
+    done(id, "error=photo#products");
+  }
+  const n = (await q1<{ n: number }>("select count(*)::int as n from brand_products where brand_id = $1", [id]))!.n;
+  if (n >= MAX_PRODUCTS) done(id, "error=full#products");
+  const price = parseFloat(s(form, "price").replace(",", "."));
+  await q(
+    `insert into brand_products (brand_id, name, price, url, image, source, position) values ($1,$2,$3,$4,$5,'manual',$6)`,
+    [id, name.slice(0, 140), Number.isFinite(price) ? price : null, s(form, "url") ? extUrl(s(form, "url")) : "", image, n],
+  );
+  done(id, "msg=product#products");
+}
+
+export async function deleteProduct(form: FormData) {
+  const id = await brandId(form);
+  await q("delete from brand_products where id = $1 and brand_id = $2", [s(form, "id"), id]);
+  done(id, "msg=deleted#products");
+}
+
+export async function refreshBrandProducts(form: FormData) {
+  const id = await brandId(form);
+  const r = await refreshProducts(id);
+  done(id, `msg=refreshed-${r.updated}-${r.checked}#products`);
+}

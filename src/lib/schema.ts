@@ -155,6 +155,39 @@ alter table voucher_codes enable row level security;
 alter table enrollments enable row level security;
 alter table checkins enable row level security;
 alter table events enable row level security;
+-- Brand profiles (Dec 2026): Instagram, short bio, cover + gallery photos, shop products.
+alter table brands add column if not exists instagram text not null default '';
+alter table brands add column if not exists tagline_de text not null default '';
+alter table brands add column if not exists tagline_en text not null default '';
+alter table brands add column if not exists shop_domain text not null default '';
+alter table brands add column if not exists show_stats boolean not null default false;
+create table if not exists brand_media (
+  id uuid primary key default gen_random_uuid(),
+  brand_id uuid not null references brands(id) on delete cascade,
+  kind text not null default 'photo',
+  image text not null,
+  position int not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists brand_media_brand_idx on brand_media(brand_id, kind, position);
+alter table brand_media enable row level security;
+create table if not exists brand_products (
+  id uuid primary key default gen_random_uuid(),
+  brand_id uuid not null references brands(id) on delete cascade,
+  name text not null,
+  price numeric,
+  currency text not null default 'EUR',
+  url text not null default '',
+  image text,
+  image_url text not null default '',
+  source text not null default 'manual',
+  available boolean not null default true,
+  position int not null default 0,
+  refreshed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists brand_products_brand_idx on brand_products(brand_id, position);
+alter table brand_products enable row level security;
 -- Contact form: kept as a backup copy of what was emailed (and for simple rate limiting).
 create table if not exists contact_messages (
   id bigserial primary key,

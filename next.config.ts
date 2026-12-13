@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     "/admin/studios/[id]/poster": ["./assets/fonts/**"],
   },
   experimental: {
-    serverActions: { bodySizeLimit: "2mb" },
+    serverActions: { bodySizeLimit: "4mb" },
   },
   turbopack: {
     rules: {

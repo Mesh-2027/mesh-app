@@ -54,6 +54,28 @@ export type Brand = {
   active: boolean;
   about_de: string;
   about_en: string;
+  instagram: string;
+  tagline_de: string;
+  tagline_en: string;
+  shop_domain: string;
+  show_stats: boolean;
+};
+
+export type BrandMedia = { id: string; kind: "cover" | "photo"; position: number };
+
+export type BrandProduct = {
+  id: string;
+  brand_id: string;
+  name: string;
+  price: string | null;
+  currency: string;
+  url: string;
+  has_image: boolean;
+  image_url: string;
+  source: string;
+  available: boolean;
+  position: number;
+  refreshed_at: Date | null;
 };
 
 export type Challenge = {
@@ -78,6 +100,7 @@ export type Challenge = {
   brand_about_de?: string;
   brand_about_en?: string;
   brand_website?: string;
+  brand_slug?: string;
 };
 
 export type Checkin = {

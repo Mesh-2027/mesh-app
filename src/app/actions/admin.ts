@@ -8,6 +8,8 @@ import { uniqueSlug, slugify } from "@/lib/slug";
 import { DISCIPLINES } from "@/lib/i18n";
 import { importFromMaps, type MapsImport } from "@/lib/mapsImport";
 import { extUrl } from "@/lib/extUrl";
+import { formImage } from "@/lib/images";
+import { instagramHandle } from "@/lib/instagram";
 
 // Admin: paste a Google Maps link, get the studio fields back to fill the form.
 export async function mapsImportAction(link: string): Promise<MapsImport> {
@@ -145,28 +147,44 @@ export async function saveBrand(form: FormData) {
   const name = s(form, "name");
   if (!name) redirect(`/admin/brands/${id || "new"}?error=name`);
   let logo: string | null;
+  let cover: string | null;
   try {
     logo = await readImage(form, "logo_file", 400_000);
   } catch {
     redirect(`/admin/brands/${id || "new"}?error=logo`);
   }
+  try {
+    cover = await formImage(form.get("cover_file"), 1800);
+  } catch {
+    redirect(`/admin/brands/${id || "new"}?error=cover`);
+  }
   const removeLogo = form.get("remove_logo") === "on";
   const show = form.get("show_on_home") === "on";
+  const fields = [
+    name, extUrl(s(form, "website")), show, s(form, "about_de"), s(form, "about_en"),
+    instagramHandle(s(form, "instagram")), s(form, "tagline_de"), s(form, "tagline_en"), form.get("show_stats") === "on",
+  ];
+  let brandId = id;
   if (id) {
     await q(
-      `update brands set name=$1, website=$2, show_on_home=$3,
-         logo = case when $5::boolean then null when $4::text is not null then $4 else logo end,
-         about_de=$7, about_en=$8
-       where id=$6`,
-      [name, extUrl(s(form, "website")), show, logo, removeLogo, id, s(form, "about_de"), s(form, "about_en")],
+      `update brands set name=$1, website=$2, show_on_home=$3, about_de=$4, about_en=$5,
+         instagram=$6, tagline_de=$7, tagline_en=$8, show_stats=$9,
+         logo = case when $11::boolean then null when $10::text is not null then $10 else logo end
+       where id=$12`,
+      [...fields, logo, removeLogo, id],
     );
   } else {
-    await q(`insert into brands (name, website, show_on_home, logo, slug, about_de, about_en) values ($1,$2,$3,$4,$5,$6,$7)`, [
-      name, extUrl(s(form, "website")), show, logo, await uniqueSlug("brands", name), s(form, "about_de"), s(form, "about_en"),
-    ]);
+    const row = await q1<{ id: string }>(
+      `insert into brands (name, website, show_on_home, about_de, about_en, instagram, tagline_de, tagline_en, show_stats, logo, slug)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+      [...fields, logo, await uniqueSlug("brands", name)],
+    );
+    brandId = row!.id;
   }
+  if (cover || form.get("remove_cover") === "on") await q("delete from brand_media where brand_id = $1 and kind = 'cover'", [brandId]);
+  if (cover) await q("insert into brand_media (brand_id, kind, image) values ($1, 'cover', $2)", [brandId, cover]);
   revalidatePath("/", "layout");
-  redirect("/admin/brands?saved=1");
+  redirect(id ? `/admin/brands/${id}?saved=1` : `/admin/brands/${brandId}?saved=1`);
 }
 
 export async function saveChallenge(form: FormData) {

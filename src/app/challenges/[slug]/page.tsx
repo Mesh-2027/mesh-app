@@ -25,8 +25,8 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
     <div className="space-y-6">
       <Link href="/me/challenges" className="text-sm underline">← {t.me.allChallenges}</Link>
       <div className="rounded-3xl bg-sky p-6">
-        <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} />
-        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-burgundy">{c.brand_name}</p>
+        <Link href={`/brands/${c.brand_slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
+        <Link href={`/brands/${c.brand_slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
         <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
         <p className="mt-3">{loc(c, "description", lang)}</p>
         {!mine && c.active && (
@@ -72,9 +72,10 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         <section className="card">
           <h2 className="mb-3 font-bold">{t.me.about} {c.brand_name}</h2>
           <p className="whitespace-pre-line text-sm leading-relaxed">{about}</p>
-          {c.brand_website && (
-            <a href={extUrl(c.brand_website)} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
-          )}
+          <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium">
+            <Link href={`/brands/${c.brand_slug}`} className="text-burgundy underline">{t.brand.profile} →</Link>
+            {c.brand_website && <a href={extUrl(c.brand_website)} target="_blank" rel="noopener" className="underline">{t.me.website}</a>}
+          </div>
         </section>
       )}
       {mine && !mine.enrollment.completed_at && (
