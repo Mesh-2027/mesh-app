@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
+import { StampImage } from "./StampImage";
+
 // One collected stamp: the studio's logo, else its photo, else a two-letter abbreviation.
 export type StampInfo = { studio_name?: string; studio_slug?: string; studio_has_logo?: boolean; studio_has_photo?: boolean };
 
@@ -11,10 +12,10 @@ export function abbr(name = "") {
 export function StampMark({ stamp, className = "" }: { stamp: StampInfo; className?: string }) {
   const img = stamp.studio_slug && (stamp.studio_has_logo ? "logo" : stamp.studio_has_photo ? "photo" : null);
   if (img) {
-    // The image fills the whole circle (cropped to round, like a profile picture).
+    // The image fills the circle; very wide/tall images are shown whole (see StampImage).
     return (
       <span className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-full ${className}`} title={stamp.studio_name}>
-        <img src={`/spots/${stamp.studio_slug}/${img}`} alt={stamp.studio_name || ""} className="absolute inset-0 h-full w-full rounded-full bg-white object-cover" />
+        <StampImage src={`/spots/${stamp.studio_slug}/${img}`} alt={stamp.studio_name || ""} />
       </span>
     );
   }
