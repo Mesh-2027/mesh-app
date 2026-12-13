@@ -95,7 +95,7 @@ const de = {
     mailBody: "Hi {name},\n\nhier ist dein Login-Link für den Munich Circuit:\n{link}\n\nDer Link ist 30 Minuten gültig.\n\nBis bald im Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Galerie", products: "Produkte", story: "Story" },
+    tabs: { challenge: "Challenge", gallery: "Galerie", story: "Story" },
     members: "machen mit",
     stamps: "Stempel",
     spots: "Spots",
@@ -109,7 +109,6 @@ const de = {
     teaserText: "Melde dich kostenlos an, um die Challenge und deine Belohnung zu sehen.",
     teaserCta: "Kostenlos anmelden",
     noChallenge: "Gerade läuft keine Challenge von {brand}. Schau bald wieder vorbei.",
-    toShop: "Zum Shop",
     profile: "Zum Brand-Profil",
     readMore: "Weiterlesen im Profil",
     presentedBy: "Präsentiert von",
@@ -328,7 +327,7 @@ const en: Dict = {
     mailBody: "Hi {name},\n\nhere's your login link for the Munich Circuit:\n{link}\n\nThe link is valid for 30 minutes.\n\nSee you on the Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Gallery", products: "Products", story: "Story" },
+    tabs: { challenge: "Challenge", gallery: "Gallery", story: "Story" },
     members: "taking part",
     stamps: "stamps",
     spots: "spots",
@@ -342,7 +341,6 @@ const en: Dict = {
     teaserText: "Sign up for free to see the challenge and your reward.",
     teaserCta: "Sign up for free",
     noChallenge: "No challenge from {brand} right now. Check back soon.",
-    toShop: "Shop now",
     profile: "View brand profile",
     readMore: "Read more in the profile",
     presentedBy: "Presented by",

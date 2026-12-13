@@ -2,19 +2,14 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBrand, listBrandMedia, listBrandProducts } from "@/lib/data";
+import { getBrand, listBrandMedia } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
-import {
-  addProductManual, deleteBrandMedia, deleteProduct,
-  importShopifyProducts, moveBrandItem, refreshBrandProducts,
-} from "@/app/actions/brandProfile";
-import { listShopifyProducts } from "@/lib/productImport";
+import { deleteBrandMedia, moveBrandItem } from "@/app/actions/brandProfile";
 import { BrandMark } from "@/components/BrandMark";
 import { ToggleActive } from "@/components/ToggleActive";
 import { DeleteEntity } from "@/components/DeleteEntity";
 import { GalleryUploader } from "@/components/GalleryUploader";
 import { ShrinkFileInput } from "@/components/ShrinkFileInput";
-import { ProductLinkForm } from "@/components/ProductLinkForm";
 
 export const dynamic = "force-dynamic";
 
@@ -23,22 +18,11 @@ const ERRORS: Record<string, string> = {
   logo: "The logo is too large (max 400 KB). PNG or SVG with a transparent background works best.",
   cover: "Das Titelbild konnte nicht gespeichert werden (max. 4 MB, JPG/PNG/WebP).",
   photo: "Ein Foto konnte nicht gespeichert werden (max. 4 MB pro Upload, JPG/PNG/WebP).",
-  url: "Das ist kein gültiger Link.",
-  fetch: "Aus diesem Link konnte ich kein Produkt lesen. Manche Shops blocken automatische Abrufe. Trag das Produkt dann unten von Hand ein.",
-  shop: "Das scheint kein Shopify-Shop zu sein (oder er blockt den Abruf). Füge die Produkte dann einzeln per Link hinzu.",
-  full: "Maximal 12 Produkte pro Brand.",
-  dup: "Dieses Produkt ist schon drin.",
 };
 
 function message(msg: string) {
-  if (msg === "product") return "Produkt hinzugefügt.";
-  if (msg === "deleted") return "Gelöscht.";
-  let m = msg.match(/^photos-(\d+)$/);
+  const m = msg.match(/^photos-(\d+)$/);
   if (m) return `${m[1]} Foto(s) hinzugefügt.`;
-  m = msg.match(/^imported-(\d+)$/);
-  if (m) return `${m[1]} Produkt(e) importiert.`;
-  m = msg.match(/^refreshed-(\d+)-(\d+)$/);
-  if (m) return `${m[1]} von ${m[2]} Produkten aktualisiert.`;
   return "";
 }
 
@@ -47,16 +31,13 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
   const sp = await searchParams;
   const b = id === "new" ? null : await getBrand(id);
   if (id !== "new" && !b) notFound();
-  const [media, products] = b ? await Promise.all([listBrandMedia(b.id), listBrandProducts(b.id)]) : [[], []];
+  const media = b ? await listBrandMedia(b.id) : [];
   const cover = media.find((m) => m.kind === "cover");
   const photos = media.filter((m) => m.kind === "photo");
-  const shopQuery = typeof sp.shop === "string" ? sp.shop : "";
-  const shopList = b && shopQuery ? await listShopifyProducts(shopQuery) : null;
-  const have = new Set(products.map((p) => p.url));
   const err = typeof sp.error === "string" ? ERRORS[sp.error] : "";
   const msg = typeof sp.msg === "string" ? message(sp.msg) : "";
-  // Messages about gallery/products are shown in that section (the page is long; a message at the top goes unseen).
-  const section = typeof sp.msg === "string" ? (/^(product|imported|refreshed)/.test(sp.msg) ? "products" : sp.msg === "deleted" ? "products" : "") : typeof sp.error === "string" && ["url", "fetch", "shop", "full", "dup", "photo"].includes(sp.error) ? "products" : "";
+  // Gallery messages are shown in the gallery section (the page is long; a message at the top goes unseen).
+  const section = typeof sp.msg === "string" ? (/^photos-/.test(sp.msg) ? "gallery" : "") : sp.error === "photo" ? "gallery" : "";
   const inSection = section !== "";
   const banner = (
     <>
@@ -64,7 +45,6 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
       {err && <p className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</p>}
     </>
   );
-  const price = (v: string | null) => (v == null ? "" : `${Number(v).toFixed(2).replace(".", ",")} €`);
 
   return (
     <div className="max-w-xl">
@@ -125,6 +105,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
       {b && (
         <>
           <H id="gallery">Galerie ({photos.length}/12)</H>
+          {section === "gallery" && banner}
           {photos.length > 0 && (
             <div className="mb-4 grid grid-cols-3 gap-2">
               {photos.map((m, i) => (
@@ -146,90 +127,6 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
           )}
           {photos.length < 12 && <GalleryUploader brandId={b.id} free={12 - photos.length} />}
 
-          <H id="products">Produkte ({products.length}/12)</H>
-          {section === "products" && banner}
-          {products.length > 0 && (
-            <ul className="mb-3 space-y-2">
-              {products.map((p, i) => (
-                <li key={p.id} className={`card flex items-center gap-3 p-3 ${p.available ? "" : "opacity-60"}`}>
-                  <span className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-neutral-50">
-                    {(p.has_image || p.image_url) && <img src={p.has_image ? `/brands/${b.slug}/product/${p.id}` : p.image_url} alt="" className="h-full w-full object-contain" />}
-                  </span>
-                  <div className="min-w-0 flex-1 text-sm">
-                    <p className="truncate font-bold">{p.name}</p>
-                    <p className="text-neutral-600">
-                      {price(p.price)}
-                      {!p.available && " · ausverkauft (im Profil ausgeblendet)"}
-                      {p.source !== "manual" && <span className="text-neutral-400"> · aus dem Shop</span>}
-                    </p>
-                  </div>
-                  <span className="flex gap-1">
-                    <MoveButton brand={b.id} id={p.id} table="products" dir="up" disabled={i === 0} />
-                    <MoveButton brand={b.id} id={p.id} table="products" dir="down" disabled={i === products.length - 1} />
-                  </span>
-                  <form action={deleteProduct}>
-                    <input type="hidden" name="brand_id" value={b.id} /><input type="hidden" name="id" value={p.id} />
-                    <button className="px-1 text-red-700" title="Löschen">✕</button>
-                  </form>
-                </li>
-              ))}
-            </ul>
-          )}
-          {products.some((p) => p.source !== "manual") && (
-            <form action={refreshBrandProducts} className="mb-4">
-              <input type="hidden" name="brand_id" value={b.id} />
-              <p className="text-xs text-neutral-500">
-                Preise und Verfügbarkeit werden jeden Morgen automatisch aus dem Shop aktualisiert.{" "}
-                <button className="font-medium text-burgundy underline">Jetzt aktualisieren</button>
-              </p>
-            </form>
-          )}
-
-          {products.length < 12 && (
-            <div className="space-y-4">
-              <ProductLinkForm brandId={b.id} />
-
-              <div className="card space-y-3">
-                <p className="font-bold">Aus Shopify-Shop auswählen</p>
-                <form method="get" action={`/admin/brands/${b.id}#products`} className="flex gap-2">
-                  <input className="input" name="shop" defaultValue={shopQuery || b.shop_domain || b.website} placeholder="shop-adresse.de" />
-                  <button className="btn-outline btn-sm shrink-0">Produkte laden</button>
-                </form>
-                {shopQuery && !shopList && <p className="text-sm text-red-700">{ERRORS.shop}</p>}
-                {shopList && (
-                  <form action={importShopifyProducts} className="space-y-3">
-                    <input type="hidden" name="brand_id" value={b.id} />
-                    <input type="hidden" name="domain" value={shopQuery} />
-                    <p className="text-xs text-neutral-500">{shopList.length} Produkte gefunden. Hake bis zu {12 - products.length} an.</p>
-                    <div className="max-h-96 space-y-1 overflow-y-auto rounded-lg border border-neutral-200 p-2">
-                      {shopList.map((p) => (
-                        <label key={p.url} className={`flex items-center gap-3 rounded p-1.5 text-sm hover:bg-neutral-50 ${have.has(p.url) ? "opacity-50" : ""}`}>
-                          <input type="checkbox" name="pick" value={p.url} disabled={have.has(p.url)} className="h-4 w-4 accent-burgundy" />
-                          {p.imageUrl ? <img src={p.imageUrl} alt="" loading="lazy" className="h-10 w-10 rounded object-contain" /> : <span className="h-10 w-10" />}
-                          <span className="min-w-0 flex-1 truncate">{p.name}</span>
-                          <span className="shrink-0 text-neutral-500">{p.price != null && `${p.price.toFixed(2).replace(".", ",")} €`}{!p.available && " · ausverkauft"}</span>
-                        </label>
-                      ))}
-                    </div>
-                    <button className="btn btn-sm">Ausgewählte hinzufügen</button>
-                  </form>
-                )}
-              </div>
-
-              <details className="card">
-                <summary className="cursor-pointer font-bold">Von Hand eintragen</summary>
-                <form action={addProductManual} className="mt-3 space-y-3">
-                  <input type="hidden" name="brand_id" value={b.id} />
-                  <div><label className="label">Name</label><input className="input" name="name" required /></div>
-                  <div><label className="label">Preis in € (optional)</label><input className="input" name="price" inputMode="decimal" placeholder="19,90" /></div>
-                  <div><label className="label">Link zum Produkt</label><input className="input" name="url" placeholder="https://" /></div>
-                  <div><label className="label">Foto</label><ShrinkFileInput name="image" maxSide={900} className="text-sm" /></div>
-                  <button className="btn btn-sm">Hinzufügen</button>
-                </form>
-              </details>
-            </div>
-          )}
-
           <div className="mt-10 border-t border-neutral-200 pt-6"><DeleteEntity kind="brand" id={b.id} name={b.name} /></div>
         </>
       )}
@@ -241,7 +138,7 @@ function H({ id, children }: { id: string; children: ReactNode }) {
   return <h2 id={id} className="mt-10 mb-3 scroll-mt-20 border-t border-neutral-200 pt-6 text-xl font-extrabold">{children}</h2>;
 }
 
-function MoveButton({ brand, id, table, dir, disabled }: { brand: string; id: string; table: "media" | "products"; dir: "up" | "down"; disabled: boolean }) {
+function MoveButton({ brand, id, table, dir, disabled }: { brand: string; id: string; table: "media"; dir: "up" | "down"; disabled: boolean }) {
   return (
     <form action={moveBrandItem}>
       <input type="hidden" name="brand_id" value={brand} /><input type="hidden" name="id" value={id} />

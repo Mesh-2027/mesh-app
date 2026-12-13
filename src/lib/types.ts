@@ -63,21 +63,6 @@ export type Brand = {
 
 export type BrandMedia = { id: string; kind: "cover" | "photo"; position: number };
 
-export type BrandProduct = {
-  id: string;
-  brand_id: string;
-  name: string;
-  price: string | null;
-  currency: string;
-  url: string;
-  has_image: boolean;
-  image_url: string;
-  source: string;
-  available: boolean;
-  position: number;
-  refreshed_at: Date | null;
-};
-
 export type Challenge = {
   id: string;
   slug: string;
