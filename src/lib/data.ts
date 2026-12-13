@@ -5,6 +5,7 @@ import { sendMail } from "./mail";
 import { dictFor, fill, loc, type Lang } from "./i18n";
 import { track } from "./auth";
 import type { Brand, Challenge, Checkin, Enrollment, Profile, Review, Studio } from "./types";
+import { extUrl } from "@/lib/extUrl";
 
 const CHALLENGE_SELECT = `select c.*, b.name as brand_name, b.logo as brand_logo, b.about_de as brand_about_de, b.about_en as brand_about_en, b.website as brand_website from challenges c join brands b on b.id = c.brand_id`;
 
@@ -146,7 +147,7 @@ async function maybeComplete(user: Profile, challenge: Challenge, lang: Lang) {
         challenge: loc(challenge, "title", lang),
         text: loc(challenge, "voucher_text", lang),
         code,
-        shop: challenge.shop_url,
+        shop: extUrl(challenge.shop_url),
       }),
     );
   } catch (e) {

@@ -7,6 +7,7 @@ import { geocode } from "@/lib/geocode";
 import { uniqueSlug, slugify } from "@/lib/slug";
 import { DISCIPLINES } from "@/lib/i18n";
 import { importFromMaps, type MapsImport } from "@/lib/mapsImport";
+import { extUrl } from "@/lib/extUrl";
 
 // Admin: paste a Google Maps link, get the studio fields back to fill the form.
 export async function mapsImportAction(link: string): Promise<MapsImport> {
@@ -96,7 +97,7 @@ export async function saveStudio(form: FormData) {
     if (g) ({ lat, lng } = g);
   }
   const vals = [
-    name, address, s(form, "district"), disciplines, s(form, "website"), form.get("active") === "on",
+    name, address, s(form, "district"), disciplines, extUrl(s(form, "website")), form.get("active") === "on",
     Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null,
     s(form, "description_de"), s(form, "description_en"), s(form, "offer_de"), s(form, "offer_en"),
     s(form, "instagram").replace(/^@/, ""), photo, form.get("remove_photo") === "on", s(form, "opening_hours"),
@@ -157,11 +158,11 @@ export async function saveBrand(form: FormData) {
          logo = case when $5::boolean then null when $4::text is not null then $4 else logo end,
          about_de=$7, about_en=$8
        where id=$6`,
-      [name, s(form, "website"), show, logo, removeLogo, id, s(form, "about_de"), s(form, "about_en")],
+      [name, extUrl(s(form, "website")), show, logo, removeLogo, id, s(form, "about_de"), s(form, "about_en")],
     );
   } else {
     await q(`insert into brands (name, website, show_on_home, logo, slug, about_de, about_en) values ($1,$2,$3,$4,$5,$6,$7)`, [
-      name, s(form, "website"), show, logo, await uniqueSlug("brands", name), s(form, "about_de"), s(form, "about_en"),
+      name, extUrl(s(form, "website")), show, logo, await uniqueSlug("brands", name), s(form, "about_de"), s(form, "about_en"),
     ]);
   }
   revalidatePath("/", "layout");
@@ -184,7 +185,7 @@ export async function saveChallenge(form: FormData) {
     Math.max(1, parseInt(s(form, "stamps_required") || "6", 10)),
     Math.max(1, parseInt(s(form, "min_spots") || "3", 10)),
     JSON.stringify(mins), s(form, "voucher_code"), s(form, "voucher_text_de"), s(form, "voucher_text_en"),
-    s(form, "shop_url"), form.get("active") === "on",
+    extUrl(s(form, "shop_url")), form.get("active") === "on",
   ];
   let challengeId = id;
   if (id) {

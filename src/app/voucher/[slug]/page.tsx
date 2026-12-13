@@ -6,6 +6,7 @@ import { q1 } from "@/lib/db";
 import { getT, loc } from "@/lib/i18n";
 import { BrandMark } from "@/components/BrandMark";
 import { CopyButton } from "@/components/CopyButton";
+import { extUrl } from "@/lib/extUrl";
 
 export default async function VoucherPage({ params, searchParams }: PageProps<"/voucher/[slug]">) {
   const { slug } = await params;
@@ -45,7 +46,7 @@ export default async function VoucherPage({ params, searchParams }: PageProps<"/
           <p className="slab my-2 select-all text-3xl font-extrabold tracking-wider text-burgundy">{code}</p>
           <div className="mt-3 flex justify-center gap-3">
             <CopyButton text={code} label={t.voucher.copy} done={t.voucher.copied} />
-            {c.shop_url && <a href={c.shop_url} target="_blank" rel="noopener" className="btn btn-sm">{t.voucher.shop}</a>}
+            {c.shop_url && <a href={extUrl(c.shop_url)} target="_blank" rel="noopener" className="btn btn-sm">{t.voucher.shop}</a>}
           </div>
         </div>
       </div>
