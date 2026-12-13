@@ -6,7 +6,7 @@ import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
-import { joinAction } from "@/app/actions/user";
+import { joinAction, leaveAction } from "@/app/actions/user";
 
 // Challenge page (only after sign-up): rules, reward, the brand's own intro, and the user's stamp card.
 export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
@@ -75,6 +75,21 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
             <a href={c.brand_website} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
           )}
         </section>
+      )}
+      {mine && !mine.enrollment.completed_at && (
+        <details className="rounded-2xl border border-neutral-200 bg-white p-4 text-sm">
+          <summary className="cursor-pointer font-semibold text-neutral-600">{t.me.leaveTitle}</summary>
+          <form action={leaveAction} className="mt-3">
+            <input type="hidden" name="challenge_id" value={c.id} />
+            <input type="hidden" name="back" value={`/challenges/${c.slug}`} />
+            <p className="text-neutral-700">{fill(t.me.leaveText, { n: String(mine.progress.stamps) })}</p>
+            <label className="mt-3 flex items-start gap-2">
+              <input type="checkbox" name="confirm" required className="mt-0.5 h-4 w-4 accent-red-700" />
+              <span>{t.me.leaveConfirm}</span>
+            </label>
+            <button className="btn-outline btn-sm mt-3 border-red-300 text-red-700 hover:border-red-700 hover:bg-red-700">{t.me.leaveButton}</button>
+          </form>
+        </details>
       )}
     </div>
   );

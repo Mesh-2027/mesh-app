@@ -54,7 +54,7 @@ export const listCheckins = (profileId: string) =>
   q<Checkin>(
     `select k.*, s.name as studio_name, s.slug as studio_slug, (s.logo is not null) as studio_has_logo, (s.photo is not null) as studio_has_photo, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines
      from checkins k join studios s on s.id = k.studio_id
-     where k.profile_id = $1 order by k.created_at desc`,
+     where k.profile_id = $1 and k.voided_at is null order by k.created_at desc`,
     [profileId],
   );
 
@@ -112,7 +112,7 @@ export async function checkIn(
 export async function stampsFor(profileId: string, challengeId: string) {
   return q<{ studio_id: string; disciplines: string[] }>(
     `select k.studio_id, case when k.discipline is not null then array[k.discipline] else s.disciplines end as disciplines from checkins k join studios s on s.id = k.studio_id
-     where k.profile_id = $1 and k.challenge_id = $2`,
+     where k.profile_id = $1 and k.challenge_id = $2 and k.voided_at is null`,
     [profileId, challengeId],
   );
 }
@@ -187,4 +187,16 @@ export async function dashboard() {
     `select coalesce(k.discipline, '(not asked)') as discipline, count(*)::int as n from checkins k group by 1 order by n desc`,
   );
   return { totals, perDay, perStudio, perChallenge, perRef, perDiscipline };
+}
+
+// Leaving an unfinished challenge: the enrollment goes and its stamps are voided (they stop counting and
+// disappear from the user's lists, but the visit itself stays for stats and review rights).
+export async function leaveChallenge(profileId: string, challengeId: string) {
+  const left = await q(
+    "delete from enrollments where profile_id = $1 and challenge_id = $2 and completed_at is null returning 1",
+    [profileId, challengeId],
+  );
+  if (!left.length) return false;
+  await q("update checkins set voided_at = now() where profile_id = $1 and challenge_id = $2 and voided_at is null", [profileId, challengeId]);
+  return true;
 }
