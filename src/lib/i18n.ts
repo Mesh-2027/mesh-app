@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 export type Lang = "de" | "en";
 
 const de = {
-  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Mein Circuit", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Meine Challenges →", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "Was ist dein Ziel?",
@@ -157,7 +157,7 @@ const de = {
     noOpen: "Alle deine Challenges sind abgeschlossen. Wähle eine neue Challenge:",
     unknown: "Diesen Spot kennen wir nicht.",
     loginFirst: "Bitte melde dich an, um deinen Stempel zu holen.",
-    back: "Zu meinem Circuit",
+    back: "Zu meinen Challenges →",
     pickError: "Bitte beantworte alle Fragen.",
   },
   voucher: {
@@ -184,7 +184,7 @@ const de = {
 type Dict = typeof de;
 
 const en: Dict = {
-  nav: { login: "Log in", logout: "Log out", myCircuit: "My Circuit", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Log in", logout: "Log out", myCircuit: "My challenges →", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "What's your goal?",
@@ -337,7 +337,7 @@ const en: Dict = {
     noOpen: "All your challenges are complete. Pick a new one:",
     unknown: "We don't know this spot.",
     loginFirst: "Please sign up or log in to get your stamp.",
-    back: "To my Circuit",
+    back: "To my challenges →",
     pickError: "Please answer all questions.",
   },
   voucher: {
