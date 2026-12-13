@@ -7,9 +7,9 @@ const de = {
   nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Meine Challenges →", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
-      goalsTitle: "Was ist dein Ziel?",
+      goalsTitle: "Nach Ziel filtern",
       goals: { relax: "Runterkommen", strong: "Stärker werden", endurance: "Ausdauer", flexible: "Beweglicher werden", social: "Leute kennenlernen", sweat: "Richtig auspowern" } as Record<string, string>,
-      discTitle: "Oder direkt nach Sportart",
+      discTitle: "Nach Sportart filtern",
       all: "Alle",
       sortTitle: "Sortieren:",
       sortName: "A–Z",
@@ -201,9 +201,9 @@ const en: Dict = {
   nav: { login: "Log in", logout: "Log out", myCircuit: "My challenges →", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
-      goalsTitle: "What's your goal?",
+      goalsTitle: "Filter by goal",
       goals: { relax: "Unwind", strong: "Get stronger", endurance: "Build stamina", flexible: "Get more flexible", social: "Meet people", sweat: "Sweat it out" } as Record<string, string>,
-      discTitle: "Or pick a sport",
+      discTitle: "Filter by sport",
       all: "All",
       sortTitle: "Sort:",
       sortName: "A–Z",
