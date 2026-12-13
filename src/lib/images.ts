@@ -6,8 +6,11 @@ export async function toDataUrl(buf: Buffer, type: string, maxWidth: number, max
   if (type === "image/svg+xml") return buf.length <= maxBytes ? `data:${type};base64,${buf.toString("base64")}` : null;
   try {
     const sharp = (await import("sharp")).default;
-    const out = await sharp(buf).rotate().resize({ width: maxWidth, height: maxWidth, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-    if (out.length <= maxBytes) return `data:image/webp;base64,${out.toString("base64")}`;
+    // Step down quality and size until the image fits (very detailed photos compress badly).
+    for (const [q, w] of [[80, maxWidth], [65, maxWidth], [60, Math.round(maxWidth * 0.75)], [50, Math.round(maxWidth * 0.5)]]) {
+      const out = await sharp(buf).rotate().resize({ width: w, height: w, fit: "inside", withoutEnlargement: true }).webp({ quality: q }).toBuffer();
+      if (out.length <= maxBytes) return `data:image/webp;base64,${out.toString("base64")}`;
+    }
   } catch (e) {
     console.error("image resize failed", e);
   }

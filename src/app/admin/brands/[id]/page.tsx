@@ -5,13 +5,15 @@ import { notFound } from "next/navigation";
 import { getBrand, listBrandMedia, listBrandProducts } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
 import {
-  addBrandPhotos, addProductFromUrl, addProductManual, deleteBrandMedia, deleteProduct,
+  addProductFromUrl, addProductManual, deleteBrandMedia, deleteProduct,
   importShopifyProducts, moveBrandItem, refreshBrandProducts,
 } from "@/app/actions/brandProfile";
 import { listShopifyProducts } from "@/lib/productImport";
 import { BrandMark } from "@/components/BrandMark";
 import { ToggleActive } from "@/components/ToggleActive";
 import { DeleteEntity } from "@/components/DeleteEntity";
+import { GalleryUploader } from "@/components/GalleryUploader";
+import { ShrinkFileInput } from "@/components/ShrinkFileInput";
 
 export const dynamic = "force-dynamic";
 
@@ -94,9 +96,9 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
           {b?.logo && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_logo" /> Remove logo</label>}
         </div>
         <div>
-          <label className="label">Titelbild (Querformat, max. 4 MB)</label>
+          <label className="label">Titelbild (Querformat)</label>
           {cover && b && <img src={`/brands/${b.slug}/media/${cover.id}`} alt="" className="mb-2 h-24 w-full rounded-lg object-cover" />}
-          <input type="file" name="cover_file" accept="image/png,image/jpeg,image/webp" className="text-sm" />
+          <ShrinkFileInput name="cover_file" maxSide={2000} className="text-sm" />
           {cover && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_cover" /> Titelbild entfernen</label>}
         </div>
         <label className="flex items-center gap-2 text-sm">
@@ -132,14 +134,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
               ))}
             </div>
           )}
-          {photos.length < 12 && (
-            <form action={addBrandPhotos} className="card space-y-3">
-              <input type="hidden" name="brand_id" value={b.id} />
-              <input type="file" name="photos" multiple required accept="image/png,image/jpeg,image/webp" className="text-sm" />
-              <p className="text-xs text-neutral-500">Mehrere Fotos auf einmal möglich, zusammen max. 4 MB. Größere Fotos am besten einzeln hochladen; sie werden automatisch verkleinert.</p>
-              <button className="btn btn-sm">Fotos hochladen</button>
-            </form>
-          )}
+          {photos.length < 12 && <GalleryUploader brandId={b.id} free={12 - photos.length} />}
 
           <H id="products">Produkte ({products.length}/12)</H>
           {products.length > 0 && (
@@ -223,7 +218,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
                   <div><label className="label">Name</label><input className="input" name="name" required /></div>
                   <div><label className="label">Preis in € (optional)</label><input className="input" name="price" inputMode="decimal" placeholder="19,90" /></div>
                   <div><label className="label">Link zum Produkt</label><input className="input" name="url" placeholder="https://" /></div>
-                  <div><label className="label">Foto</label><input type="file" name="image" accept="image/png,image/jpeg,image/webp" className="text-sm" /></div>
+                  <div><label className="label">Foto</label><ShrinkFileInput name="image" maxSide={900} className="text-sm" /></div>
                   <button className="btn btn-sm">Hinzufügen</button>
                 </form>
               </details>
