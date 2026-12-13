@@ -30,6 +30,15 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         <Link href={`/brands/${c.brand_slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
         <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
         <p className="mt-3">{loc(c, "description", lang)}</p>
+        <Link href={`/brands/${c.brand_slug}`} className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 transition hover:bg-white">
+          <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={32} />
+          <span className="min-w-0 flex-1 text-sm leading-tight">
+            <span className="block text-xs text-neutral-600">{t.brand.presentedBy}</span>
+            <span className="font-bold">{c.brand_name}</span>
+            {instagramHandle(c.brand_instagram || "") && <span className="text-neutral-600"> · @{instagramHandle(c.brand_instagram || "")}</span>}
+          </span>
+          <span className="text-lg font-extrabold text-burgundy">→</span>
+        </Link>
         {!mine && c.active && (
           <form action={joinAction} className="mt-5">
             <input type="hidden" name="challenge_id" value={c.id} />
