@@ -23,7 +23,10 @@ const COLORS = ["bg-burgundy", "bg-ink", "bg-[#2f5d8a]", "bg-[#6b2a5c]", "bg-[#1
 const CARD_H = 248; // with max width 360px this is about the 1.6 : 1 shape of a credit card
 const PEEK = 68; // visible part of each card in the stack
 
-type Labels = { details: string; voucher: string; hint: string; scan: string; done: string };
+type Labels = {
+  details: string; voucher: string; hint: string; scan: string; done: string;
+  cardDone: string; yourVoucher: string; openVoucher: string;
+};
 
 // Apple-Wallet-style stack. Tap a card: it moves into focus, the others drop into a small pile below,
 // and only then the "Stempel holen" button appears (the stamp counts toward the focused card).
@@ -46,13 +49,12 @@ export function Wallet({ cards, labels, scanner }: { cards: WalletCard[]; labels
             focused
             onClick={() => setFocus(null)}
             action={
+              // Finished cards carry their voucher ticket on the card itself.
               !focused.complete ? (
                 <button onClick={() => setScanFor(focused.slug)} className={ACTION}>
                   <ScanIcon /> {labels.scan}
                 </button>
-              ) : (
-                <Link href={`/voucher/${focused.slug}`} className={ACTION}>{labels.voucher}</Link>
-              )
+              ) : undefined
             }
           />
           <div className="mt-3 space-y-2">
@@ -134,9 +136,15 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
             <span className="slab block truncate font-bold">{c.title}</span>
           </span>
         </div>
-        <span className="slab shrink-0 text-2xl font-extrabold">
-          {Math.min(c.stamps, c.required)}<span className="text-base text-white/60">/{c.required}</span>
-        </span>
+        {c.complete ? (
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#f3c74f] px-3 py-1 text-xs font-extrabold tracking-wide text-[#5a3a00] uppercase">
+            ✓ {labels.cardDone}
+          </span>
+        ) : (
+          <span className="slab shrink-0 text-2xl font-extrabold">
+            {Math.min(c.stamps, c.required)}<span className="text-base text-white/60">/{c.required}</span>
+          </span>
+        )}
       </div>
       <div className="mt-5 grid grid-cols-6 gap-2">
         {Array.from({ length: c.required }).map((_, k) =>
@@ -154,20 +162,37 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
           ),
         )}
       </div>
-      {c.reward && (
+      {c.complete ? (
+        // Voucher ticket: the reward itself is the way to the code.
+        <Link
+          href={`/voucher/${c.slug}`}
+          onClick={(e) => e.stopPropagation()}
+          className="mt-4 flex items-stretch overflow-hidden rounded-2xl bg-white text-ink shadow-[0_4px_0_rgba(0,0,0,0.18)] transition active:translate-y-0.5 active:shadow-none"
+        >
+          <span className="min-w-0 flex-1 px-4 py-3">
+            <span className="block text-[10px] font-bold tracking-[0.15em] text-burgundy uppercase">{labels.yourVoucher}</span>
+            <span className="line-clamp-2 text-sm font-bold">{c.reward || labels.voucher}</span>
+          </span>
+          <span className="flex items-center whitespace-nowrap border-l-2 border-dashed border-[#e5c9cf] px-4 text-sm font-extrabold text-burgundy">
+            {labels.openVoucher} →
+          </span>
+        </Link>
+      ) : null}
+      {!c.complete && c.reward && (
         <p className="mt-3 flex items-center gap-2 truncate text-sm font-bold">
           <GiftIcon size={16} className="shrink-0" />
           <span className="truncate">{c.reward}</span>
         </p>
       )}
+      {!c.complete && (
       <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
-        {c.complete && <span className="rounded-full bg-white px-2 py-0.5 font-bold text-ink">✓ {labels.voucher}</span>}
         {c.reqs.map((r) => (
           <span key={r.label} className={`rounded-full px-2 py-0.5 ${r.ok ? "bg-white/90 text-ink" : "bg-white/15"}`}>
             {r.ok ? "✓ " : ""}{r.label}
           </span>
         ))}
       </div>
+      )}
       {action && (
         <div className="absolute inset-x-5 bottom-5" onClick={(e) => e.stopPropagation()}>
           {action}
