@@ -26,11 +26,11 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
     <div className="space-y-6">
       <Link href="/me/challenges" className="text-sm underline">← {t.me.allChallenges}</Link>
       <div className="rounded-3xl bg-sky p-6">
-        <Link href={`/brands/${c.brand_slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
-        <Link href={`/brands/${c.brand_slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
+        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
+        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
         <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
         <p className="mt-3">{loc(c, "description", lang)}</p>
-        <Link href={`/brands/${c.brand_slug}`} className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 transition hover:bg-white">
+        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 transition hover:bg-white">
           <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={32} />
           <span className="min-w-0 flex-1 text-sm leading-tight">
             <span className="block text-xs text-neutral-600">{t.brand.presentedBy}</span>
@@ -80,7 +80,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
 
       {/* Brand story box: cover photo with name + bio, the start of the story, links to profile and Instagram. */}
       <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <Link href={`/brands/${c.brand_slug}`} className="relative block h-44 bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center"
+        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="relative block h-44 bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center"
           style={c.brand_cover_id ? { backgroundImage: `url(/brands/${c.brand_slug}/media/${c.brand_cover_id})` } : undefined}>
           <span className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/60" />
           <span className="absolute inset-x-4 bottom-3 flex items-center gap-3 text-white">
@@ -99,7 +99,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
             </>
           )}
           <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
-            <Link href={`/brands/${c.brand_slug}${about?.trim() ? "?tab=story" : ""}`} className="btn flex-1 py-2.5 text-sm">
+            <Link href={`/brands/${c.brand_slug}?from=${c.slug}${about?.trim() ? "&tab=story" : ""}`} className="btn flex-1 py-2.5 text-sm">
               {about?.trim() ? t.brand.readMore : t.brand.profile} →
             </Link>
             {instagramHandle(c.brand_instagram || "") && (

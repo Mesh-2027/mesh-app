@@ -46,6 +46,16 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
   if (products.length) available.push("products");
   if (story.trim()) available.push("story");
   const tab: Tab = available.includes(sp.tab as Tab) ? (sp.tab as Tab) : "challenge";
+  // Came from a challenge page? Offer the way back (and keep it while switching tabs).
+  const from = typeof sp.from === "string" ? challenges.find((c) => c.slug === sp.from) : undefined;
+  const back = from ? { href: `/challenges/${from.slug}`, label: fill(t.brand.backTo, { title: loc(from, "title", lang) }) } : user ? { href: "/me/challenges", label: t.me.allChallenges } : { href: "/", label: t.brand.backHome };
+  const tabHref = (k: Tab) => {
+    const q = new URLSearchParams();
+    if (k !== "challenge") q.set("tab", k);
+    if (from) q.set("from", from.slug);
+    const qs = q.toString();
+    return `/brands/${b.slug}${qs ? `?${qs}` : ""}`;
+  };
   if (tab === "challenge") await track(user?.id ?? null, "brand_view", { brand: b.slug });
 
   const price = (p: (typeof products)[number]) =>
@@ -53,6 +63,9 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
 
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
+      <div className="px-4 py-3 sm:px-0 sm:pt-0">
+        <Link href={back.href} className="text-sm underline">← {back.label}</Link>
+      </div>
       <div
         className="h-36 bg-gradient-to-br from-sky to-sky-light bg-cover bg-center sm:h-48 sm:rounded-3xl"
         style={cover ? { backgroundImage: `url(/brands/${b.slug}/media/${cover.id})` } : undefined}
@@ -86,7 +99,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
           {available.map((k) => (
             <Link
               key={k}
-              href={k === "challenge" ? `/brands/${b.slug}` : `/brands/${b.slug}?tab=${k}`}
+              href={tabHref(k)}
               replace
               scroll={false}
               className={`flex-1 border-b-[3px] py-2.5 text-center ${tab === k ? "border-burgundy text-burgundy" : "border-transparent text-neutral-500 hover:text-ink"}`}
