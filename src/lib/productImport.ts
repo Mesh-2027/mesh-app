@@ -16,7 +16,9 @@ export type ShopProduct = {
   source: "shopify" | "link";
 };
 
-const UA = "Mozilla/5.0 (compatible; MunichCircuitBot/1.0; +https://mesh-app-orpin.vercel.app)";
+// A normal browser user agent: many shops (Cloudflare etc.) block requests that look like bots.
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+let lastStatus = "";
 
 // Only public web addresses: no local or internal hosts (the server fetches whatever is pasted here).
 export function safeUrl(raw: string): URL | null {
@@ -38,8 +40,10 @@ export function safeUrl(raw: string): URL | null {
 async function get(url: string, accept = "text/html,application/json"): Promise<Response | null> {
   try {
     const r = await fetch(url, { headers: { "User-Agent": UA, Accept: accept, "Accept-Language": "de-DE,de;q=0.9,en;q=0.8" }, redirect: "follow", signal: AbortSignal.timeout(10_000), cache: "no-store" });
+    if (!r.ok) lastStatus = `HTTP ${r.status}`;
     return r.ok ? r : null;
-  } catch {
+  } catch (e) {
+    lastStatus = e instanceof Error && e.name === "TimeoutError" ? "Zeitüberschreitung" : "nicht erreichbar";
     return null;
   }
 }
@@ -169,8 +173,26 @@ function fromOpenGraph(html: string, pageUrl: string): ShopProduct | null {
 
 // Reads one product from its product page link.
 export async function productFromUrl(raw: string): Promise<ShopProduct | null> {
+  return (await lookupProduct(raw)).product ?? null;
+}
+
+// Same, but also says why it didn't work (shown in the admin).
+export async function lookupProduct(raw: string): Promise<{ product?: ShopProduct; reason?: string }> {
+  lastStatus = "";
   const u = safeUrl(raw);
-  if (!u) return null;
+  if (!u) return { reason: "Das ist kein gültiger Link." };
+  const p = await readProduct(u);
+  if (p) return { product: p };
+  return {
+    reason: lastStatus === "HTTP 404"
+      ? "Diese Seite gibt es im Shop nicht (404). Ist der Link vollständig?"
+      : lastStatus
+      ? `Der Shop hat den Abruf abgelehnt (${lastStatus}). Manche Shops blocken automatische Abrufe.`
+      : "Auf der Seite habe ich keine Produktdaten gefunden. Ist es der Link zu einer einzelnen Produktseite?",
+  };
+}
+
+async function readProduct(u: URL): Promise<ShopProduct | null> {
   u.hash = "";
   // Shopify: /products/<handle> (optionally under /collections/x/ or a language prefix).
   const handle = u.pathname.match(/\/products\/([^/?#.]+)/)?.[1];
@@ -204,6 +226,7 @@ export async function productFromUrl(raw: string): Promise<ShopProduct | null> {
       } catch {}
     }
   }
+  lastStatus = ""; // only the product page's own status matters for the message
   const r = await get(u.href);
   if (!r) return null;
   const html = (await r.text()).slice(0, 3_000_000);

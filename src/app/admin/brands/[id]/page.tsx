@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getBrand, listBrandMedia, listBrandProducts } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
 import {
-  addProductFromUrl, addProductManual, deleteBrandMedia, deleteProduct,
+  addProductManual, deleteBrandMedia, deleteProduct,
   importShopifyProducts, moveBrandItem, refreshBrandProducts,
 } from "@/app/actions/brandProfile";
 import { listShopifyProducts } from "@/lib/productImport";
@@ -14,6 +14,7 @@ import { ToggleActive } from "@/components/ToggleActive";
 import { DeleteEntity } from "@/components/DeleteEntity";
 import { GalleryUploader } from "@/components/GalleryUploader";
 import { ShrinkFileInput } from "@/components/ShrinkFileInput";
+import { ProductLinkForm } from "@/components/ProductLinkForm";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +55,15 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
   const have = new Set(products.map((p) => p.url));
   const err = typeof sp.error === "string" ? ERRORS[sp.error] : "";
   const msg = typeof sp.msg === "string" ? message(sp.msg) : "";
+  // Messages about gallery/products are shown in that section (the page is long; a message at the top goes unseen).
+  const section = typeof sp.msg === "string" ? (/^(product|imported|refreshed)/.test(sp.msg) ? "products" : sp.msg === "deleted" ? "products" : "") : typeof sp.error === "string" && ["url", "fetch", "shop", "full", "dup", "photo"].includes(sp.error) ? "products" : "";
+  const inSection = section !== "";
+  const banner = (
+    <>
+      {msg && <p className="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{msg}</p>}
+      {err && <p className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+    </>
+  );
   const price = (v: string | null) => (v == null ? "" : `${Number(v).toFixed(2).replace(".", ",")} €`);
 
   return (
@@ -68,8 +78,8 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
       </div>
       {b && <p className="-mt-3 mb-5 text-xs text-neutral-500">Deaktivieren hides the brand and switches off all its challenges. Aktivieren switches them back on.</p>}
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Gespeichert.</p>}
-      {msg && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">{msg}</p>}
-      {err && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+      {!inSection && msg && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">{msg}</p>}
+      {!inSection && err && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{err}</p>}
 
       <form id="profile" action={saveBrand} className="space-y-4">
         <input type="hidden" name="id" value={b?.id || ""} />
@@ -137,6 +147,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
           {photos.length < 12 && <GalleryUploader brandId={b.id} free={12 - photos.length} />}
 
           <H id="products">Produkte ({products.length}/12)</H>
+          {section === "products" && banner}
           {products.length > 0 && (
             <ul className="mb-3 space-y-2">
               {products.map((p, i) => (
@@ -176,13 +187,7 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
 
           {products.length < 12 && (
             <div className="space-y-4">
-              <form action={addProductFromUrl} className="card space-y-3">
-                <input type="hidden" name="brand_id" value={b.id} />
-                <p className="font-bold">Produkt per Link hinzufügen</p>
-                <input className="input" name="url" required placeholder="Link zur Produktseite im Shop" defaultValue={typeof sp.url === "string" ? sp.url : ""} />
-                <p className="text-xs text-neutral-500">Name, Foto, Preis und Verfügbarkeit werden automatisch aus dem Shop gelesen.</p>
-                <button className="btn btn-sm">Hinzufügen</button>
-              </form>
+              <ProductLinkForm brandId={b.id} />
 
               <div className="card space-y-3">
                 <p className="font-bold">Aus Shopify-Shop auswählen</p>

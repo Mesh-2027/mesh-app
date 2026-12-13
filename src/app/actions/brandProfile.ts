@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { q, q1 } from "@/lib/db";
 import { formImage } from "@/lib/images";
-import { copyImage, listShopifyProducts, productFromUrl, safeUrl, type ShopProduct } from "@/lib/productImport";
+import { copyImage, listShopifyProducts, lookupProduct, type ShopProduct } from "@/lib/productImport";
 import { refreshProducts } from "@/lib/productRefresh";
 import { extUrl } from "@/lib/extUrl";
 
@@ -47,7 +47,7 @@ export async function uploadBrandPhoto(form: FormData): Promise<{ ok: boolean }>
 export async function deleteBrandMedia(form: FormData) {
   const id = await brandId(form);
   await q("delete from brand_media where id = $1 and brand_id = $2", [s(form, "id"), id]);
-  done(id, `msg=deleted#${s(form, "kind") === "cover" ? "profile" : "gallery"}`);
+  done(id, "msg=photodel#gallery");
 }
 
 // Moves a photo or product one place up or down.
@@ -78,14 +78,22 @@ async function insertProduct(id: string, p: ShopProduct) {
 }
 
 // Paste a product page link: name, photo, price and stock come straight from the shop.
-export async function addProductFromUrl(form: FormData) {
-  const id = await brandId(form);
-  const url = s(form, "url");
-  if (!safeUrl(url)) done(id, "error=url#products");
-  const p = await productFromUrl(url);
-  if (!p) done(id, `error=fetch&url=${encodeURIComponent(url)}#products`);
-  const r = await insertProduct(id, p);
-  done(id, r === "ok" ? "msg=product#products" : `error=${r}#products`);
+// Returns a message for the form instead of redirecting, so the result shows right under the field.
+export async function addProductFromUrl(brandIdRaw: string, url: string): Promise<{ ok: boolean; message: string }> {
+  await requireAdmin();
+  const b = await q1<{ id: string }>("select id from brands where id = $1", [brandIdRaw]);
+  if (!b) return { ok: false, message: "Brand nicht gefunden." };
+  const { product, reason } = await lookupProduct(url);
+  if (!product) {
+    console.error("product import failed", url, reason);
+    return { ok: false, message: `${reason} Trag das Produkt sonst unten von Hand ein.` };
+  }
+  const r = await insertProduct(b.id, product);
+  if (r === "full") return { ok: false, message: "Maximal 12 Produkte pro Brand." };
+  if (r === "dup") return { ok: false, message: "Dieses Produkt ist schon drin." };
+  revalidatePath("/brands", "layout");
+  revalidatePath(`/admin/brands/${b.id}`);
+  return { ok: true, message: `Hinzugefügt: ${product.name}` };
 }
 
 // Shopify: add the products ticked in the list.
