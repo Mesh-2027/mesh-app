@@ -74,6 +74,14 @@ export default async function Datenschutz() {
         Nachnamens. Du kannst deine Bewertung jederzeit ändern oder uns per E-Mail um Löschung bitten.
       </p>
 
+      <h2>6b. Kontaktformular</h2>
+      <p>
+        Wenn du uns über das Kontaktformular schreibst, verarbeiten wir deine E-Mail-Adresse, deinen Namen (falls angegeben) und deine
+        Nachricht, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Nachricht wird per E-Mail an uns
+        weitergeleitet (Google Gmail) und zusätzlich in unserer Datenbank gespeichert. Wir löschen sie, sobald die Anfrage erledigt
+        ist, spätestens nach 12 Monaten.
+      </p>
+
       <h2>7. Cookies</h2>
       <p>
         Wir verwenden nur technisch notwendige Cookies: ein Login-Cookie (90 Tage), ein Cookie für deine Spracheinstellung und ein Cookie,

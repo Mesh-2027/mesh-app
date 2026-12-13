@@ -5,3 +5,6 @@ export const OPERATOR = {
   city: "80538 München",
   email: "patrickduell24@gmail.com",
 };
+
+// Where contact-form messages go (override with CONTACT_EMAIL on Vercel).
+export const CONTACT_TO = process.env.CONTACT_EMAIL || OPERATOR.email;

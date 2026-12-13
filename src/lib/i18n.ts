@@ -192,7 +192,22 @@ const de = {
     reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
     other: "Sonstiges",
   } as Record<string, string>,
-  footer: { impressum: "Impressum", privacy: "Datenschutz", made: "Ein Projekt von Mesh" },
+  contact: {
+    title: "Kontakt",
+    lead: "Fragen, Feedback oder Interesse als Partner? Schreib uns, wir melden uns per E-Mail.",
+    name: "Name (optional)",
+    email: "Deine E-Mail-Adresse",
+    message: "Nachricht",
+    send: "Nachricht senden",
+    sent: "Danke! Deine Nachricht ist angekommen. Wir antworten dir an {email}.",
+    errorEmail: "Bitte gib eine gültige E-Mail-Adresse an, damit wir dir antworten können.",
+    errorMessage: "Bitte schreib eine Nachricht (mindestens 10 Zeichen).",
+    errorLimit: "Du hast gerade schon mehrere Nachrichten geschickt. Bitte versuch es später noch einmal.",
+    errorSend: "Das hat leider nicht geklappt. Bitte versuch es später noch einmal.",
+    privacy: "Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Mehr in der",
+    privacyLink: "Datenschutzerklärung",
+  },
+  footer: { impressum: "Impressum", privacy: "Datenschutz", contact: "Kontakt", made: "Ein Projekt von Mesh" },
 };
 
 type Dict = typeof de;
@@ -386,7 +401,22 @@ const en: Dict = {
     reformer: "Reformer Pilates", breathwork: "Breathwork", soundbath: "Soundbath", meditation: "Meditation", mobility: "Mobility",
     other: "Other",
   },
-  footer: { impressum: "Imprint", privacy: "Privacy", made: "A Mesh project" },
+  contact: {
+    title: "Contact",
+    lead: "Questions, feedback or interested in partnering? Write to us and we'll reply by email.",
+    name: "Name (optional)",
+    email: "Your email address",
+    message: "Message",
+    send: "Send message",
+    sent: "Thanks! Your message arrived. We'll reply to {email}.",
+    errorEmail: "Please enter a valid email address so we can reply.",
+    errorMessage: "Please write a message (at least 10 characters).",
+    errorLimit: "You just sent several messages. Please try again later.",
+    errorSend: "Sorry, that didn't work. Please try again later.",
+    privacy: "We only use your details to answer your request. More in our",
+    privacyLink: "privacy policy",
+  },
+  footer: { impressum: "Imprint", privacy: "Privacy", contact: "Contact", made: "A Mesh project" },
 };
 
 export const DISCIPLINES = Object.keys(de.disc);
