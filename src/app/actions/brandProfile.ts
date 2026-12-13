@@ -26,25 +26,22 @@ function done(id: string, params: string): never {
   redirect(back(id, params));
 }
 
-// Gallery: upload one or more photos (each resized to max 1600 px).
-export async function addBrandPhotos(form: FormData) {
-  const id = await brandId(form);
-  const files = form.getAll("photos");
-  const have = (await q1<{ n: number }>("select count(*)::int as n from brand_media where brand_id = $1 and kind = 'photo'", [id]))!.n;
-  let added = 0;
-  for (const f of files) {
-    if (have + added >= MAX_PHOTOS) break;
-    let img: string | null;
-    try {
-      img = await formImage(f, 1600);
-    } catch {
-      done(id, "error=photo#gallery");
-    }
-    if (!img) continue;
-    await q("insert into brand_media (brand_id, kind, image, position) values ($1, 'photo', $2, $3)", [id, img, have + added]);
-    added++;
+// Gallery: one photo per call (the browser shrinks it first and uploads the photos one by one).
+export async function uploadBrandPhoto(form: FormData): Promise<{ ok: boolean }> {
+  await requireAdmin();
+  const id = s(form, "brand_id");
+  const have = (await q1<{ n: number }>("select count(*)::int as n from brand_media where brand_id = $1 and kind = 'photo'", [id]))?.n ?? MAX_PHOTOS;
+  if (have >= MAX_PHOTOS) return { ok: false };
+  let img: string | null = null;
+  try {
+    img = await formImage(form.get("photo"), 1600);
+  } catch (e) {
+    console.error("gallery upload failed", e);
   }
-  done(id, `msg=photos-${added}#gallery`);
+  if (!img) return { ok: false };
+  await q("insert into brand_media (brand_id, kind, image, position) values ($1, 'photo', $2, $3)", [id, img, have]);
+  revalidatePath("/brands", "layout");
+  return { ok: true };
 }
 
 export async function deleteBrandMedia(form: FormData) {
