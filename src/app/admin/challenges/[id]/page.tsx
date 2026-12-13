@@ -61,11 +61,6 @@ export default async function ChallengeEdit({ params, searchParams }: PageProps<
             <div><label className="label">Voucher text (DE)</label><input className="input" name="voucher_text_de" defaultValue={c?.voucher_text_de} placeholder="20 % Rabatt auf deine Bestellung" /></div>
             <div><label className="label">Voucher text (EN)</label><input className="input" name="voucher_text_en" defaultValue={c?.voucher_text_en} placeholder="20% off your order" /></div>
           </div>
-          <div>
-            <label className="label">Voucher value in € (for sorting “Höchster Wert”)</label>
-            <input className="input" name="voucher_value" type="number" min="0" step="0.01" defaultValue={c?.voucher_value ?? ""} placeholder="e.g. 15" />
-            <p className="mt-1 text-xs text-neutral-500">Optional. For % vouchers enter the typical € saving. Empty = first number in the voucher text.</p>
-          </div>
           <div><label className="label">Shop link</label><input className="input" name="shop_url" defaultValue={c?.shop_url} placeholder="https://" /></div>
           <div>
             <label className="label">Add unique codes (optional, one per line)</label>

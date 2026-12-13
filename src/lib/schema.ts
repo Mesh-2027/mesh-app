@@ -137,7 +137,6 @@ alter table studios add column if not exists opening_hours text not null default
 alter table studios add column if not exists logo text;
 alter table studios add column if not exists deleted_at timestamptz;
 alter table brands add column if not exists deleted_at timestamptz;
-alter table challenges add column if not exists voucher_value numeric;
 
 create index if not exists checkins_profile_idx on checkins(profile_id);
 create index if not exists checkins_challenge_idx on checkins(challenge_id);

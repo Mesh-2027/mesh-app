@@ -31,7 +31,6 @@ export default async function ChallengesTab({ searchParams }: { searchParams: Pr
           options={[
             { value: "az", label: t.me.sortAz },
             { value: "new", label: t.me.sortNew },
-            { value: "value", label: t.me.sortValue },
           ]}
         />
       </div>

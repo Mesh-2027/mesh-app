@@ -71,7 +71,6 @@ export type Challenge = {
   voucher_text_de: string;
   voucher_text_en: string;
   shop_url: string;
-  voucher_value?: string | number | null;
   active: boolean;
   created_at?: Date;
   brand_name?: string;
