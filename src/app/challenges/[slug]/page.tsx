@@ -7,6 +7,7 @@ import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
 import { hideFinishedAction, joinAction, leaveAction } from "@/app/actions/user";
+import { extUrl } from "@/lib/extUrl";
 
 // Challenge page (only after sign-up): rules, reward, the brand's own intro, and the user's stamp card.
 export default async function ChallengePage({ params }: PageProps<"/challenges/[slug]">) {
@@ -72,7 +73,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
           <h2 className="mb-3 font-bold">{t.me.about} {c.brand_name}</h2>
           <p className="whitespace-pre-line text-sm leading-relaxed">{about}</p>
           {c.brand_website && (
-            <a href={c.brand_website} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
+            <a href={extUrl(c.brand_website)} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium underline">{t.me.website}</a>
           )}
         </section>
       )}

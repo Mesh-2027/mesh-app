@@ -4,6 +4,7 @@ import { getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { UserTabs } from "@/components/UserTabs";
 import { CopyButton } from "@/components/CopyButton";
+import { extUrl } from "@/lib/extUrl";
 
 export default async function FinishedTab() {
   const user = await requireUser("/me/finished");
@@ -44,7 +45,7 @@ export default async function FinishedTab() {
                   <p className="slab my-1 select-all text-2xl font-extrabold tracking-wider text-burgundy">{code}</p>
                   <div className="mt-3 flex justify-center gap-3">
                     <CopyButton text={code} label={t.voucher.copy} done={t.voucher.copied} />
-                    {c.shop_url && <a href={c.shop_url} target="_blank" rel="noopener" className="btn btn-sm">{t.voucher.shop}</a>}
+                    {c.shop_url && <a href={extUrl(c.shop_url)} target="_blank" rel="noopener" className="btn btn-sm">{t.voucher.shop}</a>}
                   </div>
                 </div>
               </div>

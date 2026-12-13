@@ -7,6 +7,7 @@ import { mapsUrl } from "@/lib/url";
 import { Stars } from "@/components/Stars";
 import { SpotsMap } from "@/components/SpotsMap";
 import { reviewAction } from "@/app/actions/user";
+import { extUrl } from "@/lib/extUrl";
 
 export default async function SpotProfile({ params, searchParams }: PageProps<"/spots/[slug]">) {
   const { slug } = await params;
@@ -48,7 +49,7 @@ export default async function SpotProfile({ params, searchParams }: PageProps<"/
           ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={mapsUrl(s.address || s.name)} target="_blank" rel="noopener" className="btn btn-sm">📍 {t.spots.route}</a>
-            {s.website && <a href={s.website.startsWith("http") ? s.website : `https://${s.website}`} target="_blank" rel="noopener" className="btn-outline btn-sm">{t.spots.website}</a>}
+            {s.website && <a href={extUrl(s.website)} target="_blank" rel="noopener" className="btn-outline btn-sm">{t.spots.website}</a>}
             {s.instagram && <a href={`https://instagram.com/${s.instagram}`} target="_blank" rel="noopener" className="btn-outline btn-sm">Instagram</a>}
           </div>
         </div>
