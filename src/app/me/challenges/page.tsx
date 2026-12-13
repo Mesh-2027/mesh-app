@@ -40,14 +40,18 @@ export default async function ChallengesTab() {
                   <span className="rounded-full bg-sky px-3 py-1 text-xs font-semibold">
                     {s.enrollment.completed_at ? `✓ ${t.me.complete}` : `${t.me.joined} · ${s.progress.stamps}/${s.progress.required}`}
                   </span>
-                ) : (
+                ) : null}
+                {s && <Link href={`/challenges/${c.slug}`} className="text-sm font-medium underline">{t.me.details}</Link>}
+              </div>
+              {!s && (
+                <>
                   <form action={joinAction}>
                     <input type="hidden" name="challenge_id" value={c.id} />
-                    <button className="btn btn-sm">{t.me.join}</button>
+                    <button className="btn btn-join w-full">{t.me.join} →</button>
                   </form>
-                )}
-                <Link href={`/challenges/${c.slug}`} className="text-sm font-medium underline">{t.me.details}</Link>
-              </div>
+                  <Link href={`/challenges/${c.slug}`} className="mt-2 block text-center text-sm font-medium underline">{t.me.details}</Link>
+                </>
+              )}
             </div>
           );
         })}
