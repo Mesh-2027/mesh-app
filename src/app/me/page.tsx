@@ -11,7 +11,7 @@ export default async function MePage() {
   const { joined, checkins, challenges } = await userOverview(user.id);
   const fmt = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
 
-  const cards: WalletCard[] = joined.map(({ challenge: c, progress: p, enrollment: e, stamps: ks }) => ({
+  const cards: WalletCard[] = joined.filter((j) => !j.enrollment.hidden_at).map(({ challenge: c, progress: p, enrollment: e, stamps: ks }) => ({
     slug: c.slug,
     title: loc(c, "title", lang),
     brand: c.brand_name || "",

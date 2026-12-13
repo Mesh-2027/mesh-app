@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 export type Lang = "de" | "en";
 
 const de = {
-  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Mein Circuit", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Meine Challenges →", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "Was ist dein Ziel?",
@@ -130,6 +130,13 @@ const de = {
     reward: "Deine Belohnung",
     rewardNote: "Den Code siehst du, sobald du die Challenge geschafft hast.",
     yourCard: "Deine Stempelkarte",
+    leaveTitle: "Challenge verlassen",
+    leaveText: "Wenn du die Challenge verlässt, verlierst du deine {n} gesammelten Stempel für diese Challenge. Das lässt sich nicht rückgängig machen.",
+    leaveConfirm: "Ja, ich verlasse die Challenge und verliere meine Stempel",
+    leaveButton: "Challenge verlassen",
+    hideTitle: "Aus „Meine Challenges“ entfernen",
+    hideText: "Die Karte verschwindet aus „Meine Challenges“. Deinen Gutschein und deine Stempel behältst du, du findest beides weiter unter „Geschaffte Challenges“.",
+    hideButton: "Entfernen",
     website: "Website",
     scan: "Stempel holen",
     done: "Fertig",
@@ -157,7 +164,7 @@ const de = {
     noOpen: "Alle deine Challenges sind abgeschlossen. Wähle eine neue Challenge:",
     unknown: "Diesen Spot kennen wir nicht.",
     loginFirst: "Bitte melde dich an, um deinen Stempel zu holen.",
-    back: "Zu meinem Circuit",
+    back: "Zu meinen Challenges →",
     pickError: "Bitte beantworte alle Fragen.",
   },
   voucher: {
@@ -184,7 +191,7 @@ const de = {
 type Dict = typeof de;
 
 const en: Dict = {
-  nav: { login: "Log in", logout: "Log out", myCircuit: "My Circuit", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Log in", logout: "Log out", myCircuit: "My challenges →", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "What's your goal?",
@@ -310,6 +317,13 @@ const en: Dict = {
     reward: "Your reward",
     rewardNote: "You'll see the code once you finish the challenge.",
     yourCard: "Your stamp card",
+    leaveTitle: "Leave challenge",
+    leaveText: "If you leave this challenge, you lose the {n} stamps you collected for it. This can't be undone.",
+    leaveConfirm: "Yes, I'm leaving the challenge and losing my stamps",
+    leaveButton: "Leave challenge",
+    hideTitle: "Remove from “My challenges”",
+    hideText: "The card disappears from “My challenges”. You keep your voucher and stamps; both stay under “Finished challenges”.",
+    hideButton: "Remove",
     website: "Website",
     scan: "Get stamp",
     done: "Done",
@@ -337,7 +351,7 @@ const en: Dict = {
     noOpen: "All your challenges are complete. Pick a new one:",
     unknown: "We don't know this spot.",
     loginFirst: "Please sign up or log in to get your stamp.",
-    back: "To my Circuit",
+    back: "To my challenges →",
     pickError: "Please answer all questions.",
   },
   voucher: {

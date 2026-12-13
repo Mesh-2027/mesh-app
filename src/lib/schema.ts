@@ -126,6 +126,8 @@ alter table reviews enable row level security;
 
 -- Added Dec 2026: which class the visitor took (for studios with several disciplines).
 alter table checkins add column if not exists discipline text;
+alter table checkins add column if not exists voided_at timestamptz;
+alter table enrollments add column if not exists hidden_at timestamptz;
 
 -- Added Dec 2026: brands can introduce themselves on their challenge page.
 alter table brands add column if not exists about_de text not null default '';

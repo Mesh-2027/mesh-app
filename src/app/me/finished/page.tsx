@@ -3,7 +3,6 @@ import { requireUser } from "@/lib/auth";
 import { getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { UserTabs } from "@/components/UserTabs";
-import { BrandMark } from "@/components/BrandMark";
 import { CopyButton } from "@/components/CopyButton";
 
 export default async function FinishedTab() {
@@ -30,7 +29,10 @@ export default async function FinishedTab() {
             return (
               <div key={c.id} className="overflow-hidden rounded-3xl border border-neutral-200 shadow-sm">
                 <div className="flex items-center gap-3 bg-burgundy p-4 text-white">
-                  <span className="rounded-lg bg-white p-1"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={28} /></span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {c.brand_logo ? <img src={c.brand_logo} alt={c.brand_name || ""} className="h-full w-full object-cover" /> : <span className="slab text-xs font-bold text-ink">{(c.brand_name || "").slice(0, 2).toUpperCase()}</span>}
+                  </span>
                   <div className="min-w-0">
                     <p className="slab truncate font-bold">{loc(c, "title", lang)}</p>
                     <p className="text-xs text-white/70">✓ {fmt.format(new Date(e.completed_at!))}</p>

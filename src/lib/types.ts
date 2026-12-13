@@ -96,6 +96,7 @@ export type Checkin = {
 };
 
 export type Enrollment = {
+  hidden_at?: Date | null;
   profile_id: string;
   challenge_id: string;
   joined_at: Date;
