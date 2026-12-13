@@ -19,6 +19,14 @@ export const listStudios = (activeOnly = true) =>
   q<Studio & { has_photo: boolean; has_logo: boolean }>(`select ${STUDIO_COLS} from studios s where ${activeOnly ? "s.active" : "s.deleted_at is null"} order by s.name`);
 export const getStudioBySlug = (slug: string) =>
   q1<Studio & { has_photo: boolean; has_logo: boolean }>(`select ${STUDIO_COLS} from studios s where s.slug = $1`, [slug]);
+// Poster key check (the key is never sent to the browser except inside the poster link itself).
+export async function checkinKeyOk(studioId: string, key: string | null | undefined): Promise<boolean> {
+  if (!key) return false;
+  const row = await q1<{ ok: boolean }>("select checkin_key = $2 as ok from studios where id = $1", [studioId, key]);
+  return !!row?.ok;
+}
+export const studioKeys = async () =>
+  new Map((await q<{ id: string; checkin_key: string }>("select id, checkin_key from studios")).map((r) => [r.id, r.checkin_key]));
 export const getStudioPhoto = async (slug: string) =>
   (await q1<{ photo: string | null }>("select photo from studios where slug = $1", [slug]))?.photo ?? null;
 export const getStudioLogo = async (slug: string) =>

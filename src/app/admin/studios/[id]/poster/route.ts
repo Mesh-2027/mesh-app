@@ -5,7 +5,7 @@ import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import QRCode from "qrcode";
 import { currentUser, isAdminEmail } from "@/lib/auth";
-import { getStudio } from "@/lib/data";
+import { getStudio, studioKeys } from "@/lib/data";
 import { baseUrl } from "@/lib/url";
 
 const BURGUNDY = rgb(0xa3 / 255, 0x24 / 255, 0x3b / 255);
@@ -32,7 +32,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/admin/studios/[id]/
   const studio = await getStudio(id);
   if (!studio) return new NextResponse("Not found", { status: 404 });
 
-  const url = `${await baseUrl()}/c/${studio.slug}`;
+  const key = (await studioKeys()).get(studio.id) || "";
+  const url = `${await baseUrl()}/c/${studio.slug}?k=${key}`;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const dir = path.join(process.cwd(), "assets", "fonts");
