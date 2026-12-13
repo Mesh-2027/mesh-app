@@ -186,20 +186,21 @@ export async function saveChallenge(form: FormData) {
     Math.max(1, parseInt(s(form, "min_spots") || "3", 10)),
     JSON.stringify(mins), s(form, "voucher_code"), s(form, "voucher_text_de"), s(form, "voucher_text_en"),
     extUrl(s(form, "shop_url")), form.get("active") === "on",
+    s(form, "voucher_value") === "" ? null : Math.max(0, Number(s(form, "voucher_value").replace(",", ".")) || 0),
   ];
   let challengeId = id;
   if (id) {
     await q(
       `update challenges set brand_id=$1, title_de=$2, title_en=$3, description_de=$4, description_en=$5, stamps_required=$6,
-         min_spots=$7, discipline_minimums=$8::jsonb, voucher_code=$9, voucher_text_de=$10, voucher_text_en=$11, shop_url=$12, active=$13
-       where id=$14`,
+         min_spots=$7, discipline_minimums=$8::jsonb, voucher_code=$9, voucher_text_de=$10, voucher_text_en=$11, shop_url=$12, active=$13, voucher_value=$14
+       where id=$15`,
       [...vals, id],
     );
   } else {
     const row = await q1<{ id: string }>(
       `insert into challenges (brand_id, title_de, title_en, description_de, description_en, stamps_required, min_spots,
-         discipline_minimums, voucher_code, voucher_text_de, voucher_text_en, shop_url, active, slug)
-       values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11,$12,$13,$14) returning id`,
+         discipline_minimums, voucher_code, voucher_text_de, voucher_text_en, shop_url, active, voucher_value, slug)
+       values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11,$12,$13,$14,$15) returning id`,
       [...vals, await uniqueSlug("challenges", title)],
     );
     challengeId = row!.id;

@@ -10,7 +10,10 @@ export default async function FinishedTab() {
   const user = await requireUser("/me/finished");
   const { t, lang } = await getT();
   const { joined } = await userOverview(user.id);
-  const done = joined.filter((j) => j.enrollment.completed_at);
+  // Newest finished challenge first.
+  const done = joined
+    .filter((j) => j.enrollment.completed_at)
+    .sort((a, b) => new Date(b.enrollment.completed_at!).getTime() - new Date(a.enrollment.completed_at!).getTime());
   const fmt = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", timeZone: "Europe/Berlin" });
 
   return (

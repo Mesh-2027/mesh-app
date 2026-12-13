@@ -6,13 +6,17 @@ import { UserTabs } from "@/components/UserTabs";
 import { BrandMark } from "@/components/BrandMark";
 import { RewardBox } from "@/components/RewardBox";
 import { joinAction } from "@/app/actions/user";
+import { SortSelect } from "@/components/SortSelect";
+import { SORTS, sortChallenges, type ChallengeSort } from "@/lib/sortChallenges";
 
-export default async function ChallengesTab() {
+export default async function ChallengesTab({ searchParams }: { searchParams: Promise<{ sort?: string }> }) {
+  const sp = await searchParams;
+  const sort: ChallengeSort = (SORTS as readonly string[]).includes(sp.sort || "") ? (sp.sort as ChallengeSort) : "new";
   const user = await requireUser("/me/challenges");
   const { t, lang } = await getT();
   const { joined, challenges } = await userOverview(user.id);
   const status = (id: string) => joined.find((j) => j.challenge.id === id);
-  const list = challenges.filter((c) => c.active || status(c.id));
+  const list = sortChallenges(challenges.filter((c) => c.active || status(c.id)), sort, (c) => loc(c, "title", lang));
   const finished = joined.filter((j) => j.enrollment.completed_at).length;
 
   return (
@@ -20,6 +24,17 @@ export default async function ChallengesTab() {
       <h1 className="mb-1 text-3xl font-extrabold">{t.me.allChallenges}</h1>
       <p className="mb-5 text-sm text-neutral-600">{t.me.allChallengesLead}</p>
       <UserTabs active="challenges" labels={t.me.tabs} counts={{ finished }} />
+      <div className="mb-4 flex justify-end">
+        <SortSelect
+          value={sort}
+          label={t.me.sortLabel}
+          options={[
+            { value: "az", label: t.me.sortAz },
+            { value: "new", label: t.me.sortNew },
+            { value: "value", label: t.me.sortValue },
+          ]}
+        />
+      </div>
       <div className="space-y-3">
         {list.map((c) => {
           const s = status(c.id);
