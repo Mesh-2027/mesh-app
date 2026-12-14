@@ -58,7 +58,6 @@ const de = {
     brandsTitle: "Mit dabei",
     brandsNote: "Die Challenges siehst du nach der Anmeldung.",
     spotsTitle: "Partner-Spots",
-    spotsNote: "Du zahlst den Neukunden-Preis des Studios oder kommst mit Wellpass / Urban Sports Club.",
     map: "Karte",
     when: "Januar bis März 2027 in München",
   },
@@ -95,7 +94,7 @@ const de = {
     mailBody: "Hi {name},\n\nhier ist dein Login-Link für den Munich Circuit:\n{link}\n\nDer Link ist 30 Minuten gültig.\n\nBis bald im Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Galerie", story: "Story" },
+    tabs: { info: "Info", gallery: "Galerie", challenge: "Challenge" },
     members: "machen mit",
     stamps: "Stempel",
     spots: "Spots",
@@ -117,6 +116,8 @@ const de = {
     close: "Schließen",
     follow: "Folgen",
     storyTitle: "Die Story von {brand}",
+    storyLabel: "Story",
+    allPhotos: "Alle Fotos ansehen →",
   },
   me: {
     hi: "Hi",
@@ -222,6 +223,10 @@ const de = {
     mailSubject: "Dein Gutschein von {brand} ist freigeschaltet",
     mailBody: "Hi {name},\n\nGlückwunsch, du hast die Challenge \"{challenge}\" geschafft!\n\n{text}\nDein Code: {code}\nShop: {shop}\n\nDanke, dass du beim Munich Circuit dabei bist!",
   },
+  brandTags: {
+    hydration: "Hydration", snacks: "Snacks & Food", supplements: "Supplements", coffee: "Kaffee & Tee", apparel: "Apparel",
+    shoes: "Schuhe", gear: "Equipment", recovery: "Recovery", care: "Pflege & Beauty", tech: "Tech & Wearables",
+  },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Laufen", strength: "Kraft", boxing: "Boxen", cycling: "Cycling",
     bouldering: "Bouldern", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Tanz", swimming: "Schwimmen",
@@ -305,7 +310,6 @@ const en: Dict = {
     brandsTitle: "Brands on board",
     brandsNote: "You'll see the challenges after signing up.",
     spotsTitle: "Partner spots",
-    spotsNote: "You pay the studio's new-customer price or come with Wellpass / Urban Sports Club.",
     map: "Map",
     when: "January to March 2027 in Munich",
   },
@@ -342,7 +346,7 @@ const en: Dict = {
     mailBody: "Hi {name},\n\nhere's your login link for the Munich Circuit:\n{link}\n\nThe link is valid for 30 minutes.\n\nSee you on the Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Gallery", story: "Story" },
+    tabs: { info: "Info", gallery: "Gallery", challenge: "Challenge" },
     members: "taking part",
     stamps: "stamps",
     spots: "spots",
@@ -364,6 +368,8 @@ const en: Dict = {
     close: "Close",
     follow: "Follow",
     storyTitle: "The {brand} story",
+    storyLabel: "Story",
+    allPhotos: "See all photos →",
   },
   me: {
     hi: "Hi",
@@ -469,6 +475,10 @@ const en: Dict = {
     mailSubject: "Your {brand} voucher is unlocked",
     mailBody: "Hi {name},\n\ncongrats, you finished the \"{challenge}\" challenge!\n\n{text}\nYour code: {code}\nShop: {shop}\n\nThanks for being part of the Munich Circuit!",
   },
+  brandTags: {
+    hydration: "Hydration", snacks: "Snacks & food", supplements: "Supplements", coffee: "Coffee & tea", apparel: "Apparel",
+    shoes: "Shoes", gear: "Equipment", recovery: "Recovery", care: "Care & beauty", tech: "Tech & wearables",
+  },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Running", strength: "Strength", boxing: "Boxing", cycling: "Cycling",
     bouldering: "Bouldering", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Dance", swimming: "Swimming",
@@ -496,6 +506,9 @@ const en: Dict = {
 };
 
 export const DISCIPLINES = Object.keys(de.disc);
+// High-level product groups for brands (Patrick, Dec 14): shown as chips on the brand's Info tab, usable as filters later.
+export const BRAND_TAGS = Object.keys(de.brandTags);
+export const BRAND_TAG_LABELS_DE: Record<string, string> = de.brandTags;
 
 export async function getLang(): Promise<Lang> {
   const c = await cookies();

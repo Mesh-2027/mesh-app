@@ -59,13 +59,6 @@ export const getBrandMediaImage = async (slug: string, id: string) =>
   UUID.test(id)
     ? (await q1<{ image: string }>("select m.image from brand_media m join brands b on b.id = m.brand_id where b.slug = $1 and m.id = $2", [slug, id]))?.image
     : undefined;
-export const brandStats = async (brandId: string) =>
-  (await q1<{ members: number; stamps: number; spots: number }>(
-    `select (select count(*)::int from enrollments e join challenges c on c.id = e.challenge_id where c.brand_id = $1) as members,
-            (select count(*)::int from checkins k join challenges c on c.id = k.challenge_id where c.brand_id = $1 and k.voided_at is null) as stamps,
-            (select count(*)::int from studios where active and deleted_at is null) as spots`,
-    [brandId],
-  ))!;
 export const listBrandChallenges = (brandId: string) =>
   q<Challenge>(`${CHALLENGE_SELECT} where c.brand_id = $1 and c.active order by c.created_at desc`, [brandId]);
 

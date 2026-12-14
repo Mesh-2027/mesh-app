@@ -6,6 +6,7 @@ import { getBrand, listBrandMedia } from "@/lib/data";
 import { saveBrand } from "@/app/actions/admin";
 import { deleteBrandMedia, moveBrandItem } from "@/app/actions/brandProfile";
 import { BrandMark } from "@/components/BrandMark";
+import { BRAND_TAGS, BRAND_TAG_LABELS_DE } from "@/lib/i18n";
 import { ToggleActive } from "@/components/ToggleActive";
 import { DeleteEntity } from "@/components/DeleteEntity";
 import { GalleryUploader } from "@/components/GalleryUploader";
@@ -91,13 +92,20 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
           <ShrinkFileInput name="cover_file" maxSide={2000} className="text-sm" />
           {cover && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_cover" /> Titelbild entfernen</label>}
         </div>
+        <fieldset>
+          <legend className="label">Tags (Produktgruppen, auf dem Profil unter „Info“)</legend>
+          <div className="flex flex-wrap gap-2">
+            {BRAND_TAGS.map((k) => (
+              <label key={k} className="flex items-center gap-2 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-white">
+                <input type="checkbox" name="tags" value={k} defaultChecked={b?.tags?.includes(k)} className="sr-only" />
+                {BRAND_TAG_LABELS_DE[k]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="show_on_home" defaultChecked={b ? b.show_on_home : true} className="h-4 w-4 accent-burgundy" />
           Show logo on the start page (only while it has an active challenge)
-        </label>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="show_stats" defaultChecked={b?.show_stats ?? false} className="mt-0.5 h-4 w-4 accent-burgundy" />
-          <span>Zahlen im Profil zeigen (machen mit · Stempel · Spots). Erst einschalten, wenn die Zahlen gut aussehen.</span>
         </label>
         <button className="btn">Save</button>
       </form>

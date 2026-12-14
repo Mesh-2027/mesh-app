@@ -94,12 +94,12 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         <div className="p-4">
           {about?.trim() && (
             <>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">{t.brand.tabs.story}</p>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-burgundy">{t.brand.storyLabel}</p>
               <p className="line-clamp-3 text-sm leading-relaxed">{about.replace(/\s+/g, " ")}</p>
             </>
           )}
           <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
-            <Link href={`/brands/${c.brand_slug}?from=${c.slug}${about?.trim() ? "&tab=story" : ""}`} className="btn flex-1 py-2.5 text-sm">
+            <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn flex-1 py-2.5 text-sm">
               {about?.trim() ? t.brand.readMore : t.brand.profile} →
             </Link>
             {instagramHandle(c.brand_instagram || "") && (
