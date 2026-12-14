@@ -59,6 +59,7 @@ export type Brand = {
   tagline_en: string;
   shop_domain: string;
   show_stats: boolean;
+  tags: string[];
 };
 
 export type BrandMedia = { id: string; kind: "cover" | "photo"; position: number };

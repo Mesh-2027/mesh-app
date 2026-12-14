@@ -117,6 +117,7 @@ const de = {
     follow: "Folgen",
     storyTitle: "Die Story von {brand}",
     storyLabel: "Story",
+    allPhotos: "Alle Fotos ansehen →",
   },
   me: {
     hi: "Hi",
@@ -221,6 +222,10 @@ const de = {
     locked: "Dieser Gutschein ist erst nach Abschluss der Challenge sichtbar.",
     mailSubject: "Dein Gutschein von {brand} ist freigeschaltet",
     mailBody: "Hi {name},\n\nGlückwunsch, du hast die Challenge \"{challenge}\" geschafft!\n\n{text}\nDein Code: {code}\nShop: {shop}\n\nDanke, dass du beim Munich Circuit dabei bist!",
+  },
+  brandTags: {
+    hydration: "Hydration", snacks: "Snacks & Food", supplements: "Supplements", coffee: "Kaffee & Tee", apparel: "Apparel",
+    shoes: "Schuhe", gear: "Equipment", recovery: "Recovery", care: "Pflege & Beauty", tech: "Tech & Wearables",
   },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Laufen", strength: "Kraft", boxing: "Boxen", cycling: "Cycling",
@@ -364,6 +369,7 @@ const en: Dict = {
     follow: "Follow",
     storyTitle: "The {brand} story",
     storyLabel: "Story",
+    allPhotos: "See all photos →",
   },
   me: {
     hi: "Hi",
@@ -469,6 +475,10 @@ const en: Dict = {
     mailSubject: "Your {brand} voucher is unlocked",
     mailBody: "Hi {name},\n\ncongrats, you finished the \"{challenge}\" challenge!\n\n{text}\nYour code: {code}\nShop: {shop}\n\nThanks for being part of the Munich Circuit!",
   },
+  brandTags: {
+    hydration: "Hydration", snacks: "Snacks & food", supplements: "Supplements", coffee: "Coffee & tea", apparel: "Apparel",
+    shoes: "Shoes", gear: "Equipment", recovery: "Recovery", care: "Care & beauty", tech: "Tech & wearables",
+  },
   disc: {
     pilates: "Pilates", yoga: "Yoga", running: "Running", strength: "Strength", boxing: "Boxing", cycling: "Cycling",
     bouldering: "Bouldering", hyrox: "Hyrox", barre: "Barre", hiit: "HIIT", dance: "Dance", swimming: "Swimming",
@@ -496,6 +506,9 @@ const en: Dict = {
 };
 
 export const DISCIPLINES = Object.keys(de.disc);
+// High-level product groups for brands (Patrick, Dec 14): shown as chips on the brand's Info tab, usable as filters later.
+export const BRAND_TAGS = Object.keys(de.brandTags);
+export const BRAND_TAG_LABELS_DE: Record<string, string> = de.brandTags;
 
 export async function getLang(): Promise<Lang> {
   const c = await cookies();

@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { q, q1 } from "@/lib/db";
 import { geocode } from "@/lib/geocode";
 import { uniqueSlug, slugify } from "@/lib/slug";
-import { DISCIPLINES } from "@/lib/i18n";
+import { BRAND_TAGS, DISCIPLINES } from "@/lib/i18n";
 import { importFromMaps, type MapsImport } from "@/lib/mapsImport";
 import { extUrl } from "@/lib/extUrl";
 import { formImage } from "@/lib/images";
@@ -163,20 +163,21 @@ export async function saveBrand(form: FormData) {
   const fields = [
     name, extUrl(s(form, "website")), show, s(form, "about_de"), s(form, "about_en"),
     instagramHandle(s(form, "instagram")), s(form, "tagline_de"), s(form, "tagline_en"), form.get("show_stats") === "on",
+    form.getAll("tags").map(String).filter((x) => BRAND_TAGS.includes(x)),
   ];
   let brandId = id;
   if (id) {
     await q(
       `update brands set name=$1, website=$2, show_on_home=$3, about_de=$4, about_en=$5,
-         instagram=$6, tagline_de=$7, tagline_en=$8, show_stats=$9,
-         logo = case when $11::boolean then null when $10::text is not null then $10 else logo end
-       where id=$12`,
+         instagram=$6, tagline_de=$7, tagline_en=$8, show_stats=$9, tags=$10,
+         logo = case when $12::boolean then null when $11::text is not null then $11 else logo end
+       where id=$13`,
       [...fields, logo, removeLogo, id],
     );
   } else {
     const row = await q1<{ id: string }>(
-      `insert into brands (name, website, show_on_home, about_de, about_en, instagram, tagline_de, tagline_en, show_stats, logo, slug)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+      `insert into brands (name, website, show_on_home, about_de, about_en, instagram, tagline_de, tagline_en, show_stats, tags, logo, slug)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
       [...fields, logo, await uniqueSlug("brands", name)],
     );
     brandId = row!.id;

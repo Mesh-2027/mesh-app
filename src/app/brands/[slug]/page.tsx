@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -42,7 +43,8 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
 
   // Tab order (Patrick, Dec 14): Info first, Challenge last. The first tab is the default.
   const available: Tab[] = [];
-  if (story.trim()) available.push("info");
+  const tags = (b.tags || []).filter((k) => k in t.brandTags);
+  if (story.trim() || tags.length) available.push("info");
   if (photos.length) available.push("gallery");
   available.push("challenge");
   const asked = sp.tab === "story" ? "info" : sp.tab; // old links
@@ -144,9 +146,32 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
           )}
 
           {tab === "info" && (
-            <div className="card">
-              <h2 className="mb-3 font-bold">{fill(t.brand.storyTitle, { brand: b.name })}</h2>
-              <p className="whitespace-pre-line text-sm leading-relaxed">{story}</p>
+            <div className="space-y-4">
+              {tags.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {tags.map((k) => (
+                    <span key={k} className="rounded-full bg-sky px-3 py-1.5 text-sm font-semibold text-ink">{t.brandTags[k as keyof typeof t.brandTags]}</span>
+                  ))}
+                </div>
+              )}
+              {story.trim() && (
+                <div className="card">
+                  <h2 className="mb-3 font-bold">{fill(t.brand.storyTitle, { brand: b.name })}</h2>
+                  <p className="whitespace-pre-line text-sm leading-relaxed">{story}</p>
+                </div>
+              )}
+              {photos.length > 0 && (
+                <div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {photos.slice(0, 3).map((m) => (
+                      <Link key={m.id} href={tabHref("gallery")} replace scroll={false} className="block aspect-square overflow-hidden rounded-xl bg-neutral-100">
+                        <img src={`/brands/${b.slug}/media/${m.id}`} alt="" className="h-full w-full object-cover" loading="lazy" />
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href={tabHref("gallery")} replace scroll={false} className="mt-2 inline-block text-sm font-semibold text-burgundy underline">{t.brand.allPhotos}</Link>
+                </div>
+              )}
             </div>
           )}
         </div>

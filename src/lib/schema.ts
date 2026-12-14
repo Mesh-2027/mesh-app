@@ -161,6 +161,7 @@ alter table brands add column if not exists tagline_de text not null default '';
 alter table brands add column if not exists tagline_en text not null default '';
 alter table brands add column if not exists shop_domain text not null default '';
 alter table brands add column if not exists show_stats boolean not null default false;
+alter table brands add column if not exists tags text[] not null default '{}';
 create table if not exists brand_media (
   id uuid primary key default gen_random_uuid(),
   brand_id uuid not null references brands(id) on delete cascade,
