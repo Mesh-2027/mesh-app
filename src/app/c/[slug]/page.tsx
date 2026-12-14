@@ -8,6 +8,8 @@ import { checkinAction, joinAction } from "@/app/actions/user";
 import { StampCard } from "@/components/StampCard";
 import { BrandMark } from "@/components/BrandMark";
 import { RewardBox } from "@/components/RewardBox";
+import { CheckinCards, type CheckinCard } from "@/components/CheckinCards";
+import { CARD_COLORS } from "@/lib/cardColors";
 
 export default async function CheckinPage({ params, searchParams }: PageProps<"/c/[slug]">) {
   const { slug } = await params;
@@ -89,11 +91,10 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     return t.checkin.whyFull;
   };
   const counting = openJoined.filter((j) => j.check.helps);
-  // Opened from a stamp card's scanner: the stamp counts toward that card, no picker needed (only if it can count there).
+  // Opened from a stamp card's scanner: that card comes first in the swipe cards.
   const presetAny = typeof sp.for === "string" ? openJoined.find((j) => j.challenge.slug === sp.for) : undefined;
-  const preset = presetAny?.check.helps ? presetAny : undefined;
-  // The challenge just refused (or the card it was scanned from), to explain at the top.
-  const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : presetAny && !preset ? presetAny : undefined;
+  // The challenge the server just refused: shown first, with the reason.
+  const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : undefined;
 
   const reasonBox = (j: (typeof openJoined)[number]) => (
     <span className="mt-2 block rounded-lg bg-amber-50 p-2.5 text-xs leading-snug text-amber-900">
@@ -175,64 +176,36 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     );
   }
 
+  // Swipe cards: the card tapped in "Meine Challenges" (or the one just refused) first, then the cards this stamp helps, then the rest.
+  const first = refused ?? presetAny;
+  const ordered = [...(first ? [first] : []), ...counting.filter((j) => j !== first), ...openJoined.filter((j) => !j.check.helps && j !== first)];
+  // Same colour as the card in the wallet.
+  const walletOrder = joined.filter((j) => !j.enrollment.hidden_at).map((j) => j.challenge.id);
+  const cards: CheckinCard[] = ordered.map((j) => ({
+    id: j.challenge.id,
+    slug: j.challenge.slug,
+    title: loc(j.challenge, "title", lang),
+    brand: j.challenge.brand_name || "",
+    logo: j.challenge.brand_logo || null,
+    color: CARD_COLORS[Math.max(0, walletOrder.indexOf(j.challenge.id)) % CARD_COLORS.length],
+    stamps: j.progress.stamps,
+    required: j.progress.required,
+    marks: j.stamps.map((k) => ({ studio_name: k.studio_name, studio_slug: k.studio_slug, studio_has_logo: k.studio_has_logo, studio_has_photo: k.studio_has_photo })),
+    counts: j.check.helps,
+    reason: why(j, j.check.helps ? { helps: false, reason: "full", left: 0 } : j.check),
+  }));
+
   return (
     <div>
       {header}
-      {refused && (
-        <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <p className="font-bold">{fill(t.checkin.uselessTitle, { title: loc(refused.challenge, "title", lang) })}</p>
-          <p className="mt-1">{why(refused, refused.check.helps ? { helps: false, reason: "full", left: 0 } : refused.check)}</p>
-          <p className="mt-1">{t.checkin.uselessPicked}</p>
-          <Link href={`/challenges/${refused.challenge.slug}`} className="mt-2 inline-block font-semibold text-burgundy underline">{t.checkin.rules}</Link>
-        </div>
-      )}
       <form action={checkinAction} className="space-y-6">
         <input type="hidden" name="studio" value={slug} />
         <input type="hidden" name="k" value={key} />
-        {preset && <input type="hidden" name="for" value={preset.challenge.slug} />}
-        {preset ? (
-          <div className="card border-burgundy">
-            <input type="hidden" name="challenge_id" value={preset.challenge.id} />
-            <p className="text-sm text-neutral-600">{t.checkin.countsFor}</p>
-            <p className="font-bold">{loc(preset.challenge, "title", lang)}</p>
-            <p className="text-sm text-neutral-600">
-              {preset.progress.stamps}/{preset.progress.required} {t.me.stamps} · {preset.progress.spots}/{preset.progress.minSpots} {t.me.spots}
-            </p>
-            {counting.length > 1 && <Link href={`/c/${slug}?${k}`} className="mt-2 inline-block text-sm underline">{t.checkin.change}</Link>}
-          </div>
-        ) : (
-        <fieldset>
-          <legend className="mb-3 font-bold">{t.checkin.pick}</legend>
-          <div className="space-y-2">
-            {openJoined.map((j) => {
-              const ok = j.check.helps;
-              return (
-                <label
-                  key={j.challenge.id}
-                  className={`card flex items-start gap-3 ${ok ? "cursor-pointer has-[:checked]:border-burgundy has-[:checked]:ring-2 has-[:checked]:ring-burgundy/30" : "cursor-not-allowed bg-neutral-50"}`}
-                >
-                  <input
-                    type="radio"
-                    name="challenge_id"
-                    value={j.challenge.id}
-                    defaultChecked={ok && j.challenge.id === counting[0]?.challenge.id}
-                    disabled={!ok}
-                    className="mt-1 h-5 w-5 accent-burgundy"
-                    required
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className={`block font-bold ${ok ? "" : "text-neutral-500"}`}>{loc(j.challenge, "title", lang)}</span>
-                    <span className="text-sm text-neutral-600">
-                      {j.progress.stamps}/{j.progress.required} {t.me.stamps} · {j.progress.spots}/{j.progress.minSpots} {t.me.spots}
-                    </span>
-                    {!ok && (refused?.challenge.id === j.challenge.id ? <span className="mt-1 block text-xs font-semibold text-amber-800">{t.checkin.seeAbove}</span> : reasonBox(j))}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-        )}
+        {presetAny && <input type="hidden" name="for" value={presetAny.challenge.slug} />}
+        <CheckinCards
+          cards={cards}
+          labels={{ swipe: cards.length > 1 ? t.checkin.swipe : t.checkin.countsFor, lands: t.checkin.lands, notCounting: t.checkin.notCounting, rules: t.checkin.rules, submit: t.checkin.submit }}
+        >
         {studio.disciplines.length > 1 && (
           <fieldset>
             <legend className="mb-3 font-bold">{t.checkin.whichClass}</legend>
@@ -260,7 +233,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
         </fieldset>
         )}
         {sp.error && sp.error !== "already" && sp.error !== "useless" && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{t.checkin.pickError}</p>}
-        <button className="btn w-full py-4 text-lg">{t.checkin.submit}</button>
+        </CheckinCards>
       </form>
     </div>
   );
