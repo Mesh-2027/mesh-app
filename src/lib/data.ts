@@ -1,6 +1,6 @@
 import "server-only";
 import { q, q1 } from "./db";
-import { evaluate } from "./rules";
+import { checkStamp, evaluate } from "./rules";
 import { sendMail } from "./mail";
 import { dictFor, fill, loc, type Lang } from "./i18n";
 import { track } from "./auth";
@@ -103,7 +103,7 @@ export async function stampedToday(profileId: string, studioId: string) {
 }
 
 export type CheckinResult =
-  | { ok: false; reason: "already" | "invalid" }
+  | { ok: false; reason: "already" | "invalid" | "useless" }
   | { ok: true; completed: boolean; challengeSlug: string };
 
 export async function checkIn(
@@ -123,6 +123,10 @@ export async function checkIn(
   );
   const challenge = await getChallenge(challengeId);
   if (!enr || enr.completed_at || !challenge || !challenge.active) return { ok: false, reason: "invalid" };
+  // A stamp that can no longer help finish this challenge is not saved (the check-in page explains why).
+  const have = await stampsFor(user.id, challengeId);
+  const next = { studio_id: studio.id, disciplines: disc ? [disc] : studio.disciplines };
+  if (!checkStamp(challenge, have, next).helps) return { ok: false, reason: "useless" };
 
   const inserted = await q(
     `insert into checkins (profile_id, studio_id, challenge_id, day, first_time, discipline)

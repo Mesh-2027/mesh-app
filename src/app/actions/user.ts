@@ -50,6 +50,10 @@ export async function checkinAction(form: FormData) {
   if (!challengeId || (ft !== "yes" && ft !== "no")) redirect(back);
   if (studio.disciplines.length > 1 && !discipline) redirect(back);
   const res = await checkIn(user, studio, challengeId, ft === "yes", discipline, await getLang());
+  if (!res.ok && res.reason === "useless") {
+    const ch = (await getChallenge(challengeId))?.slug || "";
+    redirect(`/c/${slug}?${k}&error=useless&ch=${encodeURIComponent(ch)}`);
+  }
   if (!res.ok) redirect(res.reason === "already" ? `/c/${slug}?${k}&error=already` : back);
   revalidatePath("/me");
   if (res.completed) redirect(`/voucher/${res.challengeSlug}?new=1`);
