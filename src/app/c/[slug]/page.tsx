@@ -96,26 +96,30 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
   // The challenge the server just refused: shown first, with the reason.
   const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : undefined;
 
+  // Up to 3 challenges to start instead, as swipe cards, plus a link to all of them.
   const newChallenges = open.length > 0 && (
     <div className="mt-6">
       <p className="mb-3 font-bold">{t.checkin.startNew}</p>
-      <div className="space-y-3">
-        {open.map((c) => (
-          <form key={c.id} action={joinAction} className="card">
+      <div className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0 ${open.length === 1 ? "justify-center" : ""}`}>
+        {open.slice(0, 3).map((c) => (
+          <form key={c.id} action={joinAction} className="card flex w-[85%] max-w-[340px] shrink-0 snap-center flex-col">
             <input type="hidden" name="challenge_id" value={c.id} />
             <input type="hidden" name="back" value={`/c/${slug}?${k}`} />
             <div className="flex items-center gap-3">
               <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={40} />
               <div className="min-w-0">
-                <p className="text-xs uppercase tracking-widest text-neutral-500">{c.brand_name}</p>
-                <p className="font-bold">{loc(c, "title", lang)}</p>
+                <p className="truncate text-xs uppercase tracking-widest text-neutral-500">{c.brand_name}</p>
+                <p className="truncate font-bold">{loc(c, "title", lang)}</p>
               </div>
             </div>
             <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
-            <button className="btn btn-join mt-4 w-full">{t.me.join} →</button>
+            <div className="mt-auto pt-4">
+              <button className="btn btn-join w-full">{t.me.join} →</button>
+            </div>
           </form>
         ))}
       </div>
+      <Link href="/me/challenges" className="mt-2 block text-center font-semibold text-burgundy underline">{t.checkin.seeAll}</Link>
     </div>
   );
 
