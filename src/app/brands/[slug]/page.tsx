@@ -11,7 +11,7 @@ import { GalleryGrid } from "@/components/GalleryGrid";
 
 export const dynamic = "force-dynamic";
 
-type Tab = "challenge" | "gallery" | "story";
+type Tab = "info" | "gallery" | "challenge";
 
 export async function generateMetadata({ params }: PageProps<"/brands/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/brands/[slug]">):
 }
 
 // Public brand profile (like an Instagram profile): cover, logo, Instagram + shop, optional numbers,
-// and tabs for the brand's challenge, photo gallery and story.
+// and tabs for the brand's info, photo gallery and challenge.
 export default async function BrandProfile({ params, searchParams }: PageProps<"/brands/[slug]">) {
   const { slug } = await params;
   const sp = await searchParams;
@@ -40,21 +40,24 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
   const tagline = lang === "en" && b.tagline_en.trim() ? b.tagline_en : b.tagline_de;
   const handle = instagramHandle(b.instagram);
 
-  const available: Tab[] = ["challenge"];
+  // Tab order (Patrick, Dec 14): Info first, Challenge last. The first tab is the default.
+  const available: Tab[] = [];
+  if (story.trim()) available.push("info");
   if (photos.length) available.push("gallery");
-  if (story.trim()) available.push("story");
-  const tab: Tab = available.includes(sp.tab as Tab) ? (sp.tab as Tab) : "challenge";
+  available.push("challenge");
+  const asked = sp.tab === "story" ? "info" : sp.tab; // old links
+  const tab: Tab = available.includes(asked as Tab) ? (asked as Tab) : available[0];
   // Came from a challenge page? Offer the way back (and keep it while switching tabs).
   const from = typeof sp.from === "string" ? challenges.find((c) => c.slug === sp.from) : undefined;
   const back = from ? { href: `/challenges/${from.slug}`, label: fill(t.brand.backTo, { title: loc(from, "title", lang) }) } : user ? { href: "/me/challenges", label: t.me.allChallenges } : { href: "/", label: t.brand.backHome };
   const tabHref = (k: Tab) => {
     const q = new URLSearchParams();
-    if (k !== "challenge") q.set("tab", k);
+    if (k !== available[0]) q.set("tab", k);
     if (from) q.set("from", from.slug);
     const qs = q.toString();
     return `/brands/${b.slug}${qs ? `?${qs}` : ""}`;
   };
-  if (tab === "challenge") await track(user?.id ?? null, "brand_view", { brand: b.slug });
+  if (!sp.tab) await track(user?.id ?? null, "brand_view", { brand: b.slug });
 
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
@@ -140,7 +143,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
             <GalleryGrid urls={photos.map((m) => `/brands/${b.slug}/media/${m.id}`)} closeLabel={t.brand.close} />
           )}
 
-          {tab === "story" && (
+          {tab === "info" && (
             <div className="card">
               <h2 className="mb-3 font-bold">{fill(t.brand.storyTitle, { brand: b.name })}</h2>
               <p className="whitespace-pre-line text-sm leading-relaxed">{story}</p>

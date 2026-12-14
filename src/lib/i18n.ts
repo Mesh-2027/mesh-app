@@ -94,7 +94,7 @@ const de = {
     mailBody: "Hi {name},\n\nhier ist dein Login-Link für den Munich Circuit:\n{link}\n\nDer Link ist 30 Minuten gültig.\n\nBis bald im Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Galerie", story: "Story" },
+    tabs: { info: "Info", gallery: "Galerie", challenge: "Challenge" },
     members: "machen mit",
     stamps: "Stempel",
     spots: "Spots",
@@ -116,6 +116,7 @@ const de = {
     close: "Schließen",
     follow: "Folgen",
     storyTitle: "Die Story von {brand}",
+    storyLabel: "Story",
   },
   me: {
     hi: "Hi",
@@ -340,7 +341,7 @@ const en: Dict = {
     mailBody: "Hi {name},\n\nhere's your login link for the Munich Circuit:\n{link}\n\nThe link is valid for 30 minutes.\n\nSee you on the Circuit!",
   },
   brand: {
-    tabs: { challenge: "Challenge", gallery: "Gallery", story: "Story" },
+    tabs: { info: "Info", gallery: "Gallery", challenge: "Challenge" },
     members: "taking part",
     stamps: "stamps",
     spots: "spots",
@@ -362,6 +363,7 @@ const en: Dict = {
     close: "Close",
     follow: "Follow",
     storyTitle: "The {brand} story",
+    storyLabel: "Story",
   },
   me: {
     hi: "Hi",
