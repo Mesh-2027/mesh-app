@@ -43,7 +43,9 @@ export async function checkinAction(form: FormData) {
   // Same check as the page: without the poster's secret key there is no stamp.
   if (!(await checkinKeyOk(studio.id, key))) redirect(`/c/${slug}?${k}`);
   const challengeId = String(form.get("challenge_id") || "");
-  const ft = form.get("first_time");
+  // "First time here?" is only asked on the visitor's first Circuit check-in at this studio; after that it's "no".
+  const visited = await hasVisited(studio.id, user.id);
+  const ft = visited ? "no" : form.get("first_time");
   const discipline = String(form.get("discipline") || "") || null;
   const forSlug = String(form.get("for") || "");
   const back = `/c/${slug}?${k}&error=pick${forSlug ? `&for=${encodeURIComponent(forSlug)}` : ""}`;

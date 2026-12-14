@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { checkinKeyOk, getStudioBySlug, stampedToday } from "@/lib/data";
+import { checkinKeyOk, getStudioBySlug, hasVisited, stampedToday } from "@/lib/data";
 import { fill, getT, loc } from "@/lib/i18n";
 import { checkStampAny, type StampCheck } from "@/lib/rules";
 import { userOverview } from "@/lib/progress";
@@ -74,6 +74,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
   }
 
   // Which of the visitor's open challenges can this stamp still help finish? The others are greyed out with the reason.
+  const visitedBefore = await hasVisited(studio.id, user.id);
   const openJoined = joined
     .filter((j) => !j.enrollment.completed_at && j.challenge.active)
     .map((j) => ({ ...j, check: checkStampAny(j.challenge, j.stamps, studio.id, studio.disciplines) }));
@@ -245,6 +246,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             </div>
           </fieldset>
         )}
+        {!visitedBefore && (
         <fieldset>
           <legend className="mb-3 font-bold">{t.checkin.firstTime}</legend>
           <div className="grid grid-cols-2 gap-3">
@@ -256,6 +258,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             ))}
           </div>
         </fieldset>
+        )}
         {sp.error && sp.error !== "already" && sp.error !== "useless" && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{t.checkin.pickError}</p>}
         <button className="btn w-full py-4 text-lg">{t.checkin.submit}</button>
       </form>
