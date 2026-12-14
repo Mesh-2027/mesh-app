@@ -96,12 +96,13 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
   // The challenge the server just refused: shown first, with the reason.
   const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : undefined;
 
-  // Up to 3 challenges to start instead, as swipe cards, plus a link to all of them.
+  // Up to 3 challenges to start instead, picked at random on every visit (fair to all brands), as swipe cards, plus a link to all of them.
+  const picks = shuffle(open).slice(0, 3);
   const newChallenges = open.length > 0 && (
     <div className="mt-6">
       <p className="mb-3 font-bold">{t.checkin.startNew}</p>
-      <div className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0 ${open.length === 1 ? "justify-center" : ""}`}>
-        {open.slice(0, 3).map((c) => (
+      <div className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0 ${picks.length === 1 ? "justify-center" : ""}`}>
+        {picks.map((c) => (
           <form key={c.id} action={joinAction} className="card flex w-[85%] max-w-[340px] shrink-0 snap-center flex-col">
             <input type="hidden" name="challenge_id" value={c.id} />
             <input type="hidden" name="back" value={`/c/${slug}?${k}`} />
@@ -225,4 +226,13 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
       </form>
     </div>
   );
+}
+
+function shuffle<T>(list: T[]): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
