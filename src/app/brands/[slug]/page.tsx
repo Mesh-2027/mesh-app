@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { currentUser, track } from "@/lib/auth";
-import { brandStats, getBrandBySlug, listBrandChallenges, listBrandMedia } from "@/lib/data";
+import { getBrandBySlug, listBrandChallenges, listBrandMedia } from "@/lib/data";
 import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { instagramHandle } from "@/lib/instagram";
@@ -29,11 +29,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
   if (!b) notFound();
   const { t, lang } = await getT();
   const user = await currentUser();
-  const [media, challenges, stats] = await Promise.all([
-    listBrandMedia(b.id),
-    listBrandChallenges(b.id),
-    b.show_stats ? brandStats(b.id) : null,
-  ]);
+  const [media, challenges] = await Promise.all([listBrandMedia(b.id), listBrandChallenges(b.id)]);
   const joined = user ? (await userOverview(user.id)).joined : [];
   const cover = media.find((m) => m.kind === "cover");
   const photos = media.filter((m) => m.kind === "photo");
@@ -86,13 +82,6 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
         <h1 className="mt-3 text-3xl font-extrabold">{b.name}</h1>
         {(tagline || handle) && (
           <p className="mt-1 text-sm text-neutral-600">{[tagline, handle && `@${handle}`].filter(Boolean).join(" · ")}</p>
-        )}
-        {stats && (
-          <div className="mt-4 grid grid-cols-3 border-y border-neutral-200 py-3 text-center text-xs text-neutral-600">
-            <div><b className="slab block text-lg text-ink">{stats.members.toLocaleString("de-DE")}</b>{t.brand.members}</div>
-            <div><b className="slab block text-lg text-ink">{stats.stamps.toLocaleString("de-DE")}</b>{t.brand.stamps}</div>
-            <div><b className="slab block text-lg text-ink">{stats.spots}</b>{t.brand.spots}</div>
-          </div>
         )}
 
         <nav className="mt-4 flex border-b border-neutral-200 text-sm font-semibold">

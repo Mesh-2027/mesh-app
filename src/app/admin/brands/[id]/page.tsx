@@ -107,10 +107,6 @@ export default async function BrandEdit({ params, searchParams }: PageProps<"/ad
           <input type="checkbox" name="show_on_home" defaultChecked={b ? b.show_on_home : true} className="h-4 w-4 accent-burgundy" />
           Show logo on the start page (only while it has an active challenge)
         </label>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="show_stats" defaultChecked={b?.show_stats ?? false} className="mt-0.5 h-4 w-4 accent-burgundy" />
-          <span>Zahlen im Profil zeigen (machen mit · Stempel · Spots). Erst einschalten, wenn die Zahlen gut aussehen.</span>
-        </label>
         <button className="btn">Save</button>
       </form>
 
