@@ -96,14 +96,6 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
   // The challenge the server just refused: shown first, with the reason.
   const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : undefined;
 
-  const reasonBox = (j: (typeof openJoined)[number]) => (
-    <span className="mt-2 block rounded-lg bg-amber-50 p-2.5 text-xs leading-snug text-amber-900">
-      <span className="block font-semibold">{t.checkin.notCounting}</span>
-      <span className="mt-0.5 block">{why(j, j.check.helps ? { helps: false, reason: "full", left: 0 } : j.check)}</span>
-      <Link href={`/challenges/${j.challenge.slug}`} className="mt-1.5 inline-block font-semibold text-burgundy underline">{t.checkin.rules}</Link>
-    </span>
-  );
-
   const newChallenges = open.length > 0 && (
     <div className="mt-6">
       <p className="mb-3 font-bold">{t.checkin.startNew}</p>
@@ -154,28 +146,6 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     );
   }
 
-  if (counting.length === 0) {
-    return (
-      <div>
-        {header}
-        <p className="mb-4 font-medium">{t.checkin.noneCounts}</p>
-        <div className="space-y-2">
-          {openJoined.map((j) => (
-            <div key={j.challenge.id} className="card bg-neutral-50">
-              <p className="font-bold text-neutral-600">{loc(j.challenge, "title", lang)}</p>
-              <p className="text-sm text-neutral-500">
-                {j.progress.stamps}/{j.progress.required} {t.me.stamps} · {j.progress.spots}/{j.progress.minSpots} {t.me.spots}
-              </p>
-              {reasonBox(j)}
-            </div>
-          ))}
-        </div>
-        {newChallenges}
-        <Link href="/spots" className="btn-outline mt-6 w-full">{t.checkin.otherSpots}</Link>
-      </div>
-    );
-  }
-
   // Swipe cards: the card tapped in "Meine Challenges" (or the one just refused) first, then the cards this stamp helps, then the rest.
   const first = refused ?? presetAny;
   const ordered = [...(first ? [first] : []), ...counting.filter((j) => j !== first), ...openJoined.filter((j) => !j.check.helps && j !== first)];
@@ -194,6 +164,21 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     counts: j.check.helps,
     reason: why(j, j.check.helps ? { helps: false, reason: "full", left: 0 } : j.check),
   }));
+
+  if (counting.length === 0) {
+    return (
+      <div>
+        {header}
+        <CheckinCards
+          readOnly
+          cards={cards}
+          labels={{ swipe: t.checkin.noneCounts, lands: t.checkin.lands, notCounting: t.checkin.notCounting, rules: t.checkin.rules, submit: t.checkin.submit }}
+        />
+        {newChallenges}
+        <Link href="/spots" className="btn-outline mt-6 w-full">{t.checkin.otherSpots}</Link>
+      </div>
+    );
+  }
 
   return (
     <div>

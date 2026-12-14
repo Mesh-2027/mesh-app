@@ -22,7 +22,8 @@ type Labels = { swipe: string; lands: string; notCounting: string; rules: string
 
 // Check-in: the visitor swipes through their stamp cards (like Apple Pay) and the stamp goes on the card in front.
 // Cards this visit can't count toward are greyed out, with the reason, and can't be picked.
-export function CheckinCards({ cards, labels, children }: { cards: CheckinCard[]; labels: Labels; children?: ReactNode }) {
+// readOnly: no card can take the stamp, so just show them (no button).
+export function CheckinCards({ cards, labels, children, readOnly }: { cards: CheckinCard[]; labels: Labels; children?: ReactNode; readOnly?: boolean }) {
   const [active, setActive] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
@@ -52,7 +53,7 @@ export function CheckinCards({ cards, labels, children }: { cards: CheckinCard[]
     <>
       <div>
         <p className="mb-3 font-bold">{labels.swipe}</p>
-        <div ref={scroller} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0">
+        <div ref={scroller} className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0 ${cards.length === 1 ? "justify-center" : ""}`}>
           {cards.map((c, i) => (
             <div
               key={c.id}
@@ -119,10 +120,10 @@ export function CheckinCards({ cards, labels, children }: { cards: CheckinCard[]
             <Link href={`/challenges/${card.slug}`} className="mt-1.5 inline-block font-semibold text-burgundy underline">{labels.rules}</Link>
           </div>
         ) : null}
-        <input type="hidden" name="challenge_id" value={card?.counts ? card.id : ""} />
+        {!readOnly && <input type="hidden" name="challenge_id" value={card?.counts ? card.id : ""} />}
       </div>
       {children}
-      <button disabled={!card?.counts} className="btn w-full py-4 text-lg disabled:opacity-40">{labels.submit}</button>
+      {!readOnly && <button disabled={!card?.counts} className="btn w-full py-4 text-lg disabled:opacity-40">{labels.submit}</button>}
     </>
   );
 }
