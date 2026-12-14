@@ -179,7 +179,6 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
           labels={{ swipe: t.checkin.noneCounts, lands: t.checkin.lands, notCounting: t.checkin.notCounting, rules: t.checkin.rules, submit: t.checkin.submit }}
         />
         {newChallenges}
-        <Link href="/spots" className="btn-outline mt-6 w-full">{t.checkin.otherSpots}</Link>
       </div>
     );
   }
