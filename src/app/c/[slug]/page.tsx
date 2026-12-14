@@ -224,7 +224,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
                     <span className="text-sm text-neutral-600">
                       {j.progress.stamps}/{j.progress.required} {t.me.stamps} · {j.progress.spots}/{j.progress.minSpots} {t.me.spots}
                     </span>
-                    {!ok && reasonBox(j)}
+                    {!ok && (refused?.challenge.id === j.challenge.id ? <span className="mt-1 block text-xs font-semibold text-amber-800">{t.checkin.seeAbove}</span> : reasonBox(j))}
                   </span>
                 </label>
               );

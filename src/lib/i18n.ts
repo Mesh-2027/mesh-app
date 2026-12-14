@@ -209,6 +209,7 @@ const de = {
     noneCounts: "Dieser Besuch kann für keine deiner Challenges zählen.",
     startNew: "Stempel stattdessen für eine neue Challenge sammeln:",
     otherSpots: "Andere Spots ansehen",
+    seeAbove: "Zählt bei diesem Besuch nicht (siehe oben).",
   },
   voucher: {
     unlocked: "Gutschein freigeschaltet!",
@@ -456,6 +457,7 @@ const en: Dict = {
     noneCounts: "This visit can't count toward any of your challenges.",
     startNew: "Collect this stamp for a new challenge instead:",
     otherSpots: "See other spots",
+    seeAbove: "Can't count on this visit (see above).",
   },
   voucher: {
     unlocked: "Voucher unlocked!",
