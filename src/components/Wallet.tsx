@@ -5,6 +5,7 @@ import { GiftIcon } from "@/components/GiftIcon";
 import { useState, type ReactNode } from "react";
 import { Scanner, type ScannerLabels } from "./Scanner";
 import { StampMark, type StampInfo } from "./StampMark";
+import { CARD_COLORS } from "@/lib/cardColors";
 
 export type WalletCard = {
   slug: string;
@@ -19,7 +20,7 @@ export type WalletCard = {
   complete: boolean;
 };
 
-const COLORS = ["bg-burgundy", "bg-ink", "bg-[#2f5d8a]", "bg-[#6b2a5c]", "bg-[#1f6f5c]"];
+const COLORS = CARD_COLORS;
 const CARD_H = 248; // with max width 360px this is about the 1.6 : 1 shape of a credit card
 const PEEK = 68; // visible part of each card in the stack
 

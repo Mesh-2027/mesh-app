@@ -43,13 +43,19 @@ export async function checkinAction(form: FormData) {
   // Same check as the page: without the poster's secret key there is no stamp.
   if (!(await checkinKeyOk(studio.id, key))) redirect(`/c/${slug}?${k}`);
   const challengeId = String(form.get("challenge_id") || "");
-  const ft = form.get("first_time");
+  // "First time here?" is only asked on the visitor's first Circuit check-in at this studio; after that it's "no".
+  const visited = await hasVisited(studio.id, user.id);
+  const ft = visited ? "no" : form.get("first_time");
   const discipline = String(form.get("discipline") || "") || null;
   const forSlug = String(form.get("for") || "");
   const back = `/c/${slug}?${k}&error=pick${forSlug ? `&for=${encodeURIComponent(forSlug)}` : ""}`;
   if (!challengeId || (ft !== "yes" && ft !== "no")) redirect(back);
   if (studio.disciplines.length > 1 && !discipline) redirect(back);
   const res = await checkIn(user, studio, challengeId, ft === "yes", discipline, await getLang());
+  if (!res.ok && res.reason === "useless") {
+    const ch = (await getChallenge(challengeId))?.slug || "";
+    redirect(`/c/${slug}?${k}&error=useless&ch=${encodeURIComponent(ch)}`);
+  }
   if (!res.ok) redirect(res.reason === "already" ? `/c/${slug}?${k}&error=already` : back);
   revalidatePath("/me");
   if (res.completed) redirect(`/voucher/${res.challengeSlug}?new=1`);

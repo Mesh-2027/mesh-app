@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { checkinKeyOk, getStudioBySlug, stampedToday } from "@/lib/data";
-import { getT, loc } from "@/lib/i18n";
+import { checkinKeyOk, getStudioBySlug, hasVisited, stampedToday } from "@/lib/data";
+import { fill, getT, loc } from "@/lib/i18n";
+import { checkStampAny, type StampCheck } from "@/lib/rules";
 import { userOverview } from "@/lib/progress";
 import { checkinAction, joinAction } from "@/app/actions/user";
 import { StampCard } from "@/components/StampCard";
 import { BrandMark } from "@/components/BrandMark";
 import { RewardBox } from "@/components/RewardBox";
+import { CheckinCards, type CheckinCard } from "@/components/CheckinCards";
+import { CARD_COLORS } from "@/lib/cardColors";
 
 export default async function CheckinPage({ params, searchParams }: PageProps<"/c/[slug]">) {
   const { slug } = await params;
@@ -72,9 +75,54 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     );
   }
 
-  const openJoined = joined.filter((j) => !j.enrollment.completed_at && j.challenge.active);
-  // Opened from a stamp card's scanner: the stamp counts toward that card, no picker needed.
-  const preset = typeof sp.for === "string" ? openJoined.find((j) => j.challenge.slug === sp.for) : undefined;
+  // Which of the visitor's open challenges can this stamp still help finish? The others are greyed out with the reason.
+  const visitedBefore = await hasVisited(studio.id, user.id);
+  const openJoined = joined
+    .filter((j) => !j.enrollment.completed_at && j.challenge.active)
+    .map((j) => ({ ...j, check: checkStampAny(j.challenge, j.stamps, studio.id, studio.disciplines) }));
+  const why = (j: (typeof openJoined)[number], c: StampCheck) => {
+    const free = j.progress.required - j.progress.stamps;
+    if (c.helps) return "";
+    if (c.reason === "spots") return fill(free === 1 ? t.checkin.whySpotsOne : t.checkin.whySpots, { min: String(j.progress.minSpots), free: String(free), studio: studio.name });
+    if (c.reason === "disc") {
+      const need = j.progress.disciplines.find((d) => d.tag === c.tag)?.need ?? 1;
+      return fill(free === 1 ? t.checkin.whyDiscOne : t.checkin.whyDisc, { need: String(need), free: String(free), disc: t.disc[c.tag] || c.tag });
+    }
+    return t.checkin.whyFull;
+  };
+  const counting = openJoined.filter((j) => j.check.helps);
+  // Opened from a stamp card's scanner: that card comes first in the swipe cards.
+  const presetAny = typeof sp.for === "string" ? openJoined.find((j) => j.challenge.slug === sp.for) : undefined;
+  // The challenge the server just refused: shown first, with the reason.
+  const refused = sp.error === "useless" ? openJoined.find((j) => j.challenge.slug === sp.ch) : undefined;
+
+  // Up to 3 challenges to start instead, picked at random on every visit (fair to all brands), as swipe cards, plus a link to all of them.
+  const picks = shuffle(open).slice(0, 3);
+  const newChallenges = open.length > 0 && (
+    <div className="mt-6">
+      <p className="mb-3 font-bold">{t.checkin.startNew}</p>
+      <div className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7.5%] pb-2 [scrollbar-width:none] sm:mx-0 ${picks.length === 1 ? "justify-center" : ""}`}>
+        {picks.map((c) => (
+          <form key={c.id} action={joinAction} className="card flex w-[85%] max-w-[340px] shrink-0 snap-center flex-col">
+            <input type="hidden" name="challenge_id" value={c.id} />
+            <input type="hidden" name="back" value={`/c/${slug}?${k}`} />
+            <div className="flex items-center gap-3">
+              <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={40} />
+              <div className="min-w-0">
+                <p className="truncate text-xs uppercase tracking-widest text-neutral-500">{c.brand_name}</p>
+                <p className="truncate font-bold">{loc(c, "title", lang)}</p>
+              </div>
+            </div>
+            <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
+            <div className="mt-auto pt-4">
+              <button className="btn btn-join w-full">{t.me.join} →</button>
+            </div>
+          </form>
+        ))}
+      </div>
+      <Link href="/me/challenges" className="mt-2 block text-center font-semibold text-burgundy underline">{t.checkin.seeAll}</Link>
+    </div>
+  );
 
   if (openJoined.length === 0) {
     return (
@@ -103,41 +151,50 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
     );
   }
 
+  // Swipe cards: the card tapped in "Meine Challenges" (or the one just refused) first, then the cards this stamp helps, then the rest.
+  const first = refused ?? presetAny;
+  const ordered = [...(first ? [first] : []), ...counting.filter((j) => j !== first), ...openJoined.filter((j) => !j.check.helps && j !== first)];
+  // Same colour as the card in the wallet.
+  const walletOrder = joined.filter((j) => !j.enrollment.hidden_at).map((j) => j.challenge.id);
+  const cards: CheckinCard[] = ordered.map((j) => ({
+    id: j.challenge.id,
+    slug: j.challenge.slug,
+    title: loc(j.challenge, "title", lang),
+    brand: j.challenge.brand_name || "",
+    logo: j.challenge.brand_logo || null,
+    color: CARD_COLORS[Math.max(0, walletOrder.indexOf(j.challenge.id)) % CARD_COLORS.length],
+    stamps: j.progress.stamps,
+    required: j.progress.required,
+    marks: j.stamps.map((k) => ({ studio_name: k.studio_name, studio_slug: k.studio_slug, studio_has_logo: k.studio_has_logo, studio_has_photo: k.studio_has_photo })),
+    counts: j.check.helps,
+    reason: why(j, j.check.helps ? { helps: false, reason: "full", left: 0 } : j.check),
+  }));
+
+  if (counting.length === 0) {
+    return (
+      <div>
+        {header}
+        <CheckinCards
+          readOnly
+          cards={cards}
+          labels={{ swipe: t.checkin.noneCounts, lands: t.checkin.lands, notCounting: t.checkin.notCounting, rules: t.checkin.rules, submit: t.checkin.submit }}
+        />
+        {newChallenges}
+      </div>
+    );
+  }
+
   return (
     <div>
       {header}
       <form action={checkinAction} className="space-y-6">
         <input type="hidden" name="studio" value={slug} />
         <input type="hidden" name="k" value={key} />
-        {preset && <input type="hidden" name="for" value={preset.challenge.slug} />}
-        {preset ? (
-          <div className="card border-burgundy">
-            <input type="hidden" name="challenge_id" value={preset.challenge.id} />
-            <p className="text-sm text-neutral-600">{t.checkin.countsFor}</p>
-            <p className="font-bold">{loc(preset.challenge, "title", lang)}</p>
-            <p className="text-sm text-neutral-600">
-              {preset.progress.stamps}/{preset.progress.required} {t.me.stamps} · {preset.progress.spots}/{preset.progress.minSpots} {t.me.spots}
-            </p>
-            {openJoined.length > 1 && <Link href={`/c/${slug}?${k}`} className="mt-2 inline-block text-sm underline">{t.checkin.change}</Link>}
-          </div>
-        ) : (
-        <fieldset>
-          <legend className="mb-3 font-bold">{t.checkin.pick}</legend>
-          <div className="space-y-2">
-            {openJoined.map((j, i) => (
-              <label key={j.challenge.id} className="card flex cursor-pointer items-center gap-3 has-[:checked]:border-burgundy has-[:checked]:ring-2 has-[:checked]:ring-burgundy/30">
-                <input type="radio" name="challenge_id" value={j.challenge.id} defaultChecked={i === 0} className="h-5 w-5 accent-burgundy" required />
-                <span className="flex-1">
-                  <span className="block font-bold">{loc(j.challenge, "title", lang)}</span>
-                  <span className="text-sm text-neutral-600">
-                    {j.progress.stamps}/{j.progress.required} {t.me.stamps} · {j.progress.spots}/{j.progress.minSpots} {t.me.spots}
-                  </span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        )}
+        {presetAny && <input type="hidden" name="for" value={presetAny.challenge.slug} />}
+        <CheckinCards
+          cards={cards}
+          labels={{ swipe: cards.length > 1 ? t.checkin.swipe : t.checkin.countsFor, lands: t.checkin.lands, notCounting: t.checkin.notCounting, rules: t.checkin.rules, submit: t.checkin.submit }}
+        >
         {studio.disciplines.length > 1 && (
           <fieldset>
             <legend className="mb-3 font-bold">{t.checkin.whichClass}</legend>
@@ -151,6 +208,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             </div>
           </fieldset>
         )}
+        {!visitedBefore && (
         <fieldset>
           <legend className="mb-3 font-bold">{t.checkin.firstTime}</legend>
           <div className="grid grid-cols-2 gap-3">
@@ -162,9 +220,19 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             ))}
           </div>
         </fieldset>
-        {sp.error && sp.error !== "already" && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{t.checkin.pickError}</p>}
-        <button className="btn w-full py-4 text-lg">{t.checkin.submit}</button>
+        )}
+        {sp.error && sp.error !== "already" && sp.error !== "useless" && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{t.checkin.pickError}</p>}
+        </CheckinCards>
       </form>
     </div>
   );
+}
+
+function shuffle<T>(list: T[]): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
