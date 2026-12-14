@@ -52,7 +52,7 @@ export default async function Home() {
 
       <section id="spots">
         <h2 className="mb-2 text-2xl font-bold">{t.home.spotsTitle}</h2>
-        <p className="mb-5 text-sm text-neutral-600">{t.home.spotsNote} <Link href="/spots" className="font-medium text-burgundy underline">{t.spots.title} →</Link></p>
+        <p className="mb-5 text-sm text-neutral-600"><Link href="/spots" className="font-medium text-burgundy underline">{t.spots.title} →</Link></p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {studios.map((s) => (
             <li key={s.id} className="card flex items-start justify-between gap-3">
