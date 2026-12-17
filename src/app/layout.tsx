@@ -58,19 +58,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-6 pb-24">{children}</main>
-        {/* Compact footer with a fixed height. The middle stays empty because the round button sits there,
-            so it never covers Impressum or Datenschutz. */}
-        <footer className="box-content h-16 bg-ink pb-[env(safe-area-inset-bottom)] text-xs text-neutral-300">
-          <div className="mx-auto grid h-full max-w-3xl grid-cols-[1fr_110px_1fr] items-center px-4">
-            <span className="flex gap-4 justify-self-start">
-              <Link href="/impressum" className="py-2">{t.footer.impressum}</Link>
-              <Link href="/kontakt" className="py-2">{t.footer.contact}</Link>
-            </span>
-            <span aria-hidden />
-            <Link href="/datenschutz" className="justify-self-end py-2">{t.footer.privacy}</Link>
+        {/* The round button sticks to the bottom of the screen while scrolling and stops right above
+            the footer at the end of the page, so Impressum / Kontakt / Datenschutz stay tappable. */}
+        <BottomNav loggedIn={!!user} labels={t.nav} />
+        <footer className="bg-ink pb-[env(safe-area-inset-bottom)] text-xs text-neutral-300">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-5 px-4 py-5">
+            <Link href="/impressum" className="py-2">{t.footer.impressum}</Link>
+            <Link href="/kontakt" className="py-2">{t.footer.contact}</Link>
+            <Link href="/datenschutz" className="py-2">{t.footer.privacy}</Link>
           </div>
         </footer>
-        <BottomNav loggedIn={!!user} labels={t.nav} />
       </body>
     </html>
   );
