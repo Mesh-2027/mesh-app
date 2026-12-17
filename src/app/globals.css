@@ -181,3 +181,9 @@ html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: #fff; }
 [data-palette="zero"][data-theme="club"] h1 span { color: var(--cta) !important; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: color-mix(in srgb, var(--cta) 40%, #fff) !important; }
+/* Admin + small buttons: compact on mobile (Patrick, Dec 17). The big app CTA size is for the public pages only. */
+[data-theme="club"] .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.875rem; border-radius: 999px; }
+[data-theme="club"] .admin h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+[data-theme="club"] .admin h2 { font-size: 1.25rem; }
+[data-theme="club"] .admin .btn, [data-theme="club"] .admin .btn-outline { padding: 0.55rem 1rem; font-size: 0.9rem; font-weight: 700; border-radius: 999px; white-space: nowrap; }
+[data-theme="club"] .admin .btn { background: var(--color-burgundy); color: #fff; }
