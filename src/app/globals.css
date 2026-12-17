@@ -225,3 +225,7 @@ html[data-palette] h1 span { -webkit-box-decoration-break: clone; box-decoration
 [data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
 [data-theme="club"] .ui-tab.is-active { color: var(--color-ink); }
 [data-theme="club"] main > div > section.bg-sky:first-child .bg-white { color: var(--color-ink); }
+/* Blue + Lime (Patrick, Dec 17) */
+html[data-palette="blue"] { --color-burgundy: #2347e0; --color-burgundy-dark: #1733b3; --color-sky: #d9f76b; --color-sky-light: #eef2ff; --color-ink: #0c1633; --pop: #c8f560; }
+[data-palette="blue"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
+[data-palette="blue"] .bg-\[\#2f5d8a\] { background: #0ea5c6; } [data-palette="blue"] .bg-\[\#6b2a5c\] { background: #5b6cff; } [data-palette="blue"] .bg-\[\#1f6f5c\] { background: #14866d; }
