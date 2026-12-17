@@ -57,7 +57,7 @@ const de = {
     howTitle: "So funktioniert's",
     steps: [
       { t: "Challenges wählen", d: "Jede Marke hat ihre eigene Challenge. Deine Wallet sammelt alle Challenges, bei denen du mitmachst." },
-      { t: "Im Studio Stempel holen", d: "Scanne den QR-Code am Empfang und sammle Stempel für deine Challenges." },
+      { t: "Im Studio Stempel holen", d: "Scanne den QR-Code am Empfang und hol dir einen Stempel für eine deiner Challenges." },
       { t: "Gutschein freischalten", d: "6 Stempel bei mindestens 3 verschiedenen Spots, und der Gutschein deiner Marke ist auf der Karte." },
     ],
     brandsKicker: "Die Marken",
@@ -319,7 +319,7 @@ const en: Dict = {
     howTitle: "How it works",
     steps: [
       { t: "Pick challenges", d: "Every brand has its own challenge. Your wallet holds all the challenges you've joined." },
-      { t: "Get stamps at the studio", d: "Scan the QR code at reception and collect stamps for your challenges." },
+      { t: "Get stamps at the studio", d: "Scan the QR code at reception and get a stamp for one of your challenges." },
       { t: "Unlock your voucher", d: "6 stamps at 3 or more different spots, and your brand's voucher appears on the card." },
     ],
     brandsKicker: "The brands",
