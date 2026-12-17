@@ -246,4 +246,3 @@ html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: #fff; }
 [data-palette="zero"][data-theme="club"] h1 span { color: var(--cta) !important; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: color-mix(in srgb, var(--cta) 40%, #fff) !important; }
-html[data-palette="zero"] { --pin: var(--cta); }
