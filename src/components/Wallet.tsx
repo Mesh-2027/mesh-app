@@ -123,7 +123,7 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
       tabIndex={0}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
       style={{ height: action ? CARD_H + 56 : CARD_H }}
-      className={`relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
+      className={`ui-wallet-card relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
         focused ? "shadow-[0_18px_40px_rgba(0,0,0,0.35)]" : "shadow-[0_-4px_16px_rgba(0,0,0,0.18)]"
       }`}
     >
