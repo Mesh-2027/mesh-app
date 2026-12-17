@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bricolage_Grotesque, Inter, Montserrat, Plus_Jakarta_Sans, Roboto, Roboto_Slab } from "next/font/google";
-import { cookies } from "next/headers";
+import { Anton, Inter, Plus_Jakarta_Sans, Roboto, Roboto_Slab } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { getT } from "@/lib/i18n";
@@ -13,27 +12,21 @@ const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["lati
 // Design preview fonts (see /theme and [data-theme] in globals.css).
 const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400", preload: false });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "700", "800", "900"], style: ["normal", "italic"], preload: false });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400", "600", "800"], preload: false });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["500", "700", "800"], preload: false });
-const PREVIEW_FONTS = [anton, inter, montserrat, bricolage, jakarta].map((f) => f.variable).join(" ");
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["500", "700", "800"] });
+const THEME_FONTS = [anton, inter, jakarta].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: "The Munich Circuit – the healthy pub crawl",
   description: "Collect stamps at Munich's best studios and run clubs and unlock vouchers from brands you love.",
 };
 
-export const viewport: Viewport = { themeColor: "#a3243b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#4763ee", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { lang, t } = await getT();
   const user = await currentUser();
-  const theme = (await cookies()).get("mc_theme")?.value;
-  const preview = theme && ["club", "night", "pop"].includes(theme) ? theme : undefined;
-  const pal = (await cookies()).get("mc_palette")?.value;
-  const palette = pal && ["lime", "coral", "violet", "blue", "zero"].includes(pal) ? pal : undefined;
   return (
-    <html lang={lang} data-theme={preview} data-palette={palette} className={`${roboto.variable} ${robotoSlab.variable} ${preview ? PREVIEW_FONTS : ""} h-full antialiased`}>
+    <html lang={lang} data-theme="club" data-palette="zero" className={`${roboto.variable} ${robotoSlab.variable} ${THEME_FONTS} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
