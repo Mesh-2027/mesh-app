@@ -1,45 +1,33 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { SPOTS, CHALLENGES } from "../demo";
-import { BrandCard, DemoCard, Phone, SpotCard, SpotLogo } from "../parts";
+import { SpotCard, SpotLogo } from "../parts";
 import { SpotsMap } from "@/components/SpotsMap";
 
 const MAP_SPOTS = SPOTS.map((s) => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, sub: `${s.disc} · ${s.district}` }));
 
-const [P, R, K] = [SPOTS[0], SPOTS[1], SPOTS[2]];
+// Real app screenshots (local demo database, fictional spots and brands).
+const STEPS = [
+  { img: "/preview/1-challenges.webp", t: "Challenge wählen", d: "Jede Marke hat ihre eigene Challenge. Du kannst bei mehreren gleichzeitig mitmachen." },
+  { img: "/preview/2-checkin.webp", t: "Im Studio Stempel holen", d: "QR-Code am Empfang scannen und wählen, auf welche Karte der Stempel kommt." },
+  { img: "/preview/3-wallet.webp", t: "Alles in einer Wallet", d: "Deine Karten sammeln Stempel aus allen Studios, jeder mit dem Logo des Spots." },
+  { img: "/preview/4-voucher.webp", t: "Gutschein freischalten", d: "6 Stempel bei mindestens 3 verschiedenen Spots, und der Gutschein ist auf deiner Karte." },
+];
 
-// Mini route map: three spots, connected by a dotted line.
-function RouteMap() {
-  const pts = [[40, 40], [150, 75], [95, 150]];
-  return (
-    <svg viewBox="0 0 200 190" className="w-full rounded-xl bg-sky-light">
-      <path d="M0 120 C60 100 120 140 200 110" stroke="#bcd8f1" strokeWidth="14" fill="none" />
-      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="#a3243b" strokeWidth="2.5" strokeDasharray="5 5" />
-      {pts.map(([x, y], i) => {
-        const s = [P, R, K][i];
-        return (
-          <g key={s.slug}>
-            <circle cx={x} cy={y} r="15" fill={s.color} stroke="#fff" strokeWidth="3" />
-            <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff">{s.short}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// Variant D: the journey from C, brands as big cards, spots like in B (logo row, map, big cards).
+// Variant D: real app screens, brands as "who's in" (no offers yet), spots like in B (logo row, map, big cards).
 export default function VariantD() {
   return (
     <div className="space-y-14">
       <section className="-mx-4 bg-sky px-4 pt-8 pb-10">
         <p className="kicker">The Munich Circuit · Jan bis März 2027</p>
         <h1 className="mt-3 text-4xl leading-tight font-extrabold sm:text-5xl">
-          Der healthy pub crawl <span className="text-burgundy">durch Münchens Studios</span>
+          Eine Wallet für <span className="text-burgundy">Münchens beste Studios</span>
         </h1>
-        <p className="mt-4 max-w-xl text-lg">Eine Wallet für die ganze Stadt: Du ziehst von Studio zu Studio, sammelst Stempel und holst dir am Ende deinen Gutschein.</p>
+        <p className="mt-4 max-w-xl text-lg">Probier neue Studios und Run Clubs aus, sammle bei jedem Besuch einen Stempel und schalte Gutscheine deiner Lieblingsmarken frei.</p>
+        <p className="mt-2 max-w-xl text-sm text-neutral-700">Wie ein Pub Crawl, nur gesund: Du ziehst von Spot zu Spot, alle Stempel landen in einer Wallet.</p>
         <div className="mt-6 space-y-4">
           <div>
-            <p className="mb-2 text-xs font-bold tracking-widest text-neutral-600 uppercase">Challenges von</p>
+            <p className="mb-2 text-xs font-bold tracking-widest text-neutral-600 uppercase">Mit dabei</p>
             <div className="flex flex-wrap gap-2">
               {CHALLENGES.map((c) => (
                 <span key={c.brand} className="flex items-center gap-2 rounded-2xl bg-white py-1.5 pr-4 pl-1.5 shadow-sm">
@@ -61,60 +49,47 @@ export default function VariantD() {
 
       <section>
         <p className="kicker">So läuft&apos;s</p>
-        <h2 className="mt-2 mb-5 text-2xl font-bold">Deine Challenge in 4 Schritten</h2>
+        <h2 className="mt-2 mb-5 text-2xl font-bold">So sieht das in der App aus</h2>
         <div className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-4">
-          <div className="snap-start">
-            <Phone label="1 · Challenge deiner Marke wählen">
-              <p className="slab mb-3 text-sm font-bold">Alle Challenges</p>
-              <div className="space-y-2">
-                {CHALLENGES.map((c) => (
-                  <div key={c.brand} className={`rounded-xl p-3 text-white ${c.color}`}>
-                    <p className="text-[10px] uppercase tracking-widest text-white/70">{c.brand}</p>
-                    <p className="slab text-sm font-bold">{c.title}</p>
-                    <p className="mt-1 text-[11px]">🎁 {c.reward}</p>
-                  </div>
-                ))}
+          {STEPS.map((s, i) => (
+            <div key={s.img} className="w-[240px] shrink-0 snap-start">
+              <div className="rounded-[2rem] bg-ink p-2 shadow-xl">
+                <img src={s.img} alt={s.t} className="w-full rounded-[1.6rem]" />
               </div>
-            </Phone>
-          </div>
-          <div className="snap-start">
-            <Phone label={`2 · Stempel holen bei ${P.name}`}>
-              <div className="flex flex-col items-center pt-4 text-center">
-                <span className="animate-[stamp-in_.5s_ease-out]"><SpotLogo spot={P} size={84} /></span>
-                <p className="slab mt-4 text-xl font-extrabold">Stempel geholt!</p>
-                <p className="text-xs text-neutral-600">{P.name} · {P.district}</p>
-                <DemoCard challenge={CHALLENGES[0]} stamps={[P]} compact className="mt-5 w-full scale-90" />
-              </div>
-            </Phone>
-          </div>
-          <div className="snap-start">
-            <Phone label="3 · Weiter zum nächsten Spot">
-              <p className="slab mb-2 text-sm font-bold">Deine Route</p>
-              <RouteMap />
-              <DemoCard challenge={CHALLENGES[0]} stamps={[P, R, K, R]} compact className="mt-3 scale-95" />
-            </Phone>
-          </div>
-          <div className="snap-start">
-            <Phone label="4 · Gutschein auf der Karte">
-              <p className="slab mb-3 text-sm font-bold">Meine Challenges</p>
-              <DemoCard challenge={CHALLENGES[0]} stamps={[P, R, K, R, P, SPOTS[3]]} className="!p-4" />
-            </Phone>
-          </div>
+              <p className="mt-3 flex items-center gap-2 font-bold">
+                <span className="slab flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy text-sm text-white">{i + 1}</span>
+                {s.t}
+              </p>
+              <p className="mt-1 text-sm text-neutral-600">{s.d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="-mx-4 bg-paper px-4 py-10">
         <p className="kicker">Die Marken</p>
-        <h2 className="mt-2 mb-2 text-2xl font-bold">Jede Marke, ihre eigene Challenge</h2>
-        <p className="mb-6 max-w-xl text-sm text-neutral-600">Such dir die Marke aus, die zu dir passt. Du kannst auch bei mehreren gleichzeitig mitmachen, alles landet in einer Wallet.</p>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {CHALLENGES.map((c) => <BrandCard key={c.brand} c={c} />)}
+        <h2 className="mt-2 mb-2 text-2xl font-bold">Diese Marken sind dabei</h2>
+        <p className="mb-6 max-w-xl text-sm text-neutral-600">Jede Marke hat ihre eigene Challenge. Welche das sind, siehst du nach der Anmeldung.</p>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {CHALLENGES.map((c) => (
+            <div key={c.brand} className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
+              <div style={{ background: `linear-gradient(135deg, ${c.hex}, ${c.hex}bb)` }} className="relative h-20">
+                <span style={{ background: c.hex }} className="slab absolute -bottom-8 left-5 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white text-2xl font-extrabold text-white shadow-md">{c.short}</span>
+                <span className="absolute top-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink">{c.target}</span>
+              </div>
+              <div className="px-5 pt-10 pb-5">
+                <p className="slab text-2xl font-extrabold">{c.brand}</p>
+                <p className="text-sm text-neutral-600">{c.about}</p>
+                <span className="mt-3 inline-block text-sm font-semibold text-burgundy">Profil ansehen →</span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       <section>
         <p className="kicker">Partner-Spots</p>
-        <h2 className="mt-2 mb-2 text-2xl font-bold">Die Stationen deines Circuits</h2>
+        <h2 className="mt-2 mb-2 text-2xl font-bold">Hier sammelst du deine Stempel</h2>
         <p className="mb-4 text-sm text-neutral-600">Jeder dieser Spots ist ein Stempel auf deiner Karte.</p>
         <SpotsMap spots={MAP_SPOTS} linkLabel="Profil ansehen" height={300} />
         <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2">

@@ -18,9 +18,9 @@ export const SPOTS: DemoSpot[] = [
 export type DemoChallenge = { brand: string; short: string; title: string; reward: string; color: string; hex: string; target: string; about: string; rule: string };
 
 export const CHALLENGES: DemoChallenge[] = [
-  { brand: "Fresh Drop", short: "FD", title: "Hydration Challenge", reward: "20 % auf deine Bestellung", color: "bg-burgundy", hex: "#a3243b", target: "Für alle, die viel schwitzen", about: "Natürliche Erfrischung für aktive Menschen.", rule: "6 Stempel · 3 Spots · 1x Laufen" },
-  { brand: "Oat Club", short: "OC", title: "Fuel Challenge", reward: "Snack-Box gratis", color: "bg-ink", hex: "#1d1d20", target: "Für Kraft & Ausdauer", about: "Ehrliche Snacks aus Hafer, ohne Zuckerzusatz.", rule: "6 Stempel · 3 Spots · 1x Kraft" },
-  { brand: "Calm Socks", short: "CS", title: "Studio Hopper", reward: "2 Paar Grip-Socks", color: "bg-[#2f5d8a]", hex: "#2f5d8a", target: "Für Pilates & Yoga", about: "Grip-Socks fürs Studio, made in Portugal.", rule: "6 Stempel · 3 Spots · 2x Pilates/Yoga" },
+  { brand: "Fresh Drop", short: "FD", title: "Hydration Challenge", reward: "20 % auf deine Bestellung", color: "bg-burgundy", hex: "#0f8a8a", target: "Hydration", about: "Natürliche Erfrischung für aktive Menschen.", rule: "6 Stempel · 3 Spots · 1x Laufen" },
+  { brand: "Oat Club", short: "OC", title: "Fuel Challenge", reward: "Snack-Box gratis", color: "bg-ink", hex: "#d08a2c", target: "Snacks & Food", about: "Ehrliche Snacks aus Hafer, ohne Zuckerzusatz.", rule: "6 Stempel · 3 Spots · 1x Kraft" },
+  { brand: "Calm Socks", short: "CS", title: "Studio Hopper", reward: "2 Paar Grip-Socks", color: "bg-[#2f5d8a]", hex: "#4b4b9a", target: "Apparel", about: "Grip-Socks fürs Studio, made in Portugal.", rule: "6 Stempel · 3 Spots · 2x Pilates/Yoga" },
 ];
 
 export const RULES = { required: 6, minSpots: 3 };
