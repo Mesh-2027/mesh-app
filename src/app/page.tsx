@@ -146,7 +146,7 @@ export default async function Home() {
               </Link>
             ))}
           </div>
-          <p className="mt-4 text-sm"><Link href="/spots" className="font-medium text-burgundy underline">{t.home.allSpots} <Arrow /></Link></p>
+          <Link href="/spots" className="btn mt-5 flex w-full items-center justify-center gap-2">{t.home.allSpots} <Arrow /></Link>
         </section>
       )}
 
