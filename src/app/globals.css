@@ -234,7 +234,7 @@ html[data-palette="blue"] { --color-burgundy: #2347e0; --color-burgundy-dark: #1
 html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3149c9; --color-sky: #dfe6ff; --color-sky-light: #f4f6fc; --color-ink: #161b38; --pop: #dfe6ff; --cta: #ff4fa0; }
 [data-palette="zero"] h1 span { color: var(--color-burgundy) !important; }
 [data-palette="zero"] .bg-\[\#2f5d8a\] { background: #4f95d6; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #8a74e8; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #ee8a6c; }
-[data-palette="zero"] .kicker { display: inline-block; background: var(--color-burgundy); color: #fff !important; padding: 0.3rem 0.65rem; border-radius: 0.4rem; transform: rotate(-3deg); }
+[data-palette="zero"] .kicker { display: inline-block; background: var(--color-burgundy); color: #fff !important; padding: 0.3rem 0.65rem; border-radius: 0.4rem; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child { background: var(--color-burgundy); }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .kicker { background: #fff; color: var(--color-burgundy) !important; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; }
@@ -246,3 +246,4 @@ html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: #fff; }
 [data-palette="zero"][data-theme="club"] h1 span { color: var(--cta) !important; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: #ffc2de !important; }
+html[data-palette="zero"] { --pin: var(--cta); }
