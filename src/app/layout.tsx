@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bricolage_Grotesque, Inter, Montserrat, Roboto, Roboto_Slab } from "next/font/google";
+import { Anton, Bricolage_Grotesque, Inter, Montserrat, Plus_Jakarta_Sans, Roboto, Roboto_Slab } from "next/font/google";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import "./globals.css";
@@ -15,7 +15,8 @@ const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["500", "700", "800", "900"], style: ["normal", "italic"], preload: false });
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400", "600", "800"], preload: false });
-const PREVIEW_FONTS = [anton, inter, montserrat, bricolage].map((f) => f.variable).join(" ");
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["500", "700", "800"], preload: false });
+const PREVIEW_FONTS = [anton, inter, montserrat, bricolage, jakarta].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: "The Munich Circuit – the healthy pub crawl",

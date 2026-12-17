@@ -158,3 +158,25 @@ h1, h2, h3, .slab {
 [data-theme="pop"] .ui-wallet-card { border: 2px solid var(--color-ink); box-shadow: 5px 5px 0 var(--color-ink) !important; }
 [data-theme="pop"] .ui-wallet-card .slab { font-size: 1.15rem; }
 [data-theme="club"] .card h2, [data-theme="club"] .card h3 { font-size: 1.7rem; }
+
+/* CLUB v2 (Patrick, Dec 17): more white, NeoTaste-like app surfaces (white cards, bold geometric sans,
+   underline tabs, pill chips), Anton only for the big headlines. Overrides the club rules above. */
+[data-theme="club"] body { background: #fff; font-family: var(--font-jakarta), sans-serif; }
+[data-theme="club"] header { background: rgb(255 255 255 / 0.95); border-color: #efefef; }
+[data-theme="club"] .bg-sky { background: #fff; }
+[data-theme="club"] .bg-paper { background: #f7f5f2; }
+[data-theme="club"] .bg-sky-light { background: #f2f6fb; }
+[data-theme="club"] h3, [data-theme="club"] .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+[data-theme="club"] .card, [data-theme="club"] .rounded-3xl.border, [data-theme="club"] .rounded-2xl.border { background: #fff; border-color: #efefef; box-shadow: 0 4px 18px rgb(0 0 0 / 0.06); border-radius: 1.25rem; }
+[data-theme="club"] .shadow-sm { box-shadow: 0 4px 18px rgb(0 0 0 / 0.06); }
+[data-theme="club"] .btn { text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 800; padding-block: 1rem; }
+[data-theme="club"] .btn-outline { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 1rem; border-color: #e5e5e5; }
+[data-theme="club"] .card h2, [data-theme="club"] .card h3 { font-family: var(--font-jakarta), sans-serif; text-transform: none; font-size: 1.15rem; line-height: 1.2; font-weight: 800 !important; letter-spacing: -0.02em; }
+[data-theme="club"] .ui-tabs { border-color: #efefef; }
+[data-theme="club"] .ui-tab { text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 700; }
+[data-theme="club"] .ui-fab { background: var(--color-burgundy); text-transform: none; letter-spacing: 0; box-shadow: 0 8px 24px rgb(163 36 59 / 0.35); }
+[data-theme="club"] .ui-fab span { font-size: 0.95rem; font-weight: 800; }
+[data-theme="club"] .ui-wallet-card { border-radius: 1.5rem; }
+[data-theme="club"] .ui-wallet-card .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; text-transform: none; font-size: 1.05rem; letter-spacing: -0.01em; }
+[data-theme="club"] .kicker { font-family: var(--font-jakarta), sans-serif; letter-spacing: 0.15em; font-weight: 800; }
+[data-theme="club"] select.input, [data-theme="club"] .input { border-radius: 999px; border-color: #e5e5e5; }
