@@ -241,3 +241,8 @@ html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3
 [data-palette="zero"] .btn, [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--cta); color: #fff; }
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
 [data-palette="zero"] .bg-\[\#f3c74f\] { background: var(--cta); color: #fff; }
+/* Pink = highlight colour only (Patrick): FAB, headline accent, small icons. Never card/base colour. */
+[data-palette="zero"][data-theme="club"] .ui-fab { background: var(--cta); color: #fff; box-shadow: 0 10px 28px color-mix(in srgb, var(--cta) 45%, transparent); }
+[data-palette="zero"][data-theme="club"] .ui-fab svg { color: #fff; }
+[data-palette="zero"][data-theme="club"] h1 span { color: var(--cta) !important; }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: #ffc2de !important; }
