@@ -231,12 +231,13 @@ html[data-palette="blue"] { --color-burgundy: #2347e0; --color-burgundy-dark: #1
 [data-palette="blue"] .bg-\[\#2f5d8a\] { background: #0ea5c6; } [data-palette="blue"] .bg-\[\#6b2a5c\] { background: #5b6cff; } [data-palette="blue"] .bg-\[\#1f6f5c\] { background: #14866d; }
 /* Blue + Pink (Patrick, Dec 17): inspired by zeroLabs but own colours; pink ONLY on CTAs.
    Cobalt blue base, cool blue tints for highlights, rotated sticker labels, blue hero card. */
-html[data-palette="zero"] { --color-burgundy: #2443f5; --color-burgundy-dark: #1730c4; --color-sky: #dce3ff; --color-sky-light: #f2f4fa; --color-ink: #0b1026; --pop: #dce3ff; --cta: #ff2e93; }
+html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3149c9; --color-sky: #dfe6ff; --color-sky-light: #f4f6fc; --color-ink: #161b38; --pop: #dfe6ff; --cta: #ff4fa0; }
 [data-palette="zero"] h1 span { color: var(--color-burgundy) !important; }
-[data-palette="zero"] .bg-\[\#2f5d8a\] { background: #10a8f5; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #7a4dff; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #ff7a3d; }
+[data-palette="zero"] .bg-\[\#2f5d8a\] { background: #4f95d6; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #8a74e8; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #ee8a6c; }
 [data-palette="zero"] .kicker { display: inline-block; background: var(--color-burgundy); color: #fff !important; padding: 0.3rem 0.65rem; border-radius: 0.4rem; transform: rotate(-3deg); }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child { background: var(--color-burgundy); }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .kicker { background: #fff; color: var(--color-burgundy) !important; }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; }
 [data-palette="zero"] .btn, [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--cta); color: #fff; }
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
+[data-palette="zero"] .bg-\[\#f3c74f\] { background: var(--cta); color: #fff; }
