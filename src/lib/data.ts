@@ -235,3 +235,9 @@ export async function hideFinishedChallenge(profileId: string, challengeId: stri
   );
   return r.length > 0;
 }
+
+// First cover image per brand (for the start page brand cards).
+export const listBrandCovers = () =>
+  q<{ brand_id: string; id: string }>(
+    "select distinct on (brand_id) brand_id, id from brand_media where kind = 'cover' order by brand_id, position, created_at",
+  );
