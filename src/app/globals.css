@@ -187,3 +187,8 @@ html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3
 [data-theme="club"] .admin h2 { font-size: 1.25rem; }
 [data-theme="club"] .admin .btn, [data-theme="club"] .admin .btn-outline { padding: 0.55rem 1rem; font-size: 0.9rem; font-weight: 700; border-radius: 999px; white-space: nowrap; }
 [data-theme="club"] .admin .btn { background: var(--color-burgundy); color: #fff; }
+
+/* User tabs as a segmented control (Patrick's pick, Dec 17): soft blue track, active tab = white raised pill in blue. */
+[data-theme="club"] .ui-tabs { background: #eef1fd; border: 0; border-radius: 999px; padding: 4px; }
+[data-theme="club"] .ui-tabs .ui-tab { border-radius: 999px; padding: 0.7rem 0.4rem; color: #5b6078; font-size: 0.82rem; }
+[data-theme="club"] .ui-tabs .ui-tab.is-active { background: #fff !important; color: var(--color-primary, #4763ee); box-shadow: 0 2px 10px rgb(71 99 238 / 0.18) !important; }
