@@ -50,10 +50,11 @@ async function logoImage(doc: PDFDocument, dataUrl: string | null | undefined): 
   }
 }
 
-export async function GET(_req: Request, ctx: RouteContext<"/admin/studios/[id]/poster">) {
+export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/poster">) {
   const u = await currentUser();
   if (!u || !isAdminEmail(u.email)) return new NextResponse("Forbidden", { status: 403 });
   const { id } = await ctx.params;
+  const variant = new URL(req.url).searchParams.get("v") || "a";
   const studio = await getStudio(id);
   if (!studio) return new NextResponse("Not found", { status: 404 });
 
@@ -75,81 +76,66 @@ export async function GET(_req: Request, ctx: RouteContext<"/admin/studios/[id]/
   const W = page.getWidth();
   const H = page.getHeight();
   const M = 36;
+  // Design variant (Patrick, Dec 17: the QR code must be the highlight). a = white page, b = blue page.
+  const blue = variant === "b";
+  const fg = blue ? WHITE : INK;
+  const sub = blue ? hex("#dfe6ff") : GREY;
+  if (blue) page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: BLUE });
 
-  // Hero card: blue, rounded, white headline, studio name as a white label.
-  const heroH = 180;
-  const heroY = H - M - heroH;
-  roundRect(page, M, heroY, W - 2 * M, heroH, 26, BLUE);
-  const kicker = "THE MUNICH CIRCUIT";
-  const kw = bold.widthOfTextAtSize(kicker, 10) + 22;
-  roundRect(page, (W - kw) / 2, heroY + heroH - 42, kw, 22, 6, WHITE);
-  centered(page, kicker, bold, 10, heroY + heroH - 35, BLUE);
-  centered(page, "Hol dir deinen Stempel!", xbold, fit("Hol dir deinen Stempel!", xbold, 36, W - 2 * M - 40), heroY + heroH - 86, WHITE);
-  centered(page, "Collect your stamp!", bold, 18, heroY + heroH - 112, hex("#dfe6ff"));
-  const nameSize = fit(studio.name, bold, 18, W - 2 * M - 80);
-  const nw = bold.widthOfTextAtSize(studio.name, nameSize) + 36;
-  roundRect(page, (W - nw) / 2, heroY + 16, nw, nameSize + 18, (nameSize + 18) / 2, WHITE);
-  centered(page, studio.name, bold, nameSize, heroY + 16 + 9 + nameSize * 0.18, INK);
+  // Header: wordmark + short headline.
+  centered(page, "THE MUNICH CIRCUIT", bold, 11, H - 52, blue ? hex("#dfe6ff") : BLUE);
+  centered(page, "Scan & hol dir deinen Stempel", xbold, fit("Scan & hol dir deinen Stempel", xbold, 30, W - 2 * M), H - 92, fg);
+  centered(page, "Scan & collect your stamp", reg, 14, H - 114, sub);
 
-  // QR code on a soft tinted card.
-  const qrPng = await QRCode.toBuffer(url, { width: 1000, margin: 1, errorCorrectionLevel: "M", color: { dark: "#161b38", light: "#ffffff" } });
+  // The QR code is the hero: as big as the page allows, in a bold frame with a pink "scan me" pill.
+  const qrPng = await QRCode.toBuffer(url, { width: 1200, margin: 1, errorCorrectionLevel: "M", color: { dark: "#161b38", light: "#ffffff" } });
   const qr = await doc.embedPng(qrPng);
-  const size = 200;
-  const qy = heroY - 24 - size;
-  roundRect(page, (W - size) / 2 - 20, qy - 20, size + 40, size + 40, 24, TINT);
-  roundRect(page, (W - size) / 2 - 8, qy - 8, size + 16, size + 16, 14, WHITE);
-  page.drawImage(qr, { x: (W - size) / 2, y: qy, width: size, height: size });
+  const size = 340;
+  const frame = size + 56;
+  const fy = H - 140 - frame;
+  const fx = (W - frame) / 2;
+  roundRect(page, fx, fy, frame, frame, 40, blue ? WHITE : BLUE);
+  roundRect(page, fx + 14, fy + 14, frame - 28, frame - 28, 28, WHITE);
+  page.drawImage(qr, { x: (W - size) / 2, y: fy + 28, width: size, height: size });
+  const pillText = "SCAN ME";
+  const pw = xbold.widthOfTextAtSize(pillText, 15) + 44;
+  roundRect(page, (W - pw) / 2, fy - 18, pw, 36, 18, PINK);
+  centered(page, pillText, xbold, 15, fy - 5, WHITE);
 
-  // Steps
-  const steps: [string, string][] = [
-    ["QR-Code scannen", "Scan the QR code"],
-    ["Challenge wählen", "Pick your challenge"],
-    ["Stempel sammeln", "Collect your stamp"],
-  ];
-  const colW = (W - 2 * M) / 3;
-  const sy = qy - 20 - 40;
-  steps.forEach(([de, en], i) => {
-    const cx = M + colW * i + colW / 2;
-    page.drawCircle({ x: cx, y: sy + 8, size: 14, color: BLUE });
-    const n = String(i + 1);
-    page.drawText(n, { x: cx - xbold.widthOfTextAtSize(n, 14) / 2, y: sy + 3, size: 14, font: xbold, color: WHITE });
-    page.drawText(de, { x: cx - bold.widthOfTextAtSize(de, 12) / 2, y: sy - 24, size: 12, font: bold, color: INK });
-    page.drawText(en, { x: cx - reg.widthOfTextAtSize(en, 10) / 2, y: sy - 38, size: 10, font: reg, color: GREY });
-  });
-  centered(page, "1 Stempel pro Spot und Tag · 1 stamp per spot per day", reg, 9.5, sy - 58, GREY);
+  // Studio name
+  const nameSize = fit(studio.name, xbold, 22, W - 2 * M);
+  centered(page, studio.name, xbold, nameSize, fy - 56, fg);
+
+  // Steps in one compact line.
+  centered(page, "1 QR scannen  ·  2 Challenge wählen  ·  3 Stempel sammeln", bold, 11, fy - 84, fg);
+  centered(page, "Scan · pick your challenge · collect your stamp  —  1 Stempel pro Spot und Tag", reg, 9, fy - 99, sub);
 
   // Brands that are live right now.
-  const footH = 92;
   if (brands.length) {
-    const label = "MIT DABEI · BRANDS ON BOARD";
-    const by = footH + M + 22;
-    const logo = 48;
-    const cell = Math.min(80, (W - 2 * M) / brands.length);
+    const logo = 40;
+    const cell = Math.min(72, (W - 2 * M) / brands.length);
     const rowW = cell * brands.length;
-    centered(page, label, bold, 9, by + logo + 34, GREY);
+    const by = M + 44;
+    if (blue) roundRect(page, M, by - 16, W - 2 * M, logo + 58, 20, WHITE);
+    centered(page, "MIT DABEI · BRANDS ON BOARD", bold, 8.5, by + logo + 24, GREY);
     for (const [i, b] of brands.entries()) {
       const cx = (W - rowW) / 2 + cell * i + cell / 2;
       const img = await logoImage(doc, b.logo);
-      roundRect(page, cx - logo / 2, by + 14, logo, logo, 10, TINT);
-      if (img) page.drawImage(img, { x: cx - logo / 2, y: by + 14, width: logo, height: logo });
+      roundRect(page, cx - logo / 2, by + 12, logo, logo, 9, TINT);
+      if (img) page.drawImage(img, { x: cx - logo / 2, y: by + 12, width: logo, height: logo });
       else {
         const ab = b.name.slice(0, 2).toUpperCase();
-        page.drawText(ab, { x: cx - xbold.widthOfTextAtSize(ab, 16) / 2, y: by + 14 + logo / 2 - 6, size: 16, font: xbold, color: BLUE });
+        page.drawText(ab, { x: cx - xbold.widthOfTextAtSize(ab, 14) / 2, y: by + 12 + logo / 2 - 5, size: 14, font: xbold, color: BLUE });
       }
-      let ns = 9;
+      let ns = 8.5;
       while (ns > 6 && reg.widthOfTextAtSize(b.name, ns) > cell - 6) ns -= 0.5;
       page.drawText(b.name, { x: cx - reg.widthOfTextAtSize(b.name, ns) / 2, y: by, size: ns, font: reg, color: INK });
     }
   }
 
-  // Footer card: blue with the reward promise and a pink highlight pill.
-  roundRect(page, M, M, W - 2 * M, footH, 22, INK);
-  centered(page, "6 Stempel = dein Gutschein", xbold, 22, M + footH - 36, WHITE);
-  centered(page, "6 stamps = a voucher from a brand you love", reg, 11, M + footH - 54, hex("#c9cfe6"));
-  const pill = url.replace(/^https?:\/\//, "");
-  const pw = reg.widthOfTextAtSize(pill, 8) + 20;
-  roundRect(page, (W - pw) / 2, M + 12, pw, 16, 8, PINK);
-  centered(page, pill, reg, 8, M + 17, WHITE);
+  // Bottom line: the promise + link.
+  centered(page, "6 Stempel = dein Gutschein  ·  6 stamps = a voucher from a brand you love", bold, 10, M + 4, fg);
+  centered(page, url.replace(/^https?:\/\//, ""), reg, 7, M - 9, sub);
 
   const bytes = await doc.save();
   return new NextResponse(new Uint8Array(bytes), {
