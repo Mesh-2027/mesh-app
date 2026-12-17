@@ -229,14 +229,14 @@ html[data-palette] h1 span { -webkit-box-decoration-break: clone; box-decoration
 html[data-palette="blue"] { --color-burgundy: #2347e0; --color-burgundy-dark: #1733b3; --color-sky: #d9f76b; --color-sky-light: #eef2ff; --color-ink: #0c1633; --pop: #c8f560; }
 [data-palette="blue"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
 [data-palette="blue"] .bg-\[\#2f5d8a\] { background: #0ea5c6; } [data-palette="blue"] .bg-\[\#6b2a5c\] { background: #5b6cff; } [data-palette="blue"] .bg-\[\#1f6f5c\] { background: #14866d; }
-/* Blue + Pink, zeroLabs-inspired (Patrick, Dec 17): electric blue, candy pink pill CTA,
-   rotated sticker labels, blue hero card instead of the dark one. */
-html[data-palette="zero"] { --color-burgundy: #3d1ff2; --color-burgundy-dark: #2a10c9; --color-sky: #ff9bdc; --color-sky-light: #f3f2f7; --color-ink: #0d0b1a; --pop: #ff9bdc; }
-[data-palette="zero"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
-[data-palette="zero"] .bg-\[\#2f5d8a\] { background: #ff5fb4; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #00a6a6; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #ff7a3d; }
+/* Blue + Pink (Patrick, Dec 17): inspired by zeroLabs but own colours; pink ONLY on CTAs.
+   Cobalt blue base, cool blue tints for highlights, rotated sticker labels, blue hero card. */
+html[data-palette="zero"] { --color-burgundy: #2443f5; --color-burgundy-dark: #1730c4; --color-sky: #dce3ff; --color-sky-light: #f2f4fa; --color-ink: #0b1026; --pop: #dce3ff; --cta: #ff86bf; }
+[data-palette="zero"] h1 span { color: var(--color-burgundy) !important; }
+[data-palette="zero"] .bg-\[\#2f5d8a\] { background: #0a8f8a; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #5a6bff; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #e0663a; }
 [data-palette="zero"] .kicker { display: inline-block; background: var(--color-burgundy); color: #fff !important; padding: 0.3rem 0.65rem; border-radius: 0.4rem; transform: rotate(-3deg); }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child { background: var(--color-burgundy); }
 [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .kicker { background: #fff; color: var(--color-burgundy) !important; }
-[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-ink) !important; background: var(--pop) !important; padding: 0 0.15em; }
-[data-palette="zero"] .btn, [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--pop); color: var(--color-ink); }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; }
+[data-palette="zero"] .btn, [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--cta); color: var(--color-ink); }
 [data-palette="zero"][data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
