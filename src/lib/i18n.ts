@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 export type Lang = "de" | "en";
 
 const de = {
-  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Meine Challenges →", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Einloggen", logout: "Ausloggen", myCircuit: "Meine Challenges", admin: "Admin", home: "Start", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "Nach Ziel filtern",
@@ -63,11 +63,11 @@ const de = {
     brandsKicker: "Die Marken",
     brandsTitle: "Diese Marken sind dabei",
     brandsNote: "Jede Marke hat ihre eigene Challenge. Welche das sind, siehst du nach der Anmeldung.",
-    profile: "Profil ansehen →",
+    profile: "Profil ansehen",
     spotsKicker: "Partner-Spots",
     spotsTitle: "Hier sammelst du deine Stempel",
     spotsNote: "Jeder dieser Spots ist ein Stempel auf deiner Karte.",
-    allSpots: "Alle Spots auf der Karte →",
+    allSpots: "Alle Spots auf der Karte",
     map: "Karte",
     when: "Januar bis März 2027 in München",
   },
@@ -127,7 +127,7 @@ const de = {
     follow: "Folgen",
     storyTitle: "Die Story von {brand}",
     storyLabel: "Story",
-    allPhotos: "Alle Fotos ansehen →",
+    allPhotos: "Alle Fotos ansehen",
   },
   me: {
     hi: "Hi",
@@ -206,7 +206,7 @@ const de = {
     unknown: "Diesen Spot kennen wir nicht.",
     scanOnSite: "Stempel gibt es nur vor Ort: Scanne den QR-Code am Empfang des Spots.",
     loginFirst: "Bitte melde dich an, um deinen Stempel zu holen.",
-    back: "Zu meinen Challenges →",
+    back: "Zu meinen Challenges",
     pickError: "Bitte beantworte alle Fragen.",
     notCounting: "Dieser Besuch kann für diese Challenge nicht zählen.",
     whySpotsOne: "Die Challenge verlangt Stempel an mindestens {min} verschiedenen Spots. Dein letzter freier Stempel muss deshalb von einem anderen Spot als {studio} kommen.",
@@ -214,10 +214,10 @@ const de = {
     whyDiscOne: "Die Challenge verlangt mindestens {need}× {disc}. Dein letzter freier Stempel muss deshalb von einem {disc}-Kurs kommen.",
     whyDisc: "Die Challenge verlangt mindestens {need}× {disc}. Deine letzten {free} freien Stempel müssen deshalb von {disc}-Kursen kommen.",
     whyFull: "Für diese Challenge ist kein Stempel mehr frei. Es fehlen noch andere Spots oder Kurse.",
-    rules: "Regeln der Challenge ansehen →",
+    rules: "Regeln der Challenge ansehen",
     noneCounts: "Dieser Besuch kann für keine deiner Challenges zählen.",
     startNew: "Stempel stattdessen für eine neue Challenge sammeln:",
-    seeAll: "Alle Challenges ansehen →",
+    seeAll: "Alle Challenges ansehen",
     swipe: "Wisch zu der Karte, auf die der Stempel soll",
     lands: "Der Stempel kommt auf Feld {n} von {total}.",
   },
@@ -266,7 +266,7 @@ const de = {
 type Dict = typeof de;
 
 const en: Dict = {
-  nav: { login: "Log in", logout: "Log out", myCircuit: "My challenges →", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
+  nav: { login: "Log in", logout: "Log out", myCircuit: "My challenges", admin: "Admin", home: "Home", circuit: "Circuit", spots: "Spots", challenges: "Challenges" },
   spots: {
     browse: {
       goalsTitle: "Filter by goal",
@@ -325,11 +325,11 @@ const en: Dict = {
     brandsKicker: "The brands",
     brandsTitle: "These brands are on board",
     brandsNote: "Every brand has its own challenge. You'll see them after signing up.",
-    profile: "View profile →",
+    profile: "View profile",
     spotsKicker: "Partner spots",
     spotsTitle: "Where you collect your stamps",
     spotsNote: "Each of these spots is a stamp on your card.",
-    allSpots: "All spots on the map →",
+    allSpots: "All spots on the map",
     map: "Map",
     when: "January to March 2027 in Munich",
   },
@@ -389,7 +389,7 @@ const en: Dict = {
     follow: "Follow",
     storyTitle: "The {brand} story",
     storyLabel: "Story",
-    allPhotos: "See all photos →",
+    allPhotos: "See all photos",
   },
   me: {
     hi: "Hi",
@@ -468,7 +468,7 @@ const en: Dict = {
     unknown: "We don't know this spot.",
     scanOnSite: "Stamps are only available on site: scan the QR code at the spot's reception.",
     loginFirst: "Please sign up or log in to get your stamp.",
-    back: "To my challenges →",
+    back: "To my challenges",
     pickError: "Please answer all questions.",
     notCounting: "This visit can't count toward this challenge.",
     whySpotsOne: "The challenge needs stamps at {min} or more different spots. So your last free stamp has to come from a spot other than {studio}.",
@@ -476,10 +476,10 @@ const en: Dict = {
     whyDiscOne: "The challenge needs at least {need}× {disc}. So your last free stamp has to come from a {disc} class.",
     whyDisc: "The challenge needs at least {need}× {disc}. So your last {free} free stamps have to come from {disc} classes.",
     whyFull: "There are no free stamps left in this challenge. Other spots or classes are still missing.",
-    rules: "See the challenge rules →",
+    rules: "See the challenge rules",
     noneCounts: "This visit can't count toward any of your challenges.",
     startNew: "Collect this stamp for a new challenge instead:",
-    seeAll: "See all challenges →",
+    seeAll: "See all challenges",
     swipe: "Swipe to the card the stamp should go on",
     lands: "The stamp goes on field {n} of {total}.",
   },

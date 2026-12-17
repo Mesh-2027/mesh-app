@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
@@ -24,7 +25,7 @@ export default async function SpotProfile({ params, searchParams }: PageProps<"/
 
   return (
     <div className="space-y-6">
-      <Link href="/spots" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><span aria-hidden>←</span> {t.spots.back}</Link>
+      <Link href="/spots" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><Arrow dir="left" /> {t.spots.back}</Link>
       <div className="overflow-hidden rounded-3xl bg-sky">
         {s.has_photo && (
           // eslint-disable-next-line @next/next/no-img-element

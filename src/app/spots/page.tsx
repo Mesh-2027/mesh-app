@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/Arrow";
 import { listStudios } from "@/lib/data";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
@@ -14,7 +15,7 @@ export default async function SpotsPage() {
   return (
     <div>
       <Link href={user ? "/me" : "/"} className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15">
-        <span aria-hidden>←</span> {t.spots.backToChallenges}
+        <Arrow dir="left" /> {t.spots.backToChallenges}
       </Link>
       <h1 className="text-3xl font-extrabold">{t.spots.title}</h1>
       <p className="mt-1 mb-5 text-sm text-neutral-600">{t.spots.lead}</p>

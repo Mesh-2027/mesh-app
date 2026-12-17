@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -24,7 +25,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
 
   return (
     <div className="space-y-6">
-      <Link href="/me/challenges" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><span aria-hidden>←</span> {t.me.allChallenges}</Link>
+      <Link href="/me/challenges" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><Arrow dir="left" /> {t.me.allChallenges}</Link>
       <div className="rounded-3xl bg-sky p-6">
         <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
         <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
@@ -37,13 +38,13 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
             <span className="font-bold">{c.brand_name}</span>
             {instagramHandle(c.brand_instagram || "") && <span className="text-neutral-600"> · @{instagramHandle(c.brand_instagram || "")}</span>}
           </span>
-          <span className="text-lg font-extrabold text-burgundy">→</span>
+          <Arrow className="text-lg text-burgundy" />
         </Link>
         {!mine && c.active && (
           <form action={joinAction} className="mt-5">
             <input type="hidden" name="challenge_id" value={c.id} />
             <input type="hidden" name="back" value={`/challenges/${c.slug}`} />
-            <button className="btn btn-join w-full sm:w-auto">{t.me.join} →</button>
+            <button className="btn btn-join w-full sm:w-auto">{t.me.join} <Arrow /></button>
           </form>
         )}
       </div>
@@ -100,7 +101,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
           )}
           <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
             <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn flex-1 py-2.5 text-sm">
-              {about?.trim() ? t.brand.readMore : t.brand.profile} →
+              {about?.trim() ? t.brand.readMore : t.brand.profile} <Arrow />
             </Link>
             {instagramHandle(c.brand_instagram || "") && (
               <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline btn-sm gap-1.5">

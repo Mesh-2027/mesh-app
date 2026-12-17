@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getT, loc } from "@/lib/i18n";
@@ -52,7 +53,7 @@ export default async function ChallengesTab({ searchParams }: { searchParams: Pr
               {!s && (
                 <form action={joinAction} className="mt-4">
                   <input type="hidden" name="challenge_id" value={c.id} />
-                  <button className="btn btn-join w-full">{t.me.join} →</button>
+                  <button className="btn btn-join w-full">{t.me.join} <Arrow /></button>
                 </form>
               )}
               <div className="mt-4 flex min-h-8 items-center justify-between gap-3 border-t border-neutral-200 pt-3">
@@ -61,7 +62,7 @@ export default async function ChallengesTab({ searchParams }: { searchParams: Pr
                     {s.enrollment.completed_at ? `✓ ${t.me.complete}` : `${t.me.joined} · ${s.progress.stamps}/${s.progress.required}`}
                   </span>
                 ) : <span />}
-                <Link href={`/challenges/${c.slug}`} className="text-sm font-semibold text-burgundy hover:underline">{t.me.details} →</Link>
+                <Link href={`/challenges/${c.slug}`} className="text-sm font-semibold text-burgundy hover:underline">{t.me.details} <Arrow /></Link>
               </div>
             </div>
           );

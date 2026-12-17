@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { StampMark, type StampInfo } from "./StampMark";
@@ -117,7 +118,7 @@ export function CheckinCards({ cards, labels, children, readOnly }: { cards: Che
           <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm leading-snug text-amber-900">
             <p className="font-semibold">{labels.notCounting}</p>
             <p className="mt-0.5">{card.reason}</p>
-            <Link href={`/challenges/${card.slug}`} className="mt-1.5 inline-block font-semibold text-burgundy underline">{labels.rules}</Link>
+            <Link href={`/challenges/${card.slug}`} className="mt-1.5 inline-block font-semibold text-burgundy underline">{labels.rules} <Arrow /></Link>
           </div>
         ) : null}
         {!readOnly && <input type="hidden" name="challenge_id" value={card?.counts ? card.id : ""} />}

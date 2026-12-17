@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { GiftIcon } from "@/components/GiftIcon";
 import { useState, type ReactNode } from "react";
@@ -175,7 +176,7 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
             <span className="line-clamp-2 text-sm font-bold">{c.reward || labels.voucher}</span>
           </span>
           <span className="flex items-center whitespace-nowrap border-l-2 border-dashed border-[#e5c9cf] px-4 text-sm font-extrabold text-burgundy">
-            {labels.openVoucher} →
+            <span className="inline-flex items-center gap-1">{labels.openVoucher} <Arrow /></span>
           </span>
         </Link>
       ) : null}
