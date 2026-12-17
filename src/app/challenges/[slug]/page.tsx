@@ -24,7 +24,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
 
   return (
     <div className="space-y-6">
-      <Link href="/me/challenges" className="text-sm underline">← {t.me.allChallenges}</Link>
+      <Link href="/me/challenges" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><span aria-hidden>←</span> {t.me.allChallenges}</Link>
       <div className="rounded-3xl bg-sky p-6">
         <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="inline-block"><BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={48} /></Link>
         <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>

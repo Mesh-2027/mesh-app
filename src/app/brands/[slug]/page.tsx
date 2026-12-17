@@ -60,7 +60,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
       <div className="px-4 py-3 sm:px-0 sm:pt-0">
-        <Link href={back.href} className="text-sm underline">← {back.label}</Link>
+        <Link href={back.href} className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><span aria-hidden>←</span> {back.label}</Link>
       </div>
       <div
         className="h-36 bg-gradient-to-br from-sky to-sky-light bg-cover bg-center sm:h-48 sm:rounded-3xl"

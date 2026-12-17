@@ -51,7 +51,7 @@ export default async function VoucherPage({ params, searchParams }: PageProps<"/
         </div>
       </div>
       {sp.new && <p className="mt-4 text-center text-sm text-neutral-600">{t.voucher.emailed}</p>}
-      <p className="mt-6 text-center"><Link href="/me" className="underline">{t.checkin.back}</Link></p>
+      <p className="mt-6 text-center"><Link href="/me" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><span aria-hidden>←</span> {t.checkin.back}</Link></p>
     </div>
   );
 }
