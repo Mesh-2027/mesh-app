@@ -11,7 +11,7 @@ export function BottomNav({ loggedIn, labels }: { loggedIn: boolean; labels: { s
   const href = onSpots ? (loggedIn ? "/me" : "/") : "/spots";
   const label = onSpots ? labels.challenges : labels.spots;
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center pb-[calc(env(safe-area-inset-bottom)+8px)]">
+    <div className="pointer-events-none sticky bottom-0 z-30 -mt-[96px] flex justify-center pt-2 pb-[calc(env(safe-area-inset-bottom)+12px)]">
       <Link
         href={href}
         aria-label={label}
