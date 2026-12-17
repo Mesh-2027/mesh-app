@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-@theme inline {
+/* Colours as real CSS variables (not inlined), so a palette can swap them at runtime. */
+@theme {
   --color-burgundy: #a3243b;
   --color-burgundy-dark: #7e1a2d;
   --color-sky: #bcd8f1;
   --color-sky-light: #e6f0fa;
   --color-ink: #1d1d20;
   --color-paper: #f5f3ef;
+}
+@theme inline {
   --font-sans: var(--font-roboto);
   --font-slab: var(--font-roboto-slab);
 }
@@ -180,3 +183,45 @@ h1, h2, h3, .slab {
 [data-theme="club"] .ui-wallet-card .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; text-transform: none; font-size: 1.05rem; letter-spacing: -0.01em; }
 [data-theme="club"] .kicker { font-family: var(--font-jakarta), sans-serif; letter-spacing: 0.15em; font-weight: 800; }
 [data-theme="club"] select.input, [data-theme="club"] .input { border-radius: 999px; border-color: #e5e5e5; }
+
+/* Colour previews (cookie mc_palette via /theme?p=...). "burgundy" = primary, "sky" = soft tint. */
+html[data-palette="lime"] { --color-burgundy: #17604a; --color-burgundy-dark: #0f4636; --color-sky: #d8f7a1; --color-sky-light: #eef8e6; --color-ink: #0f1f19; --pop: #c8f560; }
+html[data-palette="coral"] { --color-burgundy: #f2542d; --color-burgundy-dark: #d23f1b; --color-sky: #ffd9c7; --color-sky-light: #fff1ea; --color-ink: #1f1a17; --pop: #b9a6ff; }
+html[data-palette="violet"] { --color-burgundy: #5b3df5; --color-burgundy-dark: #4126d6; --color-sky: #e4ddff; --color-sky-light: #f3f0ff; --color-ink: #16132b; --pop: #ff8fd6; }
+/* the pop colour: kicker, done badge, focus details */
+[data-palette] .kicker { color: var(--color-burgundy); }
+[data-palette] .bg-\[\#f3c74f\] { background: var(--pop); }
+[data-palette] .bg-\[\#fbeef0\] { background: var(--color-sky-light); }
+/* stamp card colours */
+[data-palette="lime"] .bg-\[\#2f5d8a\] { background: #2b8a6e; } [data-palette="lime"] .bg-\[\#6b2a5c\] { background: #5d7d2a; } [data-palette="lime"] .bg-\[\#1f6f5c\] { background: #3a5a8c; }
+[data-palette="coral"] .bg-\[\#2f5d8a\] { background: #7a5cff; } [data-palette="coral"] .bg-\[\#6b2a5c\] { background: #ff8a3d; } [data-palette="coral"] .bg-\[\#1f6f5c\] { background: #1f8f7a; }
+[data-palette="violet"] .bg-\[\#2f5d8a\] { background: #ff5fa8; } [data-palette="violet"] .bg-\[\#6b2a5c\] { background: #1fb5a0; } [data-palette="violet"] .bg-\[\#1f6f5c\] { background: #ff8a3d; }
+[data-palette="lime"] .ui-fab, [data-palette="lime"] .btn { color: #fff; }
+[data-palette="lime"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
+[data-palette="coral"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
+[data-palette="violet"] h1 span { color: var(--color-ink) !important; background: var(--pop); padding: 0 0.15em; }
+[data-palette] .bg-\[\#f6e8ea\] { background: var(--color-sky-light); }
+html[data-palette] h1 { line-height: 1.16; }
+html[data-palette] h1 span { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* CLUB v3 (Patrick's NeoTaste screenshot): one heavy geometric sans everywhere (no condensed caps),
+   dark rounded hero card with a soft-tint pill CTA, grey circle chips, floating pill nav button. */
+[data-theme="club"] h1, [data-theme="club"] h2 { font-family: var(--font-jakarta), sans-serif; text-transform: none; font-weight: 800 !important; letter-spacing: -0.035em; line-height: 1.08; }
+[data-theme="club"] h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); color: var(--color-ink); }
+[data-theme="club"] h1 span { color: var(--color-burgundy) !important; }
+[data-theme="club"] h2 { font-size: 1.7rem; }
+[data-theme="club"] header .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 1.15rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child { margin: 0.25rem 0 0; padding: 1.75rem 1.4rem 1.6rem; border-radius: 1.75rem; color: #fff;
+  background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--color-burgundy) 55%, transparent) 0%, transparent 60%), var(--color-ink); }
+[data-theme="club"] main > div > section.bg-sky:first-child h1 { color: #fff; font-size: clamp(2.1rem, 9vw, 3.2rem); }
+[data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; background: none !important; padding: 0; }
+[data-theme="club"] main > div > section.bg-sky:first-child p { color: rgb(255 255 255 / 0.82); }
+[data-theme="club"] main > div > section.bg-sky:first-child .kicker { color: var(--color-sky); }
+[data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--color-sky); color: var(--color-ink); border-radius: 1.1rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child .btn-outline { border-color: rgb(255 255 255 / 0.3); color: #fff; border-radius: 1.1rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child .text-neutral-600 { color: rgb(255 255 255 / 0.6); }
+[data-theme="club"] .btn { border-radius: 1.1rem; }
+[data-theme="club"] .ui-fab { border-radius: 999px; background: rgb(255 255 255 / 0.75); color: var(--color-ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgb(0 0 0 / 0.15), inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+[data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
+[data-theme="club"] .ui-tab.is-active { color: var(--color-ink); }
+[data-theme="club"] main > div > section.bg-sky:first-child .bg-white { color: var(--color-ink); }
