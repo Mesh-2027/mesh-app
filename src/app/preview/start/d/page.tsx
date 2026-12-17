@@ -8,7 +8,7 @@ const MAP_SPOTS = SPOTS.map((s) => ({ slug: s.slug, name: s.name, lat: s.lat, ln
 
 // Real app screenshots (local demo database, fictional spots and brands), cropped to the part that matters.
 const STEPS = [
-  { img: "/preview/step1.webp", t: "Challenges wählen", d: "Jede Marke hat ihre eigene Challenge. Alle deine Karten liegen in einer Wallet." },
+  { img: "/preview/step1.webp", t: "Challenges wählen", d: "Jede Marke hat ihre eigene Challenge. Deine Wallet sammelt alle Challenges, bei denen du mitmachst." },
   { img: "/preview/step2.webp", t: "Im Studio Stempel holen", d: "QR-Code am Empfang scannen. Die Wallet zeigt, auf welche Karte der Stempel kommt." },
   { img: "/preview/step3.webp", t: "Gutschein freischalten", d: "6 Stempel bei mindestens 3 Spots, und der Gutschein deiner Marke ist auf der Karte." },
 ];
