@@ -22,7 +22,7 @@ export default function VariantD() {
         <h1 className="mt-3 text-4xl leading-tight font-extrabold sm:text-5xl">
           Finde dein <span className="text-burgundy">neues Lieblingsstudio</span>
         </h1>
-        <p className="mt-4 max-w-xl text-lg">Lerne Münchens beste Studios und Run Clubs kennen, ganz ohne Mitgliedschaft. Jeder Besuch bringt dir einen Stempel in deiner Wallet, und die Marken, die du magst, belohnen dich dafür.</p>
+        <p className="mt-4 max-w-xl text-lg">Lerne Münchens beste Studios und Run Clubs kennen. Jeder Besuch bringt dir einen Stempel in deiner Wallet, und die Marken, die du magst, belohnen dich dafür.</p>
         <p className="mt-2 max-w-xl text-sm text-neutral-700">Das Prinzip eines Pub Crawls, nur gesund: Du probierst Neues aus und findest den Spot, an dem du bleiben willst.</p>
         <div className="mt-6 space-y-4">
           <div>
