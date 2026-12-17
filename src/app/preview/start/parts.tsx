@@ -186,3 +186,25 @@ export function Phone({ children, label }: { children: ReactNode; label?: string
     </div>
   );
 }
+
+// Big brand card: the brand is the star, its challenge and reward right below.
+export function BrandCard({ c }: { c: DemoChallenge }) {
+  return (
+    <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
+      <div style={{ background: `linear-gradient(135deg, ${c.hex}, ${c.hex}bb)` }} className="relative h-24">
+        <span className="slab absolute -bottom-8 left-5 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white bg-white text-2xl font-extrabold text-ink shadow-md">{c.short}</span>
+        <span className="absolute top-3 right-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink">{c.target}</span>
+      </div>
+      <div className="px-5 pt-10 pb-5">
+        <p className="slab text-2xl font-extrabold">{c.brand}</p>
+        <p className="text-sm text-neutral-600">{c.about}</p>
+        <div className="mt-4 rounded-2xl bg-[#fbeef0] p-4">
+          <p className="text-[11px] font-bold tracking-[0.15em] text-burgundy uppercase">{c.title}</p>
+          <p className="mt-1 flex items-center gap-2 text-lg font-extrabold"><GiftIcon size={20} className="text-burgundy" /> {c.reward}</p>
+          <p className="mt-1 text-xs text-neutral-600">{c.rule}</p>
+        </div>
+        <span className="btn btn-join mt-4 w-full">Mitmachen →</span>
+      </div>
+    </div>
+  );
+}

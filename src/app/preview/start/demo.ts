@@ -15,12 +15,12 @@ export const SPOTS: DemoSpot[] = [
   { slug: "barre-atelier", name: "Barre Atelier", short: "BA", district: "Schwabing", disc: "Barre", icon: "🩰", color: "#c0607a", offer: "Erste Stunde 15 €", lat: 48.1571, lng: 11.5782 },
 ];
 
-export type DemoChallenge = { brand: string; short: string; title: string; reward: string; color: string; target: string };
+export type DemoChallenge = { brand: string; short: string; title: string; reward: string; color: string; hex: string; target: string; about: string; rule: string };
 
 export const CHALLENGES: DemoChallenge[] = [
-  { brand: "Fresh Drop", short: "FD", title: "Hydration Challenge", reward: "20 % auf deine Bestellung", color: "bg-burgundy", target: "Für alle, die viel schwitzen" },
-  { brand: "Oat Club", short: "OC", title: "Fuel Challenge", reward: "Snack-Box gratis", color: "bg-ink", target: "Für Kraft & Ausdauer" },
-  { brand: "Calm Socks", short: "CS", title: "Studio Hopper", reward: "2 Paar Grip-Socks", color: "bg-[#2f5d8a]", target: "Für Pilates & Yoga" },
+  { brand: "Fresh Drop", short: "FD", title: "Hydration Challenge", reward: "20 % auf deine Bestellung", color: "bg-burgundy", hex: "#a3243b", target: "Für alle, die viel schwitzen", about: "Natürliche Erfrischung für aktive Menschen.", rule: "6 Stempel · 3 Spots · 1x Laufen" },
+  { brand: "Oat Club", short: "OC", title: "Fuel Challenge", reward: "Snack-Box gratis", color: "bg-ink", hex: "#1d1d20", target: "Für Kraft & Ausdauer", about: "Ehrliche Snacks aus Hafer, ohne Zuckerzusatz.", rule: "6 Stempel · 3 Spots · 1x Kraft" },
+  { brand: "Calm Socks", short: "CS", title: "Studio Hopper", reward: "2 Paar Grip-Socks", color: "bg-[#2f5d8a]", hex: "#2f5d8a", target: "Für Pilates & Yoga", about: "Grip-Socks fürs Studio, made in Portugal.", rule: "6 Stempel · 3 Spots · 2x Pilates/Yoga" },
 ];
 
 export const RULES = { required: 6, minSpots: 3 };
