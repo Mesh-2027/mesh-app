@@ -6,12 +6,11 @@ import { SpotsMap } from "@/components/SpotsMap";
 
 const MAP_SPOTS = SPOTS.map((s) => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, sub: `${s.disc} · ${s.district}` }));
 
-// Real app screenshots (local demo database, fictional spots and brands).
+// Real app screenshots (local demo database, fictional spots and brands), cropped to the part that matters.
 const STEPS = [
-  { img: "/preview/1-challenges.webp", t: "Challenge wählen", d: "Jede Marke hat ihre eigene Challenge. Du kannst bei mehreren gleichzeitig mitmachen." },
-  { img: "/preview/2-checkin.webp", t: "Im Studio Stempel holen", d: "QR-Code am Empfang scannen und wählen, auf welche Karte der Stempel kommt." },
-  { img: "/preview/3-wallet.webp", t: "Alles in einer Wallet", d: "Deine Karten sammeln Stempel aus allen Studios, jeder mit dem Logo des Spots." },
-  { img: "/preview/4-voucher.webp", t: "Gutschein freischalten", d: "6 Stempel bei mindestens 3 verschiedenen Spots, und der Gutschein ist auf deiner Karte." },
+  { img: "/preview/step1.webp", t: "Challenges wählen", d: "Jede Marke hat ihre eigene Challenge. Alle deine Karten liegen in einer Wallet." },
+  { img: "/preview/step2.webp", t: "Im Studio Stempel holen", d: "QR-Code am Empfang scannen. Die Wallet zeigt, auf welche Karte der Stempel kommt." },
+  { img: "/preview/step3.webp", t: "Gutschein freischalten", d: "6 Stempel bei mindestens 3 Spots, und der Gutschein deiner Marke ist auf der Karte." },
 ];
 
 // Variant D: real app screens, brands as "who's in" (no offers yet), spots like in B (logo row, map, big cards).
@@ -21,10 +20,10 @@ export default function VariantD() {
       <section className="-mx-4 bg-sky px-4 pt-8 pb-10">
         <p className="kicker">The Munich Circuit · Jan bis März 2027</p>
         <h1 className="mt-3 text-4xl leading-tight font-extrabold sm:text-5xl">
-          Eine Wallet für <span className="text-burgundy">Münchens beste Studios</span>
+          Finde dein <span className="text-burgundy">neues Lieblingsstudio</span>
         </h1>
-        <p className="mt-4 max-w-xl text-lg">Probier neue Studios und Run Clubs aus, sammle bei jedem Besuch einen Stempel und schalte Gutscheine deiner Lieblingsmarken frei.</p>
-        <p className="mt-2 max-w-xl text-sm text-neutral-700">Wie ein Pub Crawl, nur gesund: Du ziehst von Spot zu Spot, alle Stempel landen in einer Wallet.</p>
+        <p className="mt-4 max-w-xl text-lg">Lerne Münchens beste Studios und Run Clubs kennen, ganz ohne Mitgliedschaft. Jeder Besuch bringt dir einen Stempel in deiner Wallet, und die Marken, die du magst, belohnen dich dafür.</p>
+        <p className="mt-2 max-w-xl text-sm text-neutral-700">Das Prinzip eines Pub Crawls, nur gesund: Du probierst Neues aus und findest den Spot, an dem du bleiben willst.</p>
         <div className="mt-6 space-y-4">
           <div>
             <p className="mb-2 text-xs font-bold tracking-widest text-neutral-600 uppercase">Mit dabei</p>
@@ -48,22 +47,21 @@ export default function VariantD() {
       </section>
 
       <section>
-        <p className="kicker">So läuft&apos;s</p>
-        <h2 className="mt-2 mb-5 text-2xl font-bold">So sieht das in der App aus</h2>
-        <div className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-4">
+        <h2 className="mb-5 text-2xl font-bold">So funktioniert&apos;s</h2>
+        <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map((s, i) => (
-            <div key={s.img} className="w-[240px] shrink-0 snap-start">
-              <div className="rounded-[2rem] bg-ink p-2 shadow-xl">
-                <img src={s.img} alt={s.t} className="w-full rounded-[1.6rem]" />
+            <li key={s.img} className="card flex flex-col overflow-hidden !p-0">
+              <div className="p-5 pb-4">
+                <span className="slab flex h-9 w-9 items-center justify-center rounded-full bg-burgundy font-bold text-white">{i + 1}</span>
+                <h3 className="mt-3 font-bold">{s.t}</h3>
+                <p className="mt-1 text-sm text-neutral-600">{s.d}</p>
               </div>
-              <p className="mt-3 flex items-center gap-2 font-bold">
-                <span className="slab flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy text-sm text-white">{i + 1}</span>
-                {s.t}
-              </p>
-              <p className="mt-1 text-sm text-neutral-600">{s.d}</p>
-            </div>
+              <div className="mt-auto bg-sky-light px-5 pt-5">
+                <img src={s.img} alt={s.t} className="w-full rounded-t-2xl shadow-[0_-2px_12px_rgba(0,0,0,0.12)]" />
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="-mx-4 bg-paper px-4 py-10">
