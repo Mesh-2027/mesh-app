@@ -20,10 +20,10 @@ export default function VariantD() {
       <section className="-mx-4 bg-sky px-4 pt-8 pb-10">
         <p className="kicker">The Munich Circuit · Jan bis März 2027</p>
         <h1 className="mt-3 text-4xl leading-tight font-extrabold sm:text-5xl">
-          Finde dein <span className="text-burgundy">neues Lieblingsstudio</span>
+          Bring Abwechslung <span className="text-burgundy">in deine Routine</span>
         </h1>
-        <p className="mt-4 max-w-xl text-lg">Lerne Münchens beste Studios und Run Clubs kennen. Jeder Besuch bringt dir einen Stempel in deiner Wallet, und die Marken, die du magst, belohnen dich dafür.</p>
-        <p className="mt-2 max-w-xl text-sm text-neutral-700">Das Prinzip eines Pub Crawls, nur gesund: Du probierst Neues aus und findest den Spot, an dem du bleiben willst.</p>
+        <p className="mt-4 max-w-xl text-lg">Ergänze dein Training mit Münchens besten Studios und Run Clubs: Pilates zum Laufen, Sauna nach dem Bouldern. Jeder Besuch bringt dir einen Stempel in deiner Wallet, und die Marken, die du magst, belohnen dich dafür.</p>
+        <p className="mt-2 max-w-xl text-sm text-neutral-700">Das Prinzip eines Pub Crawls, nur gesund: Neue Spots entdecken, die perfekt zu deinem Training passen.</p>
         <div className="mt-6 space-y-4">
           <div>
             <p className="mb-2 text-xs font-bold tracking-widest text-neutral-600 uppercase">Mit dabei</p>
