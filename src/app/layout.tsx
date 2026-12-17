@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const theme = (await cookies()).get("mc_theme")?.value;
   const preview = theme && ["club", "night", "pop"].includes(theme) ? theme : undefined;
   const pal = (await cookies()).get("mc_palette")?.value;
-  const palette = pal && ["lime", "coral", "violet", "blue"].includes(pal) ? pal : undefined;
+  const palette = pal && ["lime", "coral", "violet", "blue", "zero"].includes(pal) ? pal : undefined;
   return (
     <html lang={lang} data-theme={preview} data-palette={palette} className={`${roboto.variable} ${robotoSlab.variable} ${preview ? PREVIEW_FONTS : ""} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">

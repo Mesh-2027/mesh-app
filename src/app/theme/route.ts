@@ -14,7 +14,7 @@ export function GET(req: NextRequest) {
   }
   const p = sp.get("p");
   if (p !== null) {
-    if (["lime", "coral", "violet", "blue"].includes(p)) res.cookies.set("mc_palette", p, opts);
+    if (["lime", "coral", "violet", "blue", "zero"].includes(p)) res.cookies.set("mc_palette", p, opts);
     else res.cookies.delete("mc_palette");
   }
   return res;
