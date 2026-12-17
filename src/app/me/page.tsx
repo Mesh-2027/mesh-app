@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
 import { requireUser } from "@/lib/auth";
 import { getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
@@ -74,7 +75,7 @@ export default async function MePage() {
             ))}
           </ul>
         )}
-        <p className="mt-4 text-sm"><Link href="/#spots" className="underline">{t.me.spotsList}</Link></p>
+        <p className="mt-4"><Link href="/spots" className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15">{t.me.spotsList} <Arrow /></Link></p>
       </section>
     </div>
   );

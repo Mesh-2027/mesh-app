@@ -2,6 +2,7 @@ import Link from "next/link";
 import { listBrands, listChallenges } from "@/lib/data";
 import { q } from "@/lib/db";
 import { getT } from "@/lib/i18n";
+import { deleteChallenge } from "@/app/actions/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,8 @@ export default async function ChallengesAdmin({ searchParams }: PageProps<"/admi
   const brandFilter = typeof sp.brand === "string" ? sp.brand : "";
   const liveBrands = await listBrands();
   // Challenges of deleted brands stay in the database (members keep their stamps) but leave the admin list.
-  const all = (await listChallenges(false)).filter((c) => liveBrands.some((b) => b.id === c.brand_id));
+  const deleted = new Set((await q<{ id: string }>("select id from challenges where deleted_at is not null")).map((r) => r.id));
+  const all = (await listChallenges(false)).filter((c) => !deleted.has(c.id) && liveBrands.some((b) => b.id === c.brand_id));
   const brands = liveBrands.filter((b) => all.some((c) => c.brand_id === b.id));
   const challenges = brandFilter ? all.filter((c) => c.brand_id === brandFilter) : all;
   const codes = await q<{ challenge_id: string; total: number; free: number }>(
@@ -24,6 +26,8 @@ export default async function ChallengesAdmin({ searchParams }: PageProps<"/admi
         <Link href="/admin/challenges/new" className="btn btn-sm">+ Add challenge</Link>
       </div>
       {sp.saved && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Saved.</p>}
+      {sp.deleted && <p className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">Challenge gelöscht.</p>}
+      {sp.error === "confirm" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">Bitte zum Löschen das Häkchen setzen.</p>}
       {brands.length > 0 && (
         <div className="mb-4 flex flex-wrap gap-2">
           {[{ id: "", name: "Alle Brands" }, ...brands].map((b) => (
@@ -58,6 +62,18 @@ export default async function ChallengesAdmin({ searchParams }: PageProps<"/admi
                 </p>
               </div>
               <Link href={`/admin/challenges/${c.id}`} className="btn-outline btn-sm">Edit</Link>
+              {/* Delete without a browser popup: open, tick the box, confirm. */}
+              <details className="w-full text-sm">
+                <summary className="cursor-pointer font-semibold text-red-700">Löschen</summary>
+                <form action={deleteChallenge} className="mt-2 rounded-xl border border-red-200 bg-red-50/50 p-3">
+                  <input type="hidden" name="id" value={c.id} />
+                  <p className="text-xs text-neutral-600">Entfernt die Challenge aus Admin und App. Wer schon mitmacht, behält seine Stempel und seinen Voucher.</p>
+                  <label className="mt-2 flex items-center gap-2">
+                    <input type="checkbox" name="confirm" required className="h-4 w-4 accent-red-700" /> Ja, {c.title_de} endgültig löschen
+                  </label>
+                  <button className="btn-outline btn-sm mt-2 border-red-300 text-red-700">Endgültig löschen</button>
+                </form>
+              </details>
             </div>
           );
         })}

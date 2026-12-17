@@ -50,6 +50,22 @@ export async function deleteBrand(form: FormData) {
   redirect("/admin/brands?deleted=1");
 }
 
+// Admin: delete a challenge from the challenge list. Members' stamps must always survive, so a challenge
+// that anyone joined or stamped is only hidden (deleted_at + inactive); an unused one is removed for good.
+export async function deleteChallenge(form: FormData) {
+  await requireAdmin();
+  const id = s(form, "id");
+  if (form.get("confirm") !== "on") redirect("/admin/challenges?error=confirm");
+  const used = await q1<{ n: number }>(
+    "select (select count(*) from enrollments where challenge_id = $1) + (select count(*) from checkins where challenge_id = $1) as n",
+    [id],
+  );
+  if (used && Number(used.n) > 0) await q("update challenges set deleted_at = now(), active = false where id = $1", [id]);
+  else await q("delete from challenges where id = $1", [id]);
+  revalidatePath("/", "layout");
+  redirect("/admin/challenges?deleted=1");
+}
+
 // Admin: switch a studio on/off (off = hidden from map/start page, no check-ins).
 export async function toggleStudio(form: FormData) {
   await requireAdmin();
