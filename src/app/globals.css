@@ -150,7 +150,7 @@ html[data-palette] h1 span { -webkit-box-decoration-break: clone; box-decoration
 [data-theme="club"] h1 span { color: var(--color-burgundy) !important; }
 [data-theme="club"] h2 { font-size: 1.7rem; }
 [data-theme="club"] header .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 1.15rem; }
-[data-theme="club"] main > div > section.bg-sky:first-child { margin: 0.25rem 0 0; padding: 1.75rem 1.4rem 1.6rem; border-radius: 1.75rem; color: #fff;
+[data-theme="club"] main > div > section.bg-sky:first-child { margin: 0.25rem 0 3.5rem; padding: 1.75rem 1.4rem 1.6rem; border-radius: 1.75rem; color: #fff;
   background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--color-burgundy) 55%, transparent) 0%, transparent 60%), var(--color-ink); }
 [data-theme="club"] main > div > section.bg-sky:first-child h1 { color: #fff; font-size: clamp(2.1rem, 9vw, 3.2rem); }
 [data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; background: none !important; padding: 0; }
