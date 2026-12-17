@@ -82,17 +82,18 @@ export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/p
   const sub = blue ? hex("#dfe6ff") : GREY;
   if (blue) page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: BLUE });
 
-  // Header: wordmark + short headline.
-  centered(page, "THE MUNICH CIRCUIT", bold, 11, H - 52, blue ? hex("#dfe6ff") : BLUE);
-  centered(page, "Scan & hol dir deinen Stempel", xbold, fit("Scan & hol dir deinen Stempel", xbold, 30, W - 2 * M), H - 92, fg);
-  centered(page, "Scan & collect your stamp", reg, 14, H - 114, sub);
+  // Header: the Circuit name is the big title (Patrick: "Mach The Munich Circuit more prominent").
+  const title = "The Munich Circuit";
+  centered(page, title, xbold, fit(title, xbold, 46, W - 2 * M), H - 74, blue ? WHITE : BLUE);
+  centered(page, "Scan & hol dir deinen Stempel", bold, 18, H - 104, fg);
+  centered(page, "Scan & collect your stamp", reg, 12, H - 122, sub);
 
   // The QR code is the hero: as big as the page allows, in a bold frame with a pink "scan me" pill.
   const qrPng = await QRCode.toBuffer(url, { width: 1200, margin: 1, errorCorrectionLevel: "M", color: { dark: "#161b38", light: "#ffffff" } });
   const qr = await doc.embedPng(qrPng);
-  const size = 340;
+  const size = 326;
   const frame = size + 56;
-  const fy = H - 140 - frame;
+  const fy = H - 146 - frame;
   const fx = (W - frame) / 2;
   roundRect(page, fx, fy, frame, frame, 40, blue ? WHITE : BLUE);
   roundRect(page, fx + 14, fy + 14, frame - 28, frame - 28, 28, WHITE);
