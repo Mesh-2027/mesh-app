@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { fill, getT, loc } from "@/lib/i18n";
 import { listBrandCovers, listBrands, listChallenges, listStudios } from "@/lib/data";
 import { currentUser } from "@/lib/auth";
@@ -8,12 +9,14 @@ import { StampMark } from "@/components/StampMark";
 import { SpotsMap } from "@/components/SpotsMap";
 
 // Screenshots of the real app (demo data), cropped to the part each step is about.
-const STEP_IMAGES = ["/home/step1.webp", "/home/step2.webp", "/home/step3.webp"];
+// Design preview: the blue/pink palette has its own screenshots so they match the page colours.
+const stepImages = (palette?: string) => [1, 2, 3].map((n) => (palette === "zero" ? `/home/step${n}-zero.webp` : `/home/step${n}.webp`));
 
 // Start page, written for visitors and for studios scanning our QR code: brands and spots get a big stage,
 // and the steps show that one wallet holds all challenges across all studios.
 export default async function Home() {
   const { t, lang } = await getT();
+  const STEP_IMAGES = stepImages((await cookies()).get("mc_palette")?.value);
   const [studios, brands, challenges, covers, user] = await Promise.all([listStudios(), listBrands(), listChallenges(), listBrandCovers(), currentUser()]);
   const activeBrandIds = new Set(challenges.map((c) => c.brand_id));
   const shownBrands = brands.filter((b) => b.show_on_home && b.active && activeBrandIds.has(b.id));
