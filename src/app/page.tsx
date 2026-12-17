@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
 import { fill, getT, loc } from "@/lib/i18n";
 import { listBrandCovers, listBrands, listChallenges, listStudios } from "@/lib/data";
 import { currentUser } from "@/lib/auth";
@@ -109,7 +110,7 @@ export default async function Home() {
                   <div className="px-5 pt-10 pb-5">
                     <p className="slab text-2xl font-extrabold">{b.name}</p>
                     {text && <p className="line-clamp-2 text-sm text-neutral-600">{text}</p>}
-                    <span className="mt-3 inline-block text-sm font-semibold text-burgundy group-hover:underline">{t.home.profile}</span>
+                    <span className="mt-3 inline-block text-sm font-semibold text-burgundy group-hover:underline">{t.home.profile} <Arrow /></span>
                   </div>
                 </Link>
               );
@@ -142,7 +143,7 @@ export default async function Home() {
               </Link>
             ))}
           </div>
-          <p className="mt-4 text-sm"><Link href="/spots" className="font-medium text-burgundy underline">{t.home.allSpots}</Link></p>
+          <Link href="/spots" className="btn mt-5 flex w-full items-center justify-center gap-2">{t.home.allSpots} <Arrow /></Link>
         </section>
       )}
 

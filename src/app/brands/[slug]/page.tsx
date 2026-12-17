@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -60,7 +61,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
   return (
     <div className="-mx-4 -mt-6 sm:mx-0 sm:mt-0">
       <div className="px-4 py-3 sm:px-0 sm:pt-0">
-        <Link href={back.href} className="text-sm underline">← {back.label}</Link>
+        <Link href={back.href} className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3.5 py-1.5 text-sm font-semibold text-burgundy hover:bg-burgundy/15"><Arrow dir="left" /> {back.label}</Link>
       </div>
       <div
         className="h-36 bg-gradient-to-br from-sky to-sky-light bg-cover bg-center sm:h-48 sm:rounded-3xl"
@@ -108,7 +109,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
                   <p className="slab mt-1 text-lg font-bold">{fill(t.brand.teaserTitle, { brand: b.name })}</p>
                   <p className="mt-1 text-sm opacity-85">{t.brand.teaserText}</p>
                   <Link href={`/signup?next=${encodeURIComponent(`/brands/${b.slug}`)}`} className="mt-4 block rounded-xl bg-white py-3 text-center font-extrabold text-burgundy">
-                    {t.brand.teaserCta} →
+                    {t.brand.teaserCta} <Arrow />
                   </Link>
                 </div>
               )}
@@ -122,7 +123,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
                       <p className="slab mt-1 text-lg font-bold">{loc(c, "title", lang)}</p>
                       <p className="mt-1 text-sm opacity-85">{fill(t.brand.rulesShort, { n: String(c.stamps_required), s: String(c.min_spots) })}</p>
                       <Link href={`/challenges/${c.slug}`} className="mt-4 block rounded-xl bg-white py-3 text-center font-extrabold text-burgundy">
-                        {mine ? t.brand.toCard : reward ? `${t.brand.join} · ${reward}` : t.brand.join} →
+                        {mine ? t.brand.toCard : reward ? `${t.brand.join} · ${reward}` : t.brand.join} <Arrow />
                       </Link>
                     </div>
                   );
@@ -158,7 +159,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
                       </Link>
                     ))}
                   </div>
-                  <Link href={tabHref("gallery")} replace scroll={false} className="mt-2 inline-block text-sm font-semibold text-burgundy underline">{t.brand.allPhotos}</Link>
+                  <Link href={tabHref("gallery")} replace scroll={false} className="mt-2 inline-block text-sm font-semibold text-burgundy underline">{t.brand.allPhotos} <Arrow /></Link>
                 </div>
               )}
             </div>

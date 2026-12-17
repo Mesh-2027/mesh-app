@@ -11,12 +11,12 @@ export function UserTabs({ active, labels, counts }: {
     ["finished", "/me/finished"],
   ] as const;
   return (
-    <nav className="mb-6 grid grid-cols-3 gap-1 rounded-2xl bg-neutral-100 p-1 text-sm font-semibold">
+    <nav className="ui-tabs mb-6 grid grid-cols-3 gap-1 rounded-2xl bg-neutral-100 p-1 text-sm font-semibold">
       {tabs.map(([key, href]) => (
         <Link
           key={key}
           href={href}
-          className={`flex items-center justify-center rounded-xl px-2 py-2 text-center leading-tight transition ${active === key ? "bg-white text-burgundy shadow-sm" : "text-neutral-600"}`}
+          className={`ui-tab flex items-center justify-center rounded-xl px-2 py-2 text-center leading-tight transition ${active === key ? "is-active bg-white text-burgundy shadow-sm" : "text-neutral-600"}`}
         >
           {labels[key]}
           {counts?.[key] ? <span className="ml-1 text-xs text-neutral-400">{counts[key]}</span> : null}

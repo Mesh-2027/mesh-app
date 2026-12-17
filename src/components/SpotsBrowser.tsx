@@ -34,6 +34,15 @@ function km(a: [number, number], b: [number, number]) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// Emojis in front of the filter chips (Patrick, Dec 17: NeoTaste-style categories).
+const GOAL_EMOJI: Record<string, string> = { relax: "🌿", strong: "💪", endurance: "🏃", flexible: "🤸", social: "👯", sweat: "🔥", recover: "🛁" };
+const DISC_EMOJI: Record<string, string> = {
+  pilates: "🌀", yoga: "🧘", running: "👟", strength: "🏋️", boxing: "🥊", cycling: "🚴", bouldering: "🧗", hyrox: "⚡", barre: "🩰",
+  hiit: "⏱️", dance: "💃", swimming: "🏊", reformer: "🌀", breathwork: "🌬️", soundbath: "🔔", meditation: "🧠", mobility: "🦵",
+  sauna: "🧖", coldplunge: "🧊", cryo: "❄️", infrared: "🔴", floating: "🫧", massage: "💆", compression: "🦿", stretching: "🙆", physio: "🩺", other: "✨",
+};
+const withEmoji = (e: string | undefined, label: string) => (e ? `${e} ${label}` : label);
+
 const chip = (on: boolean) =>
   `shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${on ? "border-burgundy bg-burgundy text-white" : "border-neutral-300 bg-white text-neutral-700"}`;
 
@@ -94,16 +103,16 @@ export function SpotsBrowser({ spots, labels }: { spots: BrowserSpot[]; labels: 
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {goals.map((g) => (
           <button key={g} type="button" className={chip(goal === g)} onClick={() => { setGoal(goal === g ? null : g); setDisc(null); }}>
-            {labels.goals[g]}
+            {withEmoji(GOAL_EMOJI[g], labels.goals[g])}
           </button>
         ))}
       </div>
       <p className="mb-2 text-sm font-semibold">{labels.discTitle}</p>
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        <button type="button" className={chip(!disc && !goal)} onClick={() => { setDisc(null); setGoal(null); }}>{labels.all}</button>
+        <button type="button" className={chip(!disc && !goal)} onClick={() => { setDisc(null); setGoal(null); }}>{withEmoji("🌈", labels.all)}</button>
         {present.map((d) => (
           <button key={d} type="button" className={chip(disc === d)} onClick={() => { setDisc(disc === d ? null : d); setGoal(null); }}>
-            {labels.disc[d] || d}
+            {withEmoji(DISC_EMOJI[d], labels.disc[d] || d)}
           </button>
         ))}
       </div>

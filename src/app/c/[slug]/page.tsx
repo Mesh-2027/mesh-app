@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { checkinKeyOk, getStudioBySlug, hasVisited, stampedToday } from "@/lib/data";
@@ -115,12 +116,12 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
             </div>
             <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
             <div className="mt-auto pt-4">
-              <button className="btn btn-join w-full">{t.me.join} →</button>
+              <button className="btn btn-join w-full">{t.me.join} <Arrow /></button>
             </div>
           </form>
         ))}
       </div>
-      <Link href="/me/challenges" className="mt-2 block text-center font-semibold text-burgundy underline">{t.checkin.seeAll}</Link>
+      <Link href="/me/challenges" className="mt-2 block text-center font-semibold text-burgundy underline">{t.checkin.seeAll} <Arrow /></Link>
     </div>
   );
 
@@ -143,7 +144,7 @@ export default async function CheckinPage({ params, searchParams }: PageProps<"/
               </div>
               <RewardBox label={t.me.reward} text={loc(c, "voucher_text", lang)} className="mt-4" />
               <p className="mt-3 text-sm text-neutral-600">{loc(c, "description", lang)}</p>
-              <button className="btn btn-join mt-4 w-full">{t.me.join} →</button>
+              <button className="btn btn-join mt-4 w-full">{t.me.join} <Arrow /></button>
             </form>
           ))}
         </div>

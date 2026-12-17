@@ -38,11 +38,11 @@ export function SpotsMap({ spots, linkLabel, height = 360 }: { spots: MapSpot[];
         const pin = document.createElement("div");
         pin.title = s.name;
         pin.style.cssText =
-          "width:28px;height:28px;border-radius:50% 50% 50% 0;background:#a3243b;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer";
+          "width:28px;height:28px;border-radius:50% 50% 50% 0;background:var(--pin, var(--color-burgundy));transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer";
         const wrap = document.createElement("div");
         wrap.appendChild(pin);
         const popup = new maplibre.Popup({ offset: 24, closeButton: false }).setHTML(
-          `<strong>${esc(s.name)}</strong><br><span style="color:#666">${esc(s.sub)}</span><br><a href="/spots/${s.slug}" style="color:#a3243b;font-weight:600">${esc(linkLabel)} →</a>`,
+          `<strong>${esc(s.name)}</strong><br><span style="color:#666">${esc(s.sub)}</span><br><a href="/spots/${s.slug}" style="color:var(--color-burgundy);font-weight:600">${esc(linkLabel)} <svg viewBox="0 0 16 16" width="0.9em" height="0.9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-0.1em"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>`,
         );
         new maplibre.Marker({ element: wrap, anchor: "bottom" }).setLngLat([s.lng, s.lat]).setPopup(popup).addTo(map);
         bounds.extend([s.lng, s.lat]);

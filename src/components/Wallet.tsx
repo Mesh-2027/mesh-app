@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { Arrow } from "@/components/Arrow";
 import Link from "next/link";
 import { GiftIcon } from "@/components/GiftIcon";
 import { useState, type ReactNode } from "react";
@@ -123,7 +124,7 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
       tabIndex={0}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onClick()}
       style={{ height: action ? CARD_H + 56 : CARD_H }}
-      className={`relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
+      className={`ui-wallet-card relative cursor-pointer overflow-hidden rounded-3xl p-5 text-white transition-transform duration-300 ${color} ${
         focused ? "shadow-[0_18px_40px_rgba(0,0,0,0.35)]" : "shadow-[0_-4px_16px_rgba(0,0,0,0.18)]"
       }`}
     >
@@ -175,7 +176,7 @@ function CardFace({ card: c, color, labels, focused = false, onClick, action }: 
             <span className="line-clamp-2 text-sm font-bold">{c.reward || labels.voucher}</span>
           </span>
           <span className="flex items-center whitespace-nowrap border-l-2 border-dashed border-[#e5c9cf] px-4 text-sm font-extrabold text-burgundy">
-            {labels.openVoucher} →
+            <span className="inline-flex items-center gap-1">{labels.openVoucher} <Arrow /></span>
           </span>
         </Link>
       ) : null}

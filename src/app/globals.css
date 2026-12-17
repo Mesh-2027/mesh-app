@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-@theme inline {
+/* Colours as real CSS variables (not inlined), so a palette can swap them at runtime. */
+@theme {
   --color-burgundy: #a3243b;
   --color-burgundy-dark: #7e1a2d;
   --color-sky: #bcd8f1;
   --color-sky-light: #e6f0fa;
   --color-ink: #1d1d20;
   --color-paper: #f5f3ef;
+}
+@theme inline {
   --font-sans: var(--font-roboto);
   --font-slab: var(--font-roboto-slab);
 }
@@ -70,3 +73,111 @@ h1, h2, h3, .slab {
   from { opacity: 0.4; transform: translateY(24px) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   App look (Dec 17): NeoTaste-style "club" theme + blue/pink "zero" palette, always on via <html data-theme="club" data-palette="zero">.
+   --------------------------------------------------------------------------------------------- */
+
+/* CLUB */
+[data-theme="club"] body { background: #f4efe8; font-family: var(--font-inter), sans-serif; }
+[data-theme="club"] h1, [data-theme="club"] h2 { font-family: var(--font-anton), sans-serif; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98; }
+[data-theme="club"] h1 { font-size: clamp(3rem, 13vw, 5.5rem); color: var(--color-burgundy); }
+[data-theme="club"] h1 span { color: var(--color-ink) !important; }
+[data-theme="club"] h2 { font-size: 2.3rem; }
+[data-theme="club"] h3, [data-theme="club"] .slab { font-family: var(--font-inter), sans-serif; letter-spacing: -0.01em; }
+[data-theme="club"] header { background: rgb(244 239 232 / 0.92); border-color: transparent; }
+[data-theme="club"] header .slab { font-family: var(--font-anton), sans-serif; font-weight: 400; letter-spacing: 0.04em; font-size: 1.35rem; }
+[data-theme="club"] .bg-sky { background: #f4efe8; }
+[data-theme="club"] .bg-paper { background: #ebe4da; }
+[data-theme="club"] .bg-sky-light { background: #e9e2d8; }
+[data-theme="club"] .card { background: transparent; border-color: #d9cfc2; box-shadow: none; border-radius: 1.25rem; }
+[data-theme="club"] .btn, [data-theme="club"] .btn-outline { border-radius: 999px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 600; box-shadow: none; }
+[data-theme="club"] .btn-outline { border-width: 1px; }
+[data-theme="club"] .kicker { letter-spacing: 0.3em; font-weight: 600; }
+[data-theme="club"] .rounded-3xl { border-radius: 1.25rem; }
+[data-theme="club"] .shadow-sm { box-shadow: none; }
+
+
+
+/* Key components */
+[data-theme="club"] .ui-tabs { background: transparent; border-bottom: 1px solid #d9cfc2; border-radius: 0; padding: 0; }
+[data-theme="club"] .ui-tab { border-radius: 0; background: transparent !important; box-shadow: none !important; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; padding-bottom: 0.8rem; }
+[data-theme="club"] .ui-tab.is-active { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-burgundy) !important; }
+[data-theme="club"] .ui-fab { width: auto; height: 52px; flex-direction: row; gap: 0.5rem; padding: 0 1.4rem; border-width: 0; background: var(--color-ink); text-transform: uppercase; letter-spacing: 0.15em; }
+[data-theme="club"] .ui-fab span { font-size: 0.75rem; }
+[data-theme="club"] .ui-wallet-card { border-radius: 1.1rem; }
+[data-theme="club"] .ui-wallet-card .slab { font-family: var(--font-anton), sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.15rem; }
+
+
+[data-theme="club"] .card h2, [data-theme="club"] .card h3 { font-size: 1.7rem; }
+
+/* CLUB v2 (Patrick, Dec 17): more white, NeoTaste-like app surfaces (white cards, bold geometric sans,
+   underline tabs, pill chips), Anton only for the big headlines. Overrides the club rules above. */
+[data-theme="club"] body { background: #fff; font-family: var(--font-jakarta), sans-serif; }
+[data-theme="club"] header { background: rgb(255 255 255 / 0.95); border-color: #efefef; }
+[data-theme="club"] .bg-sky { background: #fff; }
+[data-theme="club"] .bg-paper { background: #f7f5f2; }
+[data-theme="club"] .bg-sky-light { background: #f2f6fb; }
+[data-theme="club"] h3, [data-theme="club"] .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+[data-theme="club"] .card, [data-theme="club"] .rounded-3xl.border, [data-theme="club"] .rounded-2xl.border { background: #fff; border-color: #efefef; box-shadow: 0 4px 18px rgb(0 0 0 / 0.06); border-radius: 1.25rem; }
+[data-theme="club"] .shadow-sm { box-shadow: 0 4px 18px rgb(0 0 0 / 0.06); }
+[data-theme="club"] .btn { text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 800; padding-block: 1rem; }
+[data-theme="club"] .btn-outline { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 1rem; border-color: #e5e5e5; }
+[data-theme="club"] .card h2, [data-theme="club"] .card h3 { font-family: var(--font-jakarta), sans-serif; text-transform: none; font-size: 1.15rem; line-height: 1.2; font-weight: 800 !important; letter-spacing: -0.02em; }
+[data-theme="club"] .ui-tabs { border-color: #efefef; }
+[data-theme="club"] .ui-tab { text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 700; }
+[data-theme="club"] .ui-fab { background: var(--color-burgundy); text-transform: none; letter-spacing: 0; box-shadow: 0 8px 24px rgb(163 36 59 / 0.35); }
+[data-theme="club"] .ui-fab span { font-size: 0.95rem; font-weight: 800; }
+[data-theme="club"] .ui-wallet-card { border-radius: 1.5rem; }
+[data-theme="club"] .ui-wallet-card .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; text-transform: none; font-size: 1.05rem; letter-spacing: -0.01em; }
+[data-theme="club"] .kicker { font-family: var(--font-jakarta), sans-serif; letter-spacing: 0.15em; font-weight: 800; }
+[data-theme="club"] select.input, [data-theme="club"] .input { border-radius: 999px; border-color: #e5e5e5; }
+
+/* Palette: "burgundy" = primary, "sky" = soft tint, --cta = pink highlight. */
+/* the pop colour: kicker, done badge, focus details */
+[data-palette] .kicker { color: var(--color-burgundy); }
+[data-palette] .bg-\[\#f3c74f\] { background: var(--pop); }
+[data-palette] .bg-\[\#fbeef0\] { background: var(--color-sky-light); }
+/* stamp card colours */
+[data-palette] .bg-\[\#f6e8ea\] { background: var(--color-sky-light); }
+html[data-palette] h1 { line-height: 1.16; }
+html[data-palette] h1 span { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* CLUB v3 (Patrick's NeoTaste screenshot): one heavy geometric sans everywhere (no condensed caps),
+   dark rounded hero card with a soft-tint pill CTA, grey circle chips, floating pill nav button. */
+[data-theme="club"] h1, [data-theme="club"] h2 { font-family: var(--font-jakarta), sans-serif; text-transform: none; font-weight: 800 !important; letter-spacing: -0.035em; line-height: 1.08; }
+[data-theme="club"] h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); color: var(--color-ink); }
+[data-theme="club"] h1 span { color: var(--color-burgundy) !important; }
+[data-theme="club"] h2 { font-size: 1.7rem; }
+[data-theme="club"] header .slab { font-family: var(--font-jakarta), sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 1.15rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child { margin: 0.25rem 0 0; padding: 1.75rem 1.4rem 1.6rem; border-radius: 1.75rem; color: #fff;
+  background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--color-burgundy) 55%, transparent) 0%, transparent 60%), var(--color-ink); }
+[data-theme="club"] main > div > section.bg-sky:first-child h1 { color: #fff; font-size: clamp(2.1rem, 9vw, 3.2rem); }
+[data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; background: none !important; padding: 0; }
+[data-theme="club"] main > div > section.bg-sky:first-child p { color: rgb(255 255 255 / 0.82); }
+[data-theme="club"] main > div > section.bg-sky:first-child .kicker { color: var(--color-sky); }
+[data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--color-sky); color: var(--color-ink); border-radius: 1.1rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child .btn-outline { border-color: rgb(255 255 255 / 0.3); color: #fff; border-radius: 1.1rem; }
+[data-theme="club"] main > div > section.bg-sky:first-child .text-neutral-600 { color: rgb(255 255 255 / 0.6); }
+[data-theme="club"] .btn { border-radius: 1.1rem; }
+[data-theme="club"] .ui-fab { border-radius: 999px; background: rgb(255 255 255 / 0.75); color: var(--color-ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgb(0 0 0 / 0.15), inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+[data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
+[data-theme="club"] .ui-tab.is-active { color: var(--color-ink); }
+[data-theme="club"] main > div > section.bg-sky:first-child .bg-white { color: var(--color-ink); }
+/* Blue + Pink (Patrick, Dec 17): inspired by zeroLabs but own colours; pink ONLY on CTAs.
+   Cobalt blue base, cool blue tints for highlights, rotated sticker labels, blue hero card. */
+html[data-palette="zero"] { --color-burgundy: #4763ee; --color-burgundy-dark: #3149c9; --color-sky: #dfe6ff; --color-sky-light: #f4f6fc; --color-ink: #161b38; --pop: #dfe6ff; --cta: #fb5c95; }
+[data-palette="zero"] h1 span { color: var(--color-burgundy) !important; }
+[data-palette="zero"] .bg-\[\#2f5d8a\] { background: #4f95d6; } [data-palette="zero"] .bg-\[\#6b2a5c\] { background: #8a74e8; } [data-palette="zero"] .bg-\[\#1f6f5c\] { background: #ee8a6c; }
+[data-palette="zero"] .kicker { display: inline-block; background: var(--color-burgundy); color: #fff !important; padding: 0.3rem 0.65rem; border-radius: 0.4rem; }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child { background: var(--color-burgundy); }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .kicker { background: #fff; color: var(--color-burgundy) !important; }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: var(--color-sky) !important; }
+[data-palette="zero"] .btn, [data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child .btn { background: var(--cta); color: #fff; }
+[data-palette="zero"][data-theme="club"] .ui-fab svg { color: var(--color-burgundy); }
+[data-palette="zero"] .bg-\[\#f3c74f\] { background: var(--cta); color: #fff; }
+/* Pink = highlight colour only (Patrick): FAB, headline accent, small icons. Never card/base colour. */
+[data-palette="zero"][data-theme="club"] .ui-fab { background: var(--cta); color: #fff; box-shadow: 0 10px 28px color-mix(in srgb, var(--cta) 45%, transparent); }
+[data-palette="zero"][data-theme="club"] .ui-fab svg { color: #fff; }
+[data-palette="zero"][data-theme="club"] h1 span { color: var(--cta) !important; }
+[data-palette="zero"][data-theme="club"] main > div > section.bg-sky:first-child h1 span { color: color-mix(in srgb, var(--cta) 40%, #fff) !important; }
