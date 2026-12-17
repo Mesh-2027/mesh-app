@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SPOTS, CHALLENGES } from "../demo";
-import { BrandCard, DemoCard, Phone, SpotCard, SpotLogo, StampDemo } from "../parts";
+import { BrandCard, DemoCard, Phone, SpotCard, SpotLogo } from "../parts";
 import { SpotsMap } from "@/components/SpotsMap";
 
 const MAP_SPOTS = SPOTS.map((s) => ({ slug: s.slug, name: s.name, lat: s.lat, lng: s.lng, sub: `${s.disc} · ${s.district}` }));
@@ -121,12 +121,6 @@ export default function VariantD() {
           {SPOTS.map((s) => <SpotCard key={s.slug} spot={s} big />)}
         </div>
         <p className="mt-4 text-sm"><Link href="/spots" className="font-medium text-burgundy underline">Alle Spots auf der Karte →</Link></p>
-      </section>
-
-      <section className="px-0 py-2">
-        <p className="kicker text-center">Probier&apos;s aus</p>
-        <h2 className="mt-2 mb-6 text-center text-2xl font-bold">Füll deine erste Karte</h2>
-        <StampDemo />
       </section>
 
       <section className="-mx-4 bg-burgundy px-4 py-10 text-center text-white">
