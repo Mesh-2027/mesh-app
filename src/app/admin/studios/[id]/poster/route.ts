@@ -54,7 +54,6 @@ export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/p
   const u = await currentUser();
   if (!u || !isAdminEmail(u.email)) return new NextResponse("Forbidden", { status: 403 });
   const { id } = await ctx.params;
-  const variant = new URL(req.url).searchParams.get("v") || "a";
   const studio = await getStudio(id);
   if (!studio) return new NextResponse("Not found", { status: 404 });
 
@@ -76,15 +75,14 @@ export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/p
   const W = page.getWidth();
   const H = page.getHeight();
   const M = 36;
-  // Design variant (Patrick, Dec 17: the QR code must be the highlight). a = white page, b = blue page.
-  const blue = variant === "b";
-  const fg = blue ? WHITE : INK;
-  const sub = blue ? hex("#dfe6ff") : GREY;
-  if (blue) page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: BLUE });
+  // Patrick (Dec 17): the QR code is the highlight, on a fully blue page.
+  const fg = WHITE;
+  const sub = hex("#dfe6ff");
+  page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: BLUE });
 
   // Header: the Circuit name is the big title (Patrick: "Mach The Munich Circuit more prominent").
   const title = "The Munich Circuit";
-  centered(page, title, xbold, fit(title, xbold, 46, W - 2 * M), H - 74, blue ? WHITE : BLUE);
+  centered(page, title, xbold, fit(title, xbold, 46, W - 2 * M), H - 74, WHITE);
   centered(page, "Scan & hol dir deinen Stempel", bold, 18, H - 104, fg);
   centered(page, "Scan & collect your stamp", reg, 12, H - 122, sub);
 
@@ -95,7 +93,7 @@ export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/p
   const frame = size + 56;
   const fy = H - 146 - frame;
   const fx = (W - frame) / 2;
-  roundRect(page, fx, fy, frame, frame, 40, blue ? WHITE : BLUE);
+  roundRect(page, fx, fy, frame, frame, 40, WHITE);
   roundRect(page, fx + 14, fy + 14, frame - 28, frame - 28, 28, WHITE);
   page.drawImage(qr, { x: (W - size) / 2, y: fy + 28, width: size, height: size });
   const pillText = "SCAN ME";
@@ -117,7 +115,7 @@ export async function GET(req: Request, ctx: RouteContext<"/admin/studios/[id]/p
     const cell = Math.min(72, (W - 2 * M) / brands.length);
     const rowW = cell * brands.length;
     const by = M + 44;
-    if (blue) roundRect(page, M, by - 16, W - 2 * M, logo + 58, 20, WHITE);
+    roundRect(page, M, by - 16, W - 2 * M, logo + 58, 20, WHITE);
     centered(page, "MIT DABEI · BRANDS ON BOARD", bold, 8.5, by + logo + 24, GREY);
     for (const [i, b] of brands.entries()) {
       const cx = (W - rowW) / 2 + cell * i + cell / 2;
