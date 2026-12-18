@@ -84,14 +84,20 @@ export function LogoRow({ brands, studios, brandsLabel, spotsLabel }: { brands: 
   );
 }
 
-export function Steps({ items }: { items: { t: string; d: string }[] }) {
+export function Steps({ items, images }: { items: { t: string; d: string }[]; images?: string[] }) {
   return (
     <ol className="grid gap-3 sm:grid-cols-3">
       {items.map((s, i) => (
-        <li key={s.t} className="card">
+        <li key={s.t} className={images?.[i] ? "card overflow-hidden !p-0" : "card"}>
+          {images?.[i] && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={images[i]} alt="" className="aspect-[39/38] w-full object-cover" loading="lazy" />
+          )}
+          <div className={images?.[i] ? "p-5" : ""}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy font-extrabold text-white">{i + 1}</span>
           <h3 className="mt-3 font-extrabold">{s.t}</h3>
           <p className="mt-1 text-sm text-neutral-600">{s.d}</p>
+          </div>
         </li>
       ))}
     </ol>
