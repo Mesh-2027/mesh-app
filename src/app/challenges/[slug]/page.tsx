@@ -7,6 +7,7 @@ import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
+import { ScanStampCard } from "@/components/ScanStampCard";
 import { hideFinishedAction, joinAction, leaveAction } from "@/app/actions/user";
 import { instagramHandle } from "@/lib/instagram";
 
@@ -52,7 +53,13 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
       {mine && (
         <section className="card">
           <h2 className="mb-4 font-bold">{t.me.yourCard}</h2>
-          <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+          {!mine.enrollment.completed_at && c.active ? (
+            <ScanStampCard challengeSlug={c.slug} scanLabel={t.me.scan} scanner={t.scanner}>
+              <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+            </ScanStampCard>
+          ) : (
+            <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+          )}
           {mine.enrollment.completed_at && (
             <Link href={`/voucher/${c.slug}`} className="btn mt-4 w-full">{t.me.showVoucher}</Link>
           )}
