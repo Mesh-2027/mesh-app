@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/auth";
 import { getT } from "@/lib/i18n";
 import { contactAction } from "@/app/actions/contact";
 import { partnerCopy } from "@/lib/partnerCopy";
+import { PartnerForm } from "./PartnerForm";
 
 export const metadata = { title: "Kontakt – The Munich Circuit" };
 
@@ -12,12 +13,13 @@ export default async function ContactPage({ searchParams }: PageProps<"/kontakt"
   const c = t.contact;
   const user = await currentUser();
   const str = (v: unknown) => (typeof v === "string" ? v : "");
-  const email = str(sp.email) || user?.email || "";
-  // Coming from a partner page: start the message for them.
+  // Coming from a partner page: studios and brands get their own short form with nothing
+  // filled in (Patrick, Dec 18).
   const topic = str(sp.topic);
+  const partnerTopic = topic === "studio" || topic === "brand" ? topic : null;
   const pc = partnerCopy(lang);
-  const draft = topic === "studio" ? pc.studios.contactTopic : topic === "brand" ? pc.brands.contactTopic : "";
-  const name = str(sp.name) || (user ? `${user.first_name} ${user.last_name}`.trim() : "");
+  const email = str(sp.email) || (partnerTopic ? "" : user?.email || "");
+  const name = str(sp.name) || (partnerTopic || !user ? "" : `${user.first_name} ${user.last_name}`.trim());
 
   if (sp.sent) {
     return (
@@ -33,7 +35,17 @@ export default async function ContactPage({ searchParams }: PageProps<"/kontakt"
   }
 
   const error =
-    sp.error === "email" ? c.errorEmail : sp.error === "message" ? c.errorMessage : sp.error === "limit" ? c.errorLimit : sp.error === "send" ? c.errorSend : "";
+    sp.error === "email" ? c.errorEmail : sp.error === "message" ? c.errorMessage : sp.error === "limit" ? c.errorLimit : sp.error === "send" ? c.errorSend
+    : "";
+
+  if (partnerTopic) {
+    const f = partnerTopic === "brand" ? pc.brands.form : pc.studios.form;
+    const values = Object.fromEntries(Object.entries(sp).map(([k, x]) => [k, str(x)]));
+    return (
+      <PartnerForm topic={partnerTopic} f={f} c={c} optional={lang === "en" ? "(optional)" : "(optional)"}
+        brandTags={t.brandTags} values={values} error={sp.error === "partner" ? f.error : error} />
+    );
+  }
 
   return (
     <div className="mx-auto max-w-lg">
@@ -51,7 +63,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/kontakt"
         </div>
         <div>
           <label className="label" htmlFor="c-msg">{c.message} *</label>
-          <textarea id="c-msg" className="input min-h-36" name="message" required minLength={10} maxLength={5000} defaultValue={draft} />
+          <textarea id="c-msg" className="input min-h-36" name="message" required minLength={10} maxLength={5000}  />
         </div>
         {/* Honeypot for bots, hidden from people and screen readers. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

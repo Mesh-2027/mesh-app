@@ -69,7 +69,21 @@ const de = {
       { q: "Verliere ich Mitglieder an andere Studios?", a: "Nein. Die Challenges bringen Abwechslung in die Routine und ersetzen kein Studio. Deine Mitglieder sammeln auch bei dir Stempel und werden von den Marken belohnt." },
     ],
     finalTitle: "Mach dein Studio oder Run Club zum Partner-Spot.",
-    contactTopic: "Hi Patrick, ich möchte mit meinem Studio / Run Club Partner-Spot werden. ",
+    form: {
+      title: "Partner-Spot werden",
+      lead: "Erzähl uns kurz von deinem Studio oder Run Club. Wir melden uns per E-Mail und besprechen die nächsten Schritte.",
+      required: ["spot"],
+      fields: [
+        { name: "spot", label: "Name des Studios oder Run Clubs", kind: "text", auto: "organization" },
+        { name: "type", label: "Was bist du?", kind: "radio", options: ["Studio", "Run Club", "Anderes"] },
+        { name: "url", label: "Website", kind: "text", ph: "z. B. deinstudio.de", auto: "url" },
+        { name: "sports", label: "Was bietest du an?", kind: "text", ph: "z. B. Reformer Pilates, Yoga, Sauna" },
+        { name: "phone", label: "Telefonnummer", kind: "text", input: "tel", auto: "tel" },
+      ],
+      goal: "Was möchtest du erreichen?",
+      goalPh: "z. B. neue Gesichter, leere Kurse füllen, Rewards für Stammgäste",
+      error: "Bitte gib den Namen deines Studios oder Run Clubs an.",
+    } as PartnerForm,
   },
   brands: {
     kicker: "Für Brands",
@@ -130,9 +144,24 @@ const de = {
       { q: "Was muss ich liefern?", a: "Einen Gutscheincode. Optional einen Post, eine Story oder einen CRM-Push an deine lokale Audience." },
     ],
     finalTitle: "Starte deine Brand Challenge.",
-    contactTopic: "Hi Patrick, wir möchten als Brand eine Challenge starten. ",
+    form: {
+      title: "Brand Challenge anfragen",
+      lead: "Erzähl uns kurz von deiner Brand. Wir melden uns per E-Mail mit einem Vorschlag für deine Challenge.",
+      required: ["brand", "url"],
+      fields: [
+        { name: "brand", label: "Brand-Name", kind: "text", auto: "organization" },
+        { name: "url", label: "Website oder Shop-URL", kind: "text", ph: "z. B. deinebrand.de", auto: "url" },
+        { name: "category", label: "Produktkategorie", kind: "select", options: "brandTags" },
+      ],
+      goal: "Was möchtest du erreichen?",
+      goalPh: "z. B. Neukunden in München, Launch eines Produkts, Community aufbauen",
+      error: "Bitte gib den Namen deiner Brand und eure Website an.",
+    } as PartnerForm,
   },
 };
+
+export type FormField = { name: string; label: string; kind: "text" | "select" | "radio" | "checks"; ph?: string; auto?: string; input?: string; options?: string[] | "brandTags" };
+export type PartnerForm = { title: string; lead: string; required: string[]; fields: FormField[]; goal: string; goalPh: string; error: string };
 
 type PartnerCopy = typeof de;
 
@@ -203,7 +232,21 @@ const en: PartnerCopy = {
       { q: "Will I lose members to other studios?", a: "No. Challenges add variety to people's routine, they don't replace a studio. Your members collect stamps with you too and get rewarded by brands." },
     ],
     finalTitle: "Make your studio or run club a partner spot.",
-    contactTopic: "Hi Patrick, I'd like my studio / run club to become a partner spot. ",
+    form: {
+      title: "Become a partner spot",
+      lead: "Tell us a little about your studio or run club. We'll reply by email to talk about next steps.",
+      required: ["spot"],
+      fields: [
+        { name: "spot", label: "Studio or run club name", kind: "text", auto: "organization" },
+        { name: "type", label: "What are you?", kind: "radio", options: ["Studio", "Run club", "Other"] },
+        { name: "url", label: "Website", kind: "text", ph: "e.g. yourstudio.com", auto: "url" },
+        { name: "sports", label: "What do you offer?", kind: "text", ph: "e.g. reformer Pilates, yoga, sauna" },
+        { name: "phone", label: "Phone number", kind: "text", input: "tel", auto: "tel" },
+      ],
+      goal: "What do you want to achieve?",
+      goalPh: "e.g. new faces, filling empty classes, rewards for regulars",
+      error: "Please enter your studio or run club's name.",
+    },
   },
   brands: {
     kicker: "For brands",
@@ -264,7 +307,19 @@ const en: PartnerCopy = {
       { q: "What do I need to provide?", a: "A voucher code. Optionally a post, a story or a CRM push to your local audience." },
     ],
     finalTitle: "Launch your brand challenge.",
-    contactTopic: "Hi Patrick, we'd like to launch a brand challenge. ",
+    form: {
+      title: "Request a brand challenge",
+      lead: "Tell us a little about your brand. We'll reply by email with a proposal for your challenge.",
+      required: ["brand", "url"],
+      fields: [
+        { name: "brand", label: "Brand name", kind: "text", auto: "organization" },
+        { name: "url", label: "Website or shop URL", kind: "text", ph: "e.g. yourbrand.com", auto: "url" },
+        { name: "category", label: "Product category", kind: "select", options: "brandTags" },
+      ],
+      goal: "What do you want to achieve?",
+      goalPh: "e.g. new customers in Munich, a product launch, building community",
+      error: "Please enter your brand's name and website.",
+    },
   },
 };
 
