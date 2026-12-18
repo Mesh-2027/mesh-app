@@ -3,6 +3,7 @@ import { Anton, Inter, Plus_Jakarta_Sans, Roboto, Roboto_Slab } from "next/font/
 import Link from "next/link";
 import "./globals.css";
 import { getT } from "@/lib/i18n";
+import { partnerCopy } from "@/lib/partnerCopy";
 import { currentUser, isAdminEmail } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
 import { BottomNav } from "@/components/BottomNav";
@@ -62,10 +63,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             the footer at the end of the page, so Impressum / Kontakt / Datenschutz stay tappable. */}
         <BottomNav loggedIn={!!user} labels={t.nav} />
         <footer className="bg-ink pb-[env(safe-area-inset-bottom)] text-xs text-neutral-300">
-          <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-5 px-4 py-5">
-            <Link href="/impressum" className="py-2">{t.footer.impressum}</Link>
-            <Link href="/kontakt" className="py-2">{t.footer.contact}</Link>
-            <Link href="/datenschutz" className="py-2">{t.footer.privacy}</Link>
+          <div className="mx-auto max-w-3xl px-4 py-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-1">
+              <Link href="/partner/studios" className="py-2 text-base font-bold text-white">{partnerCopy(lang).footerStudios}</Link>
+              <Link href="/partner/brands" className="py-2 text-base font-bold text-white">{partnerCopy(lang).footerBrands}</Link>
+            </div>
+            <div className="mt-4 flex flex-col items-start border-t border-white/15 pt-3">
+              <Link href="/impressum" className="py-1.5">{t.footer.impressum}</Link>
+              <Link href="/datenschutz" className="py-1.5">{t.footer.privacy}</Link>
+              <Link href="/kontakt" className="py-1.5">{t.footer.contact}</Link>
+            </div>
           </div>
         </footer>
       </body>
