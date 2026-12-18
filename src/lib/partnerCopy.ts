@@ -119,7 +119,7 @@ const de = {
     compare: [
       { a: "Impressions im Feed, schnell weggescrollt", b: "Aktives Engagement über 6 Wochen" },
       { a: "Bezahlt pro Impression oder Klick", b: "Im Pilot bezahlt nur pro Conversion" },
-      { a: "Offline kaum messbar", b: "Funnel-Report von Reach bis Finisher" },
+      { a: "Und die Offline-Alternative (Events, Sampling) ist kaum messbar", b: "Offline und trotzdem messbar: Funnel-Report von Reach bis Finisher" },
       { a: "Breite Zielgruppe", b: "Opted-in, sportlich, lokal" },
     ],
     compareA: "Digitale Ads",
@@ -282,7 +282,7 @@ const en: PartnerCopy = {
     compare: [
       { a: "Impressions in the feed, scrolled past", b: "Active engagement over 6 weeks" },
       { a: "Paid per impression or click", b: "In the pilot, paid only per conversion" },
-      { a: "Offline hardly measurable", b: "Funnel report from reach to finishers" },
+      { a: "And the offline alternative (events, sampling) is hard to measure", b: "Offline and still measurable: funnel report from reach to finishers" },
       { a: "Broad audience", b: "Opted-in, active, local" },
     ],
     compareA: "Digital ads",
