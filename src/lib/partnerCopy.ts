@@ -107,7 +107,7 @@ const de = {
     funnelNote: "Damit wird das Ganze zu einem messbaren Full Funnel: Du siehst, wie viele deine Challenge gesehen, ihr beigetreten und sie geschafft haben.",
     spendKicker: "Voucher = Marketing Spend",
     spendTitle: "Dein Voucher ist kein klassischer Discount, sondern Marketing Spend.",
-    spendLead: "Wir legen den Voucher-Wert so fest, dass er zu deinem Ziel-ROAS passt. Planbar, und im Pilot entstehen Kosten nur, wenn ein Kunde konvertiert.",
+    spendLead: "Der Voucher geht nicht als Massen-Rabatt raus, sondern nur an eine geschlossene Community, die sich 6 Wochen lang aktiv mit deiner Marke beschäftigt hat. Du aktivierst Nachfrage, statt mit der Rabatt-Bazooka zu konvertieren. Den Wert legen wir passend zu deinem Ziel-ROAS fest: planbar, und im Pilot entstehen Kosten nur, wenn ein Kunde konvertiert.",
     calc: {
       roas: "Dein Ziel-ROAS",
       aov: "Ø Warenkorb",
@@ -270,7 +270,7 @@ const en: PartnerCopy = {
     funnelNote: "That makes it a measurable full funnel: you see how many people saw your challenge, joined it and finished it.",
     spendKicker: "Voucher = marketing spend",
     spendTitle: "Your voucher isn't a classic discount, it's marketing spend.",
-    spendLead: "We set the voucher value to match your target ROAS. Plannable, and in the pilot costs only arise when a customer converts.",
+    spendLead: "Your voucher doesn't go out as a mass discount. It only goes to a closed community that actively engaged with your brand for 6 weeks. You activate demand instead of converting with a discount bazooka. We set its value to match your target ROAS: plannable, and in the pilot costs only arise when a customer converts.",
     calc: {
       roas: "Your target ROAS",
       aov: "Avg. order value",
