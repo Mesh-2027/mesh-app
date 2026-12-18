@@ -92,19 +92,8 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         </section>
       )}
 
-      {/* Brand story box: cover photo with name + bio, the start of the story, links to profile and Instagram. */}
-      <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="relative block h-44 bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center"
-          style={c.brand_cover_id ? { backgroundImage: `url(/brands/${c.brand_slug}/media/${c.brand_cover_id})` } : undefined}>
-          <span className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/60" />
-          <span className="absolute inset-x-4 bottom-3 flex items-center gap-3 text-white">
-            <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={44} />
-            <span className="min-w-0">
-              <span className="slab block text-lg leading-tight font-extrabold">{c.brand_name}</span>
-              {tagline && <span className="block text-sm opacity-90">{tagline}</span>}
-            </span>
-          </span>
-        </Link>
+      {/* Brand story box: the cover photo now sits in the "Presented by" card at the top, so here only story + links. */}
+      <section className="rounded-2xl border border-neutral-200 bg-white">
         <div className="p-4">
           {about?.trim() && (
             <>
@@ -112,12 +101,12 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
               <p className="line-clamp-3 text-sm leading-relaxed">{about.replace(/\s+/g, " ")}</p>
             </>
           )}
-          <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
-            <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn flex-1 py-2.5 text-sm">
+          <div className={`flex flex-col gap-2 sm:flex-row ${about?.trim() ? "mt-4" : ""}`}>
+            <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn w-full sm:flex-1">
               {about?.trim() ? t.brand.readMore : t.brand.profile} <Arrow />
             </Link>
             {instagramHandle(c.brand_instagram || "") && (
-              <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline btn-sm gap-1.5">
+              <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline w-full gap-2 py-3.5 sm:w-auto sm:px-6">
                 <span className="inline-block h-3.5 w-3.5 rounded bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" />
                 {t.brand.follow}
               </a>
