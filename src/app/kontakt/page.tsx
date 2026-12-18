@@ -2,16 +2,21 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getT } from "@/lib/i18n";
 import { contactAction } from "@/app/actions/contact";
+import { partnerCopy } from "@/lib/partnerCopy";
 
 export const metadata = { title: "Kontakt – The Munich Circuit" };
 
 export default async function ContactPage({ searchParams }: PageProps<"/kontakt">) {
   const sp = await searchParams;
-  const { t } = await getT();
+  const { t, lang } = await getT();
   const c = t.contact;
   const user = await currentUser();
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const email = str(sp.email) || user?.email || "";
+  // Coming from a partner page: start the message for them.
+  const topic = str(sp.topic);
+  const pc = partnerCopy(lang);
+  const draft = topic === "studio" ? pc.studios.contactTopic : topic === "brand" ? pc.brands.contactTopic : "";
   const name = str(sp.name) || (user ? `${user.first_name} ${user.last_name}`.trim() : "");
 
   if (sp.sent) {
@@ -46,7 +51,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/kontakt"
         </div>
         <div>
           <label className="label" htmlFor="c-msg">{c.message} *</label>
-          <textarea id="c-msg" className="input min-h-36" name="message" required minLength={10} maxLength={5000} />
+          <textarea id="c-msg" className="input min-h-36" name="message" required minLength={10} maxLength={5000} defaultValue={draft} />
         </div>
         {/* Honeypot for bots, hidden from people and screen readers. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
