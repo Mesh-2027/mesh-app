@@ -22,9 +22,9 @@ const de = {
   contactNote: "Schreib uns kurz, wir melden uns innerhalb eines Tages.",
   studios: {
     kicker: "Für Studios & Run Clubs",
-    titleA: "Stell dir vor, Marken bezahlen dir ",
+    titleA: "Stell dir vor, Marken bringen ",
     titleB: "neue Besucher",
-    titleC: " für dein Studio oder Run Club.",
+    titleC: " in dein Studio oder deinen Run Club.",
     lead: "Consumer Brands wie Drinks, Snacks oder Sportswear sponsern 6-wöchige Challenges und belohnen Leute mit einem Gutschein fürs Ausprobieren neuer Studios und Run Clubs. Du bekommst neue Gesichter, deine Mitglieder Belohnungen, und dich kostet es nichts.",
     badge: "€0 Gebühr · keine Provision",
     problems: [
@@ -185,7 +185,7 @@ const en: PartnerCopy = {
   contactNote: "Drop us a line and we'll get back to you within a day.",
   studios: {
     kicker: "For studios & run clubs",
-    titleA: "Imagine brands paying for ",
+    titleA: "Imagine brands bringing ",
     titleB: "new visitors",
     titleC: " to your studio or run club.",
     lead: "Consumer brands like drinks, snacks or sportswear sponsor 6-week challenges and reward people with a voucher for trying new studios and run clubs. You get new faces, your members get rewards, and it costs you nothing.",
