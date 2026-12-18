@@ -31,7 +31,6 @@ export default async function StudioPartnerPage() {
       <section>
         <SectionTitle kicker={s.vsKicker} title={<>{s.vsTitleA}<span className="text-burgundy">{s.vsTitleB}</span></>} />
         <CompareTable a={s.vsA} b={s.vsB} rows={s.vs} />
-        <p className="mt-4 text-sm text-neutral-600">{s.vsNote}</p>
       </section>
 
       <section id="how" className="scroll-mt-20">
