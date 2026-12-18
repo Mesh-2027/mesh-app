@@ -31,16 +31,16 @@ export function SignupForm({ t, next }: { t: T; next: string }) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="label" htmlFor="age_range">{t.ageRange}</label>
-          <select className="input" id="age_range" name="age_range" defaultValue={v.age_range || ""} required>
-            <option value="" disabled>{t.choose}</option>
+          <label className="label" htmlFor="age_range">{t.ageRange} <span className="font-normal text-neutral-500">(optional)</span></label>
+          <select className="input" id="age_range" name="age_range" defaultValue={v.age_range || ""}>
+            <option value="">{t.choose}</option>
             {Object.entries(t.ages).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </select>
         </div>
         <div>
-          <label className="label" htmlFor="gender">{t.gender}</label>
-          <select className="input" id="gender" name="gender" defaultValue={v.gender || ""} required>
-            <option value="" disabled>{t.choose}</option>
+          <label className="label" htmlFor="gender">{t.gender} <span className="font-normal text-neutral-500">(optional)</span></label>
+          <select className="input" id="gender" name="gender" defaultValue={v.gender || ""}>
+            <option value="">{t.choose}</option>
             {Object.entries(t.genders).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </select>
         </div>

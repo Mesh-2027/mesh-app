@@ -29,7 +29,7 @@ export default async function Datenschutz() {
 
       <h2>3. Welche Daten wir verarbeiten</h2>
       <ul>
-        <li><strong>Anmeldung:</strong> Vorname, Nachname, E-Mail-Adresse, Altersgruppe, Geschlecht, Zeitpunkt deiner Einwilligung, Sprache.</li>
+        <li><strong>Anmeldung:</strong> Vorname, Nachname, E-Mail-Adresse, Altersgruppe und Geschlecht (freiwillig), Zeitpunkt deiner Einwilligung, Sprache.</li>
         <li><strong>Herkunft der Anmeldung:</strong> über welchen Partner-Link (z. B. Studio- oder Marken-QR-Code) du zu uns gekommen bist.</li>
         <li><strong>Teilnahme:</strong> gewählte Challenges, Check-ins (Spot, Datum, Uhrzeit, zugeordnete Challenge), deine Antwort auf „Zum ersten Mal hier?“, Abschluss und zugeteilter Gutscheincode.</li>
         <li><strong>Nutzungsereignisse:</strong> z. B. Anmeldung, Login, Challenge beigetreten, Gutschein angesehen (mit Zeitpunkt), um den Ablauf der Challenge auszuwerten.</li>
@@ -39,7 +39,7 @@ export default async function Datenschutz() {
       <h2>4. Zwecke und Rechtsgrundlagen</h2>
       <ul>
         <li>Durchführung der Challenge, Login per E-Mail-Link, Stempelkarte und Versand des Gutscheins: Art. 6 Abs. 1 lit. b DSGVO (Teilnahme) sowie deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO.</li>
-        <li>Altersgruppe, Geschlecht und Herkunft der Anmeldung für anonyme Auswertungen: deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO.</li>
+        <li>Altersgruppe und Geschlecht (freiwillig, nur wenn angegeben) sowie Herkunft der Anmeldung für anonyme Auswertungen: deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO.</li>
         <li>Sicherer Betrieb der Website (Server-Logs): berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO.</li>
       </ul>
       <p>Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail an uns widerrufen.</p>

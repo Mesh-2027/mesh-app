@@ -28,7 +28,7 @@ export async function signup(_: FormState, form: FormData): Promise<FormState> {
     ["first_name", "last_name", "email", "age_range", "gender", "next"].map((k) => [k, String(form.get(k) || "").trim()]),
   );
   v.email = v.email.toLowerCase();
-  if (!v.first_name || !v.last_name || !v.email || !v.age_range || !v.gender) return { error: t.auth.errors.required, values: v };
+  if (!v.first_name || !v.last_name || !v.email) return { error: t.auth.errors.required, values: v };
   if (!EMAIL_RE.test(v.email)) return { error: t.auth.errors.email, values: v };
   if (form.get("consent") !== "on") return { error: t.auth.errors.consent, values: v };
 
@@ -41,7 +41,7 @@ export async function signup(_: FormState, form: FormData): Promise<FormState> {
     `insert into profiles (email, first_name, last_name, age_range, gender, consent_at, ref, lang)
      values ($1, $2, $3, $4, $5, now(), $6, $7)
      on conflict (email) do update set email = excluded.email returning id`,
-    [v.email, v.first_name, v.last_name, v.age_range, v.gender, ref, lang],
+    [v.email, v.first_name, v.last_name, v.age_range || null, v.gender || null, ref, lang],
   );
   await track(created!.id, "signup", { ref });
   return sendLink(created!.id, v.email, v.first_name, next);
