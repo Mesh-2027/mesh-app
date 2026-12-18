@@ -51,9 +51,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               )}
               <a
                 href={`/lang?l=${lang === "de" ? "en" : "de"}`}
-                className="rounded-md border border-neutral-300 px-2 py-0.5 text-xs font-bold uppercase"
+                aria-label={lang === "de" ? "English" : "Deutsch"}
+                title={lang === "de" ? "English" : "Deutsch"}
+                className="flex items-center"
               >
-                {lang === "de" ? "EN" : "DE"}
+                {lang === "de" ? <FlagGB /> : <FlagDE />}
               </a>
             </nav>
           </div>
@@ -77,5 +79,32 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
       </body>
     </html>
+  );
+}
+
+// Inline SVG flags: emoji flags don't render on Windows.
+function FlagDE() {
+  return (
+    <svg viewBox="0 0 5 3" className="h-4 w-[27px] overflow-hidden rounded-[3px] ring-1 ring-black/10" aria-hidden>
+      <rect width="5" height="1" y="0" fill="#000" />
+      <rect width="5" height="1" y="1" fill="#DD0000" />
+      <rect width="5" height="1" y="2" fill="#FFCE00" />
+    </svg>
+  );
+}
+
+function FlagGB() {
+  return (
+    <svg viewBox="0 0 60 30" preserveAspectRatio="none" className="h-4 w-[27px] overflow-hidden rounded-[3px] ring-1 ring-black/10" aria-hidden>
+      <clipPath id="gb-s"><path d="M0,0 v30 h60 v-30 z" /></clipPath>
+      <clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+      <g clipPath="url(#gb-s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+        <path d="M0,0 L60,30 M60,0 L0,30" clipPath="url(#gb-t)" stroke="#C8102E" strokeWidth="4" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+      </g>
+    </svg>
   );
 }
