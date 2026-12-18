@@ -7,6 +7,7 @@ import { fill, getT, loc } from "@/lib/i18n";
 import { userOverview } from "@/lib/progress";
 import { BrandMark } from "@/components/BrandMark";
 import { StampCard } from "@/components/StampCard";
+import { ScanStampCard } from "@/components/ScanStampCard";
 import { hideFinishedAction, joinAction, leaveAction } from "@/app/actions/user";
 import { instagramHandle } from "@/lib/instagram";
 
@@ -31,14 +32,20 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-4 block text-xs font-bold uppercase tracking-widest text-burgundy hover:underline">{c.brand_name}</Link>
         <h1 className="mt-1 text-3xl font-extrabold">{loc(c, "title", lang)}</h1>
         <p className="mt-3">{loc(c, "description", lang)}</p>
-        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 transition hover:bg-white">
-          <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={32} />
-          <span className="min-w-0 flex-1 text-sm leading-tight">
-            <span className="block text-xs text-neutral-600">{t.brand.presentedBy}</span>
-            <span className="font-bold">{c.brand_name}</span>
-            {instagramHandle(c.brand_instagram || "") && <span className="text-neutral-600"> · @{instagramHandle(c.brand_instagram || "")}</span>}
+        {/* "Presented by": a small cover-photo card like the brand story box (Patrick, Dec 18). */}
+        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`}
+          className="group relative mt-5 block h-32 overflow-hidden rounded-2xl bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center shadow-sm transition hover:shadow-md"
+          style={c.brand_cover_id ? { backgroundImage: `url(/brands/${c.brand_slug}/media/${c.brand_cover_id})` } : undefined}>
+          <span className="absolute inset-0 bg-gradient-to-b from-transparent from-20% to-black/65" />
+          <span className="absolute inset-x-3 bottom-3 flex items-center gap-3 text-white">
+            <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={40} />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block text-[11px] opacity-85">{t.brand.presentedBy}</span>
+              <span className="block truncate font-extrabold">{c.brand_name}{instagramHandle(c.brand_instagram || "") && <span className="font-medium opacity-85"> · @{instagramHandle(c.brand_instagram || "")}</span>}</span>
+              {tagline && <span className="block truncate text-xs opacity-90">{tagline}</span>}
+            </span>
+            <Arrow className="text-lg text-white transition group-hover:translate-x-0.5" />
           </span>
-          <Arrow className="text-lg text-burgundy" />
         </Link>
         {!mine && c.active && (
           <form action={joinAction} className="mt-5">
@@ -52,7 +59,13 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
       {mine && (
         <section className="card">
           <h2 className="mb-4 font-bold">{t.me.yourCard}</h2>
-          <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+          {!mine.enrollment.completed_at && c.active ? (
+            <ScanStampCard challengeSlug={c.slug} scanLabel={t.me.scan} scanner={t.scanner}>
+              <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+            </ScanStampCard>
+          ) : (
+            <StampCard progress={mine.progress} stamps={mine.stamps} labels={{ stamps: t.me.stamps, spots: t.me.spots, disc: t.disc }} />
+          )}
           {mine.enrollment.completed_at && (
             <Link href={`/voucher/${c.slug}`} className="btn mt-4 w-full">{t.me.showVoucher}</Link>
           )}
@@ -79,19 +92,8 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         </section>
       )}
 
-      {/* Brand story box: cover photo with name + bio, the start of the story, links to profile and Instagram. */}
-      <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="relative block h-44 bg-gradient-to-br from-sky to-burgundy/60 bg-cover bg-center"
-          style={c.brand_cover_id ? { backgroundImage: `url(/brands/${c.brand_slug}/media/${c.brand_cover_id})` } : undefined}>
-          <span className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-black/60" />
-          <span className="absolute inset-x-4 bottom-3 flex items-center gap-3 text-white">
-            <BrandMark name={c.brand_name || ""} logo={c.brand_logo} size={44} />
-            <span className="min-w-0">
-              <span className="slab block text-lg leading-tight font-extrabold">{c.brand_name}</span>
-              {tagline && <span className="block text-sm opacity-90">{tagline}</span>}
-            </span>
-          </span>
-        </Link>
+      {/* Brand story box: the cover photo now sits in the "Presented by" card at the top, so here only story + links. */}
+      <section className="rounded-2xl border border-neutral-200 bg-white">
         <div className="p-4">
           {about?.trim() && (
             <>
@@ -99,12 +101,12 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
               <p className="line-clamp-3 text-sm leading-relaxed">{about.replace(/\s+/g, " ")}</p>
             </>
           )}
-          <div className={`flex gap-2 ${about?.trim() ? "mt-4" : ""}`}>
-            <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn flex-1 py-2.5 text-sm">
+          <div className={`flex flex-col gap-2 sm:flex-row ${about?.trim() ? "mt-4" : ""}`}>
+            <Link href={`/brands/${c.brand_slug}?from=${c.slug}`} className="btn w-full sm:flex-1">
               {about?.trim() ? t.brand.readMore : t.brand.profile} <Arrow />
             </Link>
             {instagramHandle(c.brand_instagram || "") && (
-              <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline btn-sm gap-1.5">
+              <a href={`/brands/${c.brand_slug}/go?to=instagram`} target="_blank" rel="noopener" className="btn-outline w-full gap-2 py-3.5 sm:w-auto sm:px-6">
                 <span className="inline-block h-3.5 w-3.5 rounded bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" />
                 {t.brand.follow}
               </a>
