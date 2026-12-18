@@ -32,9 +32,9 @@ export function Problems({ label, items, dark = false }: { label: string; items:
       <div className="grid gap-3 sm:grid-cols-3">
         {items.map((p) => (
           <div key={p.t} className="rounded-2xl p-4"
-            style={dark ? { background: "rgb(255 255 255 / 0.07)", border: "1px solid rgb(255 255 255 / 0.15)", color: "#fff" } : { background: "#fff", color: "var(--color-ink)" }}>
+            style={{ background: "#fff", color: "var(--color-ink)" }}>
             <div className="font-extrabold leading-snug">{p.t}</div>
-            <div className="mt-1 text-sm" style={{ color: dark ? "rgb(255 255 255 / 0.75)" : "#525252" }}>{p.d}</div>
+            <div className="mt-1 text-sm" style={{ color: "#525252" }}>{p.d}</div>
           </div>
         ))}
       </div>
