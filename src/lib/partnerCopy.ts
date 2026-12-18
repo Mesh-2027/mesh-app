@@ -42,8 +42,8 @@ const de = {
     vsB: "The Munich Circuit",
     vs: [
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdient nur, wenn Leute wirklich zu dir kommen" },
-      { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
-      { a: "Die App hat keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
+      { a: "Je weniger Check-Ins, desto besser für Aggregatoren", b: "Je mehr Besuche, desto besser für alle" },
+      { a: "Aggregatoren haben keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
       { a: "Bedienen sich an deiner Marge", b: "Hilft dir, Brand Activations im Studio zu gewinnen" },
       { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
     ],
@@ -118,8 +118,8 @@ const de = {
     compareTitle: "Digitale Ads vs. Brand Challenges",
     compare: [
       { a: "Impressions im Feed, schnell weggescrollt", b: "Aktives Engagement über 6 Wochen" },
-      { a: "Bezahlt pro Impression oder Klick", b: "Im Pilot bezahlt nur pro Conversion" },
-      { a: "Offline kaum messbar", b: "Funnel-Report von Reach bis Finisher" },
+      { a: "Kosten pro Impression oder Klick", b: "Im Pilot: Kosten nur pro Conversion" },
+      { a: "Offline-Events sind One-offs, der Spillover auf Digital kaum messbar", b: "Offline und trotzdem messbar: Funnel-Report von Reach bis Finisher" },
       { a: "Breite Zielgruppe", b: "Opted-in, sportlich, lokal" },
     ],
     compareA: "Digitale Ads",
@@ -205,8 +205,8 @@ const en: PartnerCopy = {
     vsB: "The Munich Circuit",
     vs: [
       { a: "Earn on memberships, even when nobody trains", b: "Earns only when people actually come to you" },
-      { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
-      { a: "The app has no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
+      { a: "Fewer check-ins are better for aggregators", b: "More visits are better for everyone" },
+      { a: "Aggregators have no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
       { a: "Take a cut of your margin", b: "Helps you win brand activations at your studio" },
       { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
     ],
@@ -281,8 +281,8 @@ const en: PartnerCopy = {
     compareTitle: "Digital ads vs. brand challenges",
     compare: [
       { a: "Impressions in the feed, scrolled past", b: "Active engagement over 6 weeks" },
-      { a: "Paid per impression or click", b: "In the pilot, paid only per conversion" },
-      { a: "Offline hardly measurable", b: "Funnel report from reach to finishers" },
+      { a: "Cost per impression or click", b: "In the pilot: cost only per conversion" },
+      { a: "Offline events are one-offs, their spillover to digital hard to measure", b: "Offline and still measurable: funnel report from reach to finishers" },
       { a: "Broad audience", b: "Opted-in, active, local" },
     ],
     compareA: "Digital ads",
