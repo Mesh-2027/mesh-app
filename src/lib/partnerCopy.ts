@@ -39,12 +39,13 @@ const de = {
     vsTitleB: "Wir verdienen, wenn mehr Leute zu dir kommen.",
     vsA: "Aggregatoren",
     vsB: "Brand Challenges",
+    vsNote: "Kein Entweder-oder: Brand Challenges laufen on top. Gäste können weiter über Wellpass, USC & Co. einchecken und sammeln trotzdem Stempel.",
     vs: [
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdienen nur, wenn Leute wirklich zu dir kommen" },
       { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
-      { a: "Du gibst Marge pro Besuch ab", b: "Marken zahlen, dich kostet es nichts" },
+      { a: "Bringen Besuche, aber du gibst pro Besuch Marge ab", b: "Mehr Auslastung und neue Gesichter on top, bezahlt von Marken" },
       { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
-      { a: "Leute kommen, weil es im Abo drin ist", b: "Leute kommen, um etwas Neues auszuprobieren" },
+      { a: "Deine Stammgäste bekommen nichts extra", b: "Rewards für deine Stammgäste, auch wenn sie über Wellpass & Co. kommen" },
     ],
     steps: [
       { t: "Schild mit QR-Code an den Empfang", d: "Wir schicken dir ein Schild für Empfang oder Treffpunkt. Kein Setup, keine Anbindung an dein Buchungssystem." },
@@ -157,12 +158,13 @@ const en: PartnerCopy = {
     vsTitleB: "We earn when more people come to you.",
     vsA: "Aggregators",
     vsB: "Brand challenges",
+    vsNote: "Not either-or: brand challenges run on top. Guests can keep checking in via Wellpass, USC & co. and still collect stamps.",
     vs: [
       { a: "Earn on memberships, even when nobody trains", b: "Earn only when people actually come to you" },
       { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
-      { a: "You give up margin on every visit", b: "Brands pay, it costs you nothing" },
+      { a: "Bring visits, but you give up margin on each one", b: "More bookings and new faces on top, paid for by brands" },
       { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
-      { a: "People come because it's in the plan", b: "People come to try something new" },
+      { a: "Your regulars get nothing extra", b: "Rewards for your regulars, even when they come via Wellpass & co." },
     ],
     steps: [
       { t: "A QR sign at your front desk", d: "We send you a sign for your reception or meeting point. No setup, no link to your booking system." },
