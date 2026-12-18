@@ -89,7 +89,7 @@ const de = {
     kicker: "Für Brands",
     titleA: "Stell dir vor, ",
     titleB: "Community Marketing skaliert",
-    titleC: " und ist so messbar wie deine Ads.",
+    titleC: " und ist so messbar wie deine Meta Ads.",
     lead: "Ein messbarer Full Funnel in Studios und Run Clubs: Die App lässt Nutzer Brand Challenges entdecken, einer Challenge beitreten und schließlich über deinen Voucher konvertieren. Keine one-off Aktivierung an einem Spot, sondern messbares Engagement über verschiedene Spots hinweg.",
     badge: "Im Pilot: Kosten nur, wenn ein Kunde konvertiert",
     problems: [
@@ -252,7 +252,7 @@ const en: PartnerCopy = {
     kicker: "For brands",
     titleA: "Imagine ",
     titleB: "community marketing that scales",
-    titleC: " and is as measurable as your ads.",
+    titleC: " and is as measurable as your Meta ads.",
     lead: "A measurable full funnel in studios and run clubs: the app lets people discover brand challenges, join one and finally convert through your voucher. Not a one-off activation at one spot, but measurable engagement across many spots.",
     badge: "In the pilot: you only pay when a customer converts",
     problems: [
