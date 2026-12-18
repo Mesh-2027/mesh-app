@@ -45,6 +45,7 @@ const de = {
       { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
       { a: "Die App hat keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
       { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
+      { a: "Bedienen sich an deiner Marge", b: "Helfen dir, Brand Activations im Studio zu gewinnen" },
     ],
     steps: [
       { t: "Schild mit QR-Code an den Empfang", d: "Wir schicken dir ein Schild für Empfang oder Treffpunkt. Kein Setup, keine Anbindung an dein Buchungssystem." },
@@ -178,6 +179,7 @@ const en: PartnerCopy = {
       { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
       { a: "The app has no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
       { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
+      { a: "Take a cut of your margin", b: "Help you win brand activations at your studio" },
     ],
     steps: [
       { t: "A QR sign at your front desk", d: "We send you a sign for your reception or meeting point. No setup, no link to your booking system." },
