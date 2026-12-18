@@ -39,7 +39,7 @@ const de = {
     vsTitleA: "Aggregatoren verdienen, wenn niemand kommt. ",
     vsTitleB: "Wir verdienen, wenn mehr Leute zu dir kommen.",
     vsA: "Aggregatoren",
-    vsB: "Brand Challenges",
+    vsB: "The Munich Circuit",
     vs: [
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdienen nur, wenn Leute wirklich zu dir kommen" },
       { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
@@ -173,7 +173,7 @@ const en: PartnerCopy = {
     vsTitleA: "Aggregators earn when nobody shows up. ",
     vsTitleB: "We earn when more people come to you.",
     vsA: "Aggregators",
-    vsB: "Brand challenges",
+    vsB: "The Munich Circuit",
     vs: [
       { a: "Earn on memberships, even when nobody trains", b: "Earn only when people actually come to you" },
       { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
