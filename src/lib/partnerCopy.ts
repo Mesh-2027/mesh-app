@@ -44,8 +44,8 @@ const de = {
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdient nur, wenn Leute wirklich zu dir kommen" },
       { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
       { a: "Die App hat keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
-      { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
       { a: "Bedienen sich an deiner Marge", b: "Hilft dir, Brand Activations im Studio zu gewinnen" },
+      { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
     ],
     steps: [
       { t: "Schild mit QR-Code an den Empfang", d: "Wir schicken dir ein Schild für Empfang oder Treffpunkt. Kein Setup, keine Anbindung an dein Buchungssystem." },
@@ -137,7 +137,7 @@ const de = {
     faq: [
       { q: "Was kostet eine Brand Challenge?", a: "Im Pilot gibt es keine Kampagnengebühr. Kosten entstehen nur, wenn ein Kunde deinen Voucher in deinem Shop einlöst." },
       { q: "Wie wird der Voucher-Wert festgelegt?", a: "Nach deinem Ø Warenkorb, deiner Marge und deinem Ziel-ROAS. Beispiel: Ein Ziel-ROAS von 4 entspricht einem Voucher-Wert von 25 %." },
-      { q: "Ist das nicht einfach ein Rabatt?", a: "Nein. Den Voucher bekommt nur, wer 6 Wochen lang aktiv deine Challenge gemacht hat. Er ist Marketing Spend für eine Conversion, kein Discount für alle." },
+      { q: "Ist das nicht einfach ein Rabatt?", a: "Nein. Ein reiner Rabatt ist Discounting: kurzfristig, für alle, und am Ende bleibt nur weniger Marge. Das hier ist Marketing über den ganzen Funnel, in einer aktiven und zahlungsbereiten Zielgruppe: Leute entdecken deine Marke, treten deiner Challenge bei und beschäftigen sich 6 Wochen lang aktiv mit ihr. Der Voucher ist nur der letzte Schritt, die Conversion, für eine geschlossene Gruppe, die bis zum Schluss dabei war." },
       { q: "Wer macht bei den Challenges mit?", a: "Sportliche Leute aus Studios und Run Clubs in deiner Stadt, die aktiv deiner Challenge beitreten. Also opted-in statt nur gescrollt." },
       { q: "Kann ich die Challenge auf meine Zielgruppe zuschneiden?", a: "Ja. Jede Brand hat ihre eigene Challenge, mit Sportarten und Mindestanzahlen, die zu deiner Zielgruppe passen." },
       { q: "Was messt ihr, was messe ich?", a: "Wir messen den Funnel von Impressions über Beitritte bis zu den Finishern und teilen Audience Insights. Die Einlösungen siehst du über deinen Code im eigenen Shop." },
@@ -207,8 +207,8 @@ const en: PartnerCopy = {
       { a: "Earn on memberships, even when nobody trains", b: "Earns only when people actually come to you" },
       { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
       { a: "The app has no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
-      { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
       { a: "Take a cut of your margin", b: "Helps you win brand activations at your studio" },
+      { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
     ],
     steps: [
       { t: "A QR sign at your front desk", d: "We send you a sign for your reception or meeting point. No setup, no link to your booking system." },
@@ -300,7 +300,7 @@ const en: PartnerCopy = {
     faq: [
       { q: "What does a brand challenge cost?", a: "There's no campaign fee in the pilot. You only pay when a customer redeems your voucher in your shop." },
       { q: "How is the voucher value set?", a: "Based on your average order value, margin and target ROAS. Example: a target ROAS of 4 equals a 25% voucher." },
-      { q: "Isn't this just a discount?", a: "No. Only people who actively completed your challenge over 6 weeks get the voucher. It's marketing spend for a conversion, not a discount for everyone." },
+      { q: "Isn't this just a discount?", a: "No. A plain discount is discounting: short-term, for everyone, and all you're left with is less margin. This is marketing across the full funnel, in an active audience that's willing to spend: people discover your brand, join your challenge and actively engage with it for 6 weeks. The voucher is only the last step, the conversion, for a closed group that stayed until the end." },
       { q: "Who takes part in the challenges?", a: "Active people from studios and run clubs in your city who actively join your challenge. Opted-in, not just scrolled past." },
       { q: "Can I tailor the challenge to my target group?", a: "Yes. Every brand has its own challenge, with disciplines and minimums that fit your target group." },
       { q: "What do you measure, what do I measure?", a: "We measure the funnel from impressions to joins to finishers and share audience insights. You see redemptions through your code in your own shop." },

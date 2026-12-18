@@ -35,7 +35,7 @@ export default async function StudioPartnerPage() {
 
       <section id="how" className="scroll-mt-20">
         <SectionTitle kicker={s.solutionKicker} title={<>{s.solutionTitle}<span className="text-burgundy">{s.solutionHl}</span></>} />
-        <Steps items={s.steps} />
+        <Steps items={s.steps} images={["/partner/studio-step1.webp", "/partner/studio-step2.webp", "/partner/studio-step3.webp"]} />
       </section>
 
       <section>
