@@ -72,17 +72,17 @@ const de = {
     form: {
       title: "Partner-Spot werden",
       lead: "Erzähl uns kurz von deinem Studio oder Run Club. Wir melden uns per E-Mail und besprechen die nächsten Schritte.",
-      required: ["spot", "url"],
+      required: ["spot"],
       fields: [
         { name: "spot", label: "Name des Studios oder Run Clubs", kind: "text", auto: "organization" },
         { name: "type", label: "Was bist du?", kind: "radio", options: ["Studio", "Run Club", "Anderes"] },
-        { name: "url", label: "Website oder Google-Maps-Link", kind: "text", ph: "z. B. deinstudio.de", auto: "url" },
+        { name: "url", label: "Website", kind: "text", ph: "z. B. deinstudio.de", auto: "url" },
         { name: "sports", label: "Was bietest du an?", kind: "text", ph: "z. B. Reformer Pilates, Yoga, Sauna" },
-        { name: "aggregators", label: "Bist du bei Wellpass, USC & Co.?", kind: "checks", options: ["Wellpass", "Urban Sports Club", "ClassPass", "Nein"] },
+        { name: "phone", label: "Telefonnummer", kind: "text", input: "tel", auto: "tel" },
       ],
       goal: "Was möchtest du erreichen?",
       goalPh: "z. B. neue Gesichter, leere Kurse füllen, Rewards für Stammgäste",
-      error: "Bitte gib den Namen deines Studios oder Run Clubs und einen Link an.",
+      error: "Bitte gib den Namen deines Studios oder Run Clubs an.",
     } as PartnerForm,
   },
   brands: {
@@ -160,7 +160,7 @@ const de = {
   },
 };
 
-export type FormField = { name: string; label: string; kind: "text" | "select" | "radio" | "checks"; ph?: string; auto?: string; options?: string[] | "brandTags" };
+export type FormField = { name: string; label: string; kind: "text" | "select" | "radio" | "checks"; ph?: string; auto?: string; input?: string; options?: string[] | "brandTags" };
 export type PartnerForm = { title: string; lead: string; required: string[]; fields: FormField[]; goal: string; goalPh: string; error: string };
 
 type PartnerCopy = typeof de;
@@ -235,17 +235,17 @@ const en: PartnerCopy = {
     form: {
       title: "Become a partner spot",
       lead: "Tell us a little about your studio or run club. We'll reply by email to talk about next steps.",
-      required: ["spot", "url"],
+      required: ["spot"],
       fields: [
         { name: "spot", label: "Studio or run club name", kind: "text", auto: "organization" },
         { name: "type", label: "What are you?", kind: "radio", options: ["Studio", "Run club", "Other"] },
-        { name: "url", label: "Website or Google Maps link", kind: "text", ph: "e.g. yourstudio.com", auto: "url" },
+        { name: "url", label: "Website", kind: "text", ph: "e.g. yourstudio.com", auto: "url" },
         { name: "sports", label: "What do you offer?", kind: "text", ph: "e.g. reformer Pilates, yoga, sauna" },
-        { name: "aggregators", label: "Are you on Wellpass, USC & co.?", kind: "checks", options: ["Wellpass", "Urban Sports Club", "ClassPass", "No"] },
+        { name: "phone", label: "Phone number", kind: "text", input: "tel", auto: "tel" },
       ],
       goal: "What do you want to achieve?",
       goalPh: "e.g. new faces, filling empty classes, rewards for regulars",
-      error: "Please enter your studio or run club's name and a link.",
+      error: "Please enter your studio or run club's name.",
     },
   },
   brands: {

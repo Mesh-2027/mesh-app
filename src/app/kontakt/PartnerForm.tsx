@@ -51,7 +51,7 @@ export function PartnerForm(props: {
                   {opts.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               ) : (
-                <input id={id} className="input" name={x.name} required={f.required.includes(x.name)} maxLength={300}
+                <input id={id} className="input" type={x.input || "text"} name={x.name} required={f.required.includes(x.name)} maxLength={300}
                   placeholder={x.ph} defaultValue={v[x.name] || ""} autoComplete={x.auto} />
               )}
             </div>
