@@ -5,6 +5,7 @@ import { currentUser, track } from "@/lib/auth";
 import { q, q1 } from "@/lib/db";
 import { CONTACT_TO } from "@/lib/legal";
 import { sendMail } from "@/lib/mail";
+import { partnerCopy } from "@/lib/partnerCopy";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -15,26 +16,24 @@ export async function contactAction(form: FormData) {
   const name = String(form.get("name") || "").trim().slice(0, 120);
   const email = String(form.get("email") || "").trim().slice(0, 200);
   let message = String(form.get("message") || "").trim().slice(0, 5000);
-  const isBrand = form.get("topic") === "brand";
-  const field = (k: string, max = 300) => String(form.get(k) || "").trim().slice(0, max);
-  const brand = { brand: field("brand", 120), url: field("url"), instagram: field("instagram", 120), category: field("category", 60), munich: field("munich", 30), role: field("role", 120) };
+  // Partner request forms (studios / brands): extra fields, collected into the message.
+  const topic = form.get("topic");
+  const pf = topic === "brand" ? partnerCopy("de").brands.form : topic === "studio" ? partnerCopy("de").studios.form : null;
+  const extra = pf
+    ? pf.fields.map((x) => ({ x, value: form.getAll(x.name).map((v) => String(v).trim().slice(0, 300)).filter(Boolean).join(", ") }))
+    : [];
   // Keep what they typed when the form comes back with an error.
-  const keepParams = new URLSearchParams({ email, name, ...(isBrand ? { topic: "brand", ...brand, message } : {}) });
+  const keepParams = new URLSearchParams({ email, name, ...(pf ? { topic: String(topic), message, ...Object.fromEntries(extra.map((e) => [e.x.name, e.value])) } : {}) });
   const keep = `&${keepParams.toString()}`;
   if (!EMAIL_RE.test(email)) redirect(`/kontakt?error=email${keep}`);
-  if (isBrand) {
-    if (!brand.brand || !brand.url) redirect(`/kontakt?error=brand${keep}`);
+  if (pf) {
+    if (extra.some((e) => pf.required.includes(e.x.name) && !e.value)) redirect(`/kontakt?error=partner${keep}`);
     message = [
-      `Brand-Anfrage`,
-      `Brand: ${brand.brand}`,
-      `Website: ${brand.url}`,
-      brand.instagram ? `Instagram: ${brand.instagram}` : null,
-      brand.category ? `Kategorie: ${brand.category}` : null,
-      brand.munich ? `Schon in München aktiv: ${brand.munich}` : null,
-      brand.role ? `Rolle: ${brand.role}` : null,
+      pf.title,
+      ...extra.filter((e) => e.value).map((e) => `${e.x.label}: ${e.value}`),
       ``,
-      message ? `Ziel: ${message}` : `Ziel: (nicht angegeben)`,
-    ].filter((l) => l !== null).join("\n");
+      `${pf.goal} ${message || "(nicht angegeben)"}`,
+    ].join("\n");
   } else if (message.length < 10) redirect(`/kontakt?error=message${keep}`);
 
   const h = await headers();
@@ -61,7 +60,7 @@ export async function contactAction(form: FormData) {
     `— Einfach auf diese Mail antworten, die Antwort geht an ${email}.`,
   ].join("\n");
   try {
-    await sendMail(CONTACT_TO, isBrand ? `Brand-Anfrage: ${brand.brand}` : `Kontaktformular: ${name || email}`, body, { replyTo: email });
+    await sendMail(CONTACT_TO, pf ? `${topic === "brand" ? "Brand-Anfrage" : "Spot-Anfrage"}: ${extra[0]?.value || email}` : `Kontaktformular: ${name || email}`, body, { replyTo: email });
   } catch (e) {
     console.error("contact mail failed", e);
     redirect(`/kontakt?error=send${keep}`);
