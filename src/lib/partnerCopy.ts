@@ -137,7 +137,7 @@ const de = {
     faq: [
       { q: "Was kostet eine Brand Challenge?", a: "Im Pilot gibt es keine Kampagnengebühr. Kosten entstehen nur, wenn ein Kunde deinen Voucher in deinem Shop einlöst." },
       { q: "Wie wird der Voucher-Wert festgelegt?", a: "Nach deinem Ø Warenkorb, deiner Marge und deinem Ziel-ROAS. Beispiel: Ein Ziel-ROAS von 4 entspricht einem Voucher-Wert von 25 %." },
-      { q: "Ist das nicht einfach ein Rabatt?", a: "Nein. Den Voucher bekommt nur, wer 6 Wochen lang aktiv deine Challenge gemacht hat. Er ist Marketing Spend für eine Conversion, kein Discount für alle." },
+      { q: "Ist das nicht einfach ein Rabatt?", a: "Nein. Der Voucher steht am Ende eines Full Funnels: Leute entdecken deine Challenge, treten bewusst bei und sind dann 6 Wochen lang mit deiner Marke unterwegs, an mindestens 3 Spots. Den Voucher bekommt nur diese geschlossene Gruppe, die bis zum Schluss dabei war. Kein Rabatt, den du breit streust, sondern Marketing Spend für Leute, die deine Marke schon kennen." },
       { q: "Wer macht bei den Challenges mit?", a: "Sportliche Leute aus Studios und Run Clubs in deiner Stadt, die aktiv deiner Challenge beitreten. Also opted-in statt nur gescrollt." },
       { q: "Kann ich die Challenge auf meine Zielgruppe zuschneiden?", a: "Ja. Jede Brand hat ihre eigene Challenge, mit Sportarten und Mindestanzahlen, die zu deiner Zielgruppe passen." },
       { q: "Was messt ihr, was messe ich?", a: "Wir messen den Funnel von Impressions über Beitritte bis zu den Finishern und teilen Audience Insights. Die Einlösungen siehst du über deinen Code im eigenen Shop." },
@@ -300,7 +300,7 @@ const en: PartnerCopy = {
     faq: [
       { q: "What does a brand challenge cost?", a: "There's no campaign fee in the pilot. You only pay when a customer redeems your voucher in your shop." },
       { q: "How is the voucher value set?", a: "Based on your average order value, margin and target ROAS. Example: a target ROAS of 4 equals a 25% voucher." },
-      { q: "Isn't this just a discount?", a: "No. Only people who actively completed your challenge over 6 weeks get the voucher. It's marketing spend for a conversion, not a discount for everyone." },
+      { q: "Isn't this just a discount?", a: "No. The voucher sits at the end of a full funnel: people discover your challenge, choose to join and then spend 6 weeks with your brand across at least 3 spots. Only this closed group, the ones who stayed until the end, gets the voucher. Not a discount sprayed at everyone, but marketing spend on people who already know your brand." },
       { q: "Who takes part in the challenges?", a: "Active people from studios and run clubs in your city who actively join your challenge. Opted-in, not just scrolled past." },
       { q: "Can I tailor the challenge to my target group?", a: "Yes. Every brand has its own challenge, with disciplines and minimums that fit your target group." },
       { q: "What do you measure, what do I measure?", a: "We measure the funnel from impressions to joins to finishers and share audience insights. You see redemptions through your code in your own shop." },
