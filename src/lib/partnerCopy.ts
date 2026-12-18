@@ -44,7 +44,7 @@ const de = {
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdient nur, wenn Leute wirklich zu dir kommen" },
       { a: "Je weniger Check-Ins, desto besser für Aggregatoren", b: "Je mehr Besuche, desto besser für alle" },
       { a: "Aggregatoren haben keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
-      { a: "Bedienen sich an deiner Marge", b: "Hilft dir, Brand Activations im Studio zu gewinnen" },
+      { a: "Bedienen sich an deiner Marge", b: "Kostenlos für dich und hilft dir, Brand Activations im Studio zu gewinnen" },
       { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
     ],
     steps: [
@@ -207,7 +207,7 @@ const en: PartnerCopy = {
       { a: "Earn on memberships, even when nobody trains", b: "Earns only when people actually come to you" },
       { a: "Fewer check-ins are better for aggregators", b: "More visits are better for everyone" },
       { a: "Aggregators have no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
-      { a: "Take a cut of your margin", b: "Helps you win brand activations at your studio" },
+      { a: "Take a cut of your margin", b: "Free for you, and helps you win brand activations at your studio" },
       { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
     ],
     steps: [
