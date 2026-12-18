@@ -86,7 +86,7 @@ const de = {
     funnelKicker: "Der Funnel",
     funnelTitle: "Von der Impression bis zur Conversion, alles in einer App.",
     funnel: [
-      { k: "Impressions", t: "Entdecken", d: "Nutzer entdecken deine Brand Challenge in der App und auf Schildern in Studios und Run Clubs." },
+      { k: "Impressions", t: "Entdecken", d: "Nutzer entdecken deine Brand Challenge in der App und auf Schildern in Studios und Run Clubs. In deinem Brand-Profil lernen sie deine Story und Produkte kennen." },
       { k: "Engagement", t: "Beitreten und mitmachen", d: "Sie treten deiner Challenge bei und sammeln 6 Stempel an mindestens 3 Spots, 6 Wochen lang mit deiner Marke im Kopf." },
       { k: "Conversion", t: "Voucher einlösen", d: "Wer fertig ist, bekommt deinen Voucher und löst ihn in deinem Shop ein." },
     ],
@@ -220,7 +220,7 @@ const en: PartnerCopy = {
     funnelKicker: "The funnel",
     funnelTitle: "From impression to conversion, all in one app.",
     funnel: [
-      { k: "Impressions", t: "Discover", d: "People discover your brand challenge in the app and on signs in studios and run clubs." },
+      { k: "Impressions", t: "Discover", d: "People discover your brand challenge in the app and on signs in studios and run clubs. Your brand profile tells them your story and products." },
       { k: "Engagement", t: "Join and take part", d: "They join your challenge and collect 6 stamps at 3+ spots, with your brand in mind for 6 weeks." },
       { k: "Conversion", t: "Redeem the voucher", d: "Finishers get your voucher and redeem it in your shop." },
     ],
