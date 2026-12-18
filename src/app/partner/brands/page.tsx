@@ -1,7 +1,7 @@
 import { getT } from "@/lib/i18n";
 import { partnerCopy } from "@/lib/partnerCopy";
 import { partnerLogos } from "@/lib/partnerData";
-import { Benefits, Check, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Timeline } from "@/components/PartnerBlocks";
+import { Benefits, Check, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Timeline } from "@/components/PartnerBlocks";
 import { RoasCalculator } from "@/components/RoasCalculator";
 
 export const metadata = { title: "Für Brands" };
@@ -57,18 +57,7 @@ export default async function BrandPartnerPage() {
 
       <section>
         <SectionTitle title={b.compareTitle} />
-        <div className="overflow-hidden rounded-2xl border border-neutral-200">
-          <div className="grid grid-cols-2 text-xs font-bold tracking-wider uppercase">
-            <p className="bg-neutral-100 p-3 text-neutral-500">{b.compareA}</p>
-            <p className="bg-burgundy p-3 text-white">{b.compareB}</p>
-          </div>
-          {b.compare.map((r) => (
-            <div key={r.a} className="grid grid-cols-2 border-t border-neutral-200 text-sm">
-              <p className="p-3 text-neutral-500">{r.a}</p>
-              <p className="flex gap-2 bg-sky-light p-3 font-semibold"><Check className="text-burgundy" />{r.b}</p>
-            </div>
-          ))}
-        </div>
+        <CompareTable a={b.compareA} b={b.compareB} rows={b.compare} />
       </section>
 
       <section>

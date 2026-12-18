@@ -159,3 +159,29 @@ export function FinalCta({ title, note, href, cta }: { title: string; note: stri
     </section>
   );
 }
+
+export function CompareTable({ a, b, rows }: { a: string; b: string; rows: { a: string; b: string }[] }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-neutral-200">
+      <div className="grid grid-cols-2 text-xs font-bold tracking-wider uppercase">
+        <p className="bg-neutral-100 p-3 text-neutral-500">{a}</p>
+        <p className="bg-burgundy p-3 text-white">{b}</p>
+      </div>
+      {rows.map((r) => (
+        <div key={r.a} className="grid grid-cols-2 border-t border-neutral-200 text-sm">
+          <p className="flex gap-2 p-3 text-neutral-500"><Cross />{r.a}</p>
+          <p className="flex gap-2 bg-sky-light p-3 font-semibold"><Check className="text-burgundy" />{r.b}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Cross() {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" width="20" height="20" className="shrink-0 text-neutral-400">
+      <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.18" />
+      <path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}

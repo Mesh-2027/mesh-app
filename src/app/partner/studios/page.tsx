@@ -1,7 +1,7 @@
 import { getT } from "@/lib/i18n";
 import { partnerCopy } from "@/lib/partnerCopy";
 import { partnerLogos } from "@/lib/partnerData";
-import { Benefits, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Steps, Timeline } from "@/components/PartnerBlocks";
+import { Benefits, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Steps, Timeline } from "@/components/PartnerBlocks";
 
 export const metadata = { title: "Für Studios & Run Clubs" };
 
@@ -27,6 +27,11 @@ export default async function StudioPartnerPage() {
       </section>
 
       <LogoRow brands={brands} studios={studios} brandsLabel={p.onBoardBrands} spotsLabel={p.onBoardSpots} />
+
+      <section>
+        <SectionTitle kicker={s.vsKicker} title={<>{s.vsTitleA}<span className="text-burgundy">{s.vsTitleB}</span></>} />
+        <CompareTable a={s.vsA} b={s.vsB} rows={s.vs} />
+      </section>
 
       <section id="how" className="scroll-mt-20">
         <SectionTitle kicker={s.solutionKicker} title={<>{s.solutionTitle}<span className="text-burgundy">{s.solutionHl}</span></>} />
