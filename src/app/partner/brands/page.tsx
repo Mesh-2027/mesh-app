@@ -6,8 +6,9 @@ import { RoasCalculator } from "@/components/RoasCalculator";
 
 export const metadata = { title: "Für Brands" };
 
-// Funnel bar widths: a narrowing funnel from impressions to conversion.
-const FUNNEL_W = ["100%", "78%", "56%"];
+// Funnel band heights narrow from impressions to conversion; colours match the funnel steps.
+const FUNNEL_H = ["6rem", "4.75rem", "3.5rem"];
+const FUNNEL_BG = ["#8a9cf3", "var(--color-burgundy)", "var(--cta)"];
 
 // What brands get from the Circuit: Patrick's full-funnel framing (impressions -> engagement -> conversion)
 // and the voucher as marketing spend sized to the brand's target ROAS (content from the brand one-pager).
@@ -35,15 +36,30 @@ export default async function BrandPartnerPage() {
 
       <section id="how" className="scroll-mt-20">
         <SectionTitle kicker={b.funnelKicker} title={b.funnelTitle} />
-        <ol className="space-y-3">
+        {/* Horizontal funnel: bands narrow from impressions to conversion. */}
+        <div className="flex items-center gap-1.5">
           {b.funnel.map((f, i) => (
-            <li key={f.k} className="flex flex-col items-center">
-              <div className="flex w-full flex-col items-center gap-1 rounded-2xl px-5 py-4 text-center text-white sm:py-5"
-                style={{ width: FUNNEL_W[i], minWidth: "16rem", background: i === 2 ? "var(--cta)" : i === 1 ? "var(--color-burgundy)" : "#8a9cf3" }}>
-                <span className="text-xs font-bold tracking-[0.18em] uppercase opacity-90">{i + 1} · {f.k}</span>
-                <span className="text-xl font-extrabold">{f.t}</span>
+            <div key={f.k} className="flex flex-1 flex-col items-center justify-center rounded-2xl px-2 text-center text-white"
+              style={{ height: FUNNEL_H[i], background: FUNNEL_BG[i] }}>
+              <span className="text-[10px] font-bold tracking-[0.08em] whitespace-nowrap uppercase opacity-90 sm:text-xs sm:tracking-[0.14em]"><span className="hidden sm:inline">{i + 1} · </span>{f.k}</span>
+              <span className="mt-0.5 hidden text-lg font-extrabold sm:block">{f.t}</span>
+            </div>
+          ))}
+        </div>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+          {b.funnel.map((f, i) => (
+            <li key={f.k} className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white">
+              <div className="flex h-56 items-center justify-center bg-sky-light p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/partner/funnel${i + 1}.webp`} alt="" className="max-h-full w-auto max-w-full rounded-2xl object-contain shadow-sm" />
               </div>
-              <p className="mt-2 max-w-md px-2 text-center text-sm text-neutral-600">{f.d}</p>
+              <div className="p-5">
+                <div className="sm:hidden">
+                  <p className="text-xs font-bold tracking-[0.14em] uppercase" style={{ color: FUNNEL_BG[i] }}>{i + 1} · {f.k}</p>
+                  <p className="mt-1 mb-1 text-lg font-extrabold">{f.t}</p>
+                </div>
+                <p className="text-sm text-neutral-600">{f.d}</p>
+              </div>
             </li>
           ))}
         </ol>
