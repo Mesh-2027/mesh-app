@@ -3,7 +3,7 @@ import { partnerCopy } from "@/lib/partnerCopy";
 import { partnerLogos } from "@/lib/partnerData";
 import { Benefits, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Steps, Timeline } from "@/components/PartnerBlocks";
 
-export const metadata = { title: "Für Studios & Run Clubs – The Munich Circuit" };
+export const metadata = { title: "Für Studios & Run Clubs" };
 
 // What studios and run clubs get from the Circuit (content from Patrick's studio one-pager).
 export default async function StudioPartnerPage() {

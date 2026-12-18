@@ -4,7 +4,7 @@ import { partnerLogos } from "@/lib/partnerData";
 import { Benefits, Check, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Timeline } from "@/components/PartnerBlocks";
 import { RoasCalculator } from "@/components/RoasCalculator";
 
-export const metadata = { title: "Für Brands – The Munich Circuit" };
+export const metadata = { title: "Für Brands" };
 
 // Funnel bar widths: a narrowing funnel from impressions to conversion.
 const FUNNEL_W = ["100%", "78%", "56%"];
