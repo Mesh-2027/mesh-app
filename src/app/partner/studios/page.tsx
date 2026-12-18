@@ -1,7 +1,7 @@
 import { getT } from "@/lib/i18n";
 import { partnerCopy } from "@/lib/partnerCopy";
 import { partnerLogos } from "@/lib/partnerData";
-import { Benefits, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Steps, Timeline } from "@/components/PartnerBlocks";
+import { Benefits, Faq, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Steps, Timeline } from "@/components/PartnerBlocks";
 
 export const metadata = { title: "Für Studios & Run Clubs" };
 
@@ -47,6 +47,8 @@ export default async function StudioPartnerPage() {
         <Deal giveLabel={p.youGive} give={s.give} costLabel={p.yourCost} fee={p.fee} costNote={s.costNote} />
         <Timeline items={[...p.timeline, s.timelineEnd]} />
       </section>
+
+      <Faq title={p.faqTitle} items={s.faq} />
 
       <FinalCta title={s.finalTitle} note={p.contactNote} href={contact} cta={p.cta} />
     </div>

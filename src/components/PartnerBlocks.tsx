@@ -185,3 +185,22 @@ function Cross() {
     </svg>
   );
 }
+
+export function Faq({ title, items }: { title: string; items: { q: string; a: string }[] }) {
+  return (
+    <section>
+      <SectionTitle title={title} />
+      <div className="divide-y divide-neutral-200 overflow-hidden rounded-3xl border border-neutral-200 bg-white">
+        {items.map((f) => (
+          <details key={f.q} className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold [&::-webkit-details-marker]:hidden">
+              <span>{f.q}</span>
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-light text-lg leading-none text-burgundy transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p className="px-5 pb-5 text-neutral-600">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

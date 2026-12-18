@@ -1,7 +1,7 @@
 import { getT } from "@/lib/i18n";
 import { partnerCopy } from "@/lib/partnerCopy";
 import { partnerLogos } from "@/lib/partnerData";
-import { Benefits, Check, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Timeline } from "@/components/PartnerBlocks";
+import { Benefits, Faq, Check, CompareTable, CtaButtons, Deal, FinalCta, LogoRow, Problems, SectionTitle, Timeline } from "@/components/PartnerBlocks";
 import { RoasCalculator } from "@/components/RoasCalculator";
 
 export const metadata = { title: "Für Brands" };
@@ -69,6 +69,8 @@ export default async function BrandPartnerPage() {
         <Deal giveLabel={p.youGive} give={b.give} costLabel={p.yourCost} fee={p.fee} costNote={b.costNote} />
         <Timeline items={[...p.timeline, b.timelineEnd]} />
       </section>
+
+      <Faq title={p.faqTitle} items={b.faq} />
 
       <FinalCta title={b.finalTitle} note={p.contactNote} href={contact} cta={p.cta} />
     </div>
