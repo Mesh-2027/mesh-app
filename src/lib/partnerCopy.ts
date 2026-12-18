@@ -42,7 +42,7 @@ const de = {
     vs: [
       { a: "Verdienen an Mitgliedsbeiträgen, auch wenn niemand trainiert", b: "Verdienen nur, wenn Leute wirklich zu dir kommen" },
       { a: "Je weniger Besuche, desto besser für die Plattform", b: "Je mehr Besuche, desto besser für alle" },
-      { a: "Die App hat keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Challenges führen Leute gezielt zu neuen Studios" },
+      { a: "Die App hat keinen Anreiz, neue Studios leicht entdecken zu lassen", b: "Einfache Discovery: Leute finden Studios passend zu ihrem Ziel" },
       { a: "Gäste bleiben anonym", b: "Insights-Report: wer deine Gäste sind und was sie lieben" },
     ],
     steps: [
@@ -159,7 +159,7 @@ const en: PartnerCopy = {
     vs: [
       { a: "Earn on memberships, even when nobody trains", b: "Earn only when people actually come to you" },
       { a: "Fewer visits are better for the platform", b: "More visits are better for everyone" },
-      { a: "The app has no incentive to make new studios easy to discover", b: "Easy discovery: challenges lead people straight to new studios" },
+      { a: "The app has no incentive to make new studios easy to discover", b: "Easy discovery: people find studios that fit their goal" },
       { a: "Guests stay anonymous", b: "Insights report: who your guests are and what they love" },
     ],
     steps: [
