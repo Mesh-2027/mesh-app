@@ -17,28 +17,28 @@ export function SignupForm({ t, next }: { t: T; next: string }) {
       <input type="hidden" name="next" value={next} />
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="label" htmlFor="first_name">{t.firstName}</label>
+          <label className="label" htmlFor="first_name">{t.firstName} *</label>
           <input className="input" id="first_name" name="first_name" autoComplete="given-name" defaultValue={v.first_name} required />
         </div>
         <div>
-          <label className="label" htmlFor="last_name">{t.lastName}</label>
+          <label className="label" htmlFor="last_name">{t.lastName} *</label>
           <input className="input" id="last_name" name="last_name" autoComplete="family-name" defaultValue={v.last_name} required />
         </div>
       </div>
       <div>
-        <label className="label" htmlFor="email">{t.email}</label>
+        <label className="label" htmlFor="email">{t.email} *</label>
         <input className="input" id="email" name="email" type="email" autoComplete="email" defaultValue={v.email} required />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="label" htmlFor="age_range">{t.ageRange} <span className="font-normal text-neutral-500">(optional)</span></label>
+          <label className="label" htmlFor="age_range">{t.ageRange}</label>
           <select className="input" id="age_range" name="age_range" defaultValue={v.age_range || ""}>
             <option value="">{t.choose}</option>
             {Object.entries(t.ages).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </select>
         </div>
         <div>
-          <label className="label" htmlFor="gender">{t.gender} <span className="font-normal text-neutral-500">(optional)</span></label>
+          <label className="label" htmlFor="gender">{t.gender}</label>
           <select className="input" id="gender" name="gender" defaultValue={v.gender || ""}>
             <option value="">{t.choose}</option>
             {Object.entries(t.genders).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
