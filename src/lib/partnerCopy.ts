@@ -54,10 +54,10 @@ const de = {
   },
   brands: {
     kicker: "Für Brands",
-    titleA: "Ein ",
-    titleB: "messbarer Full Funnel",
-    titleC: " in Studios und Run Clubs.",
-    lead: "Die App lässt Nutzer Brand Challenges entdecken, einer Challenge beitreten und schließlich über deinen Voucher konvertieren. Keine one-off Aktivierung an einem Spot, sondern messbares Engagement über verschiedene Spots hinweg.",
+    titleA: "",
+    titleB: "Skalierbares Community Marketing",
+    titleC: ".",
+    lead: "Ein messbarer Full Funnel in Studios und Run Clubs: Die App lässt Nutzer Brand Challenges entdecken, einer Challenge beitreten und schließlich über deinen Voucher konvertieren. Keine one-off Aktivierung an einem Spot, sondern messbares Engagement über verschiedene Spots hinweg.",
     badge: "Im Pilot: Kosten nur, wenn ein Kunde konvertiert",
     problems: [
       { t: "…wird digitales Marketing immer teurer.", d: "Gleiches Meta-Budget, jedes Quartal weniger Neukunden." },
@@ -160,10 +160,10 @@ const en: PartnerCopy = {
   },
   brands: {
     kicker: "For brands",
-    titleA: "A ",
-    titleB: "measurable full funnel",
-    titleC: " in studios and run clubs.",
-    lead: "The app lets people discover brand challenges, join one and finally convert through your voucher. Not a one-off activation at one spot, but measurable engagement across many spots.",
+    titleA: "",
+    titleB: "Scalable community marketing",
+    titleC: ".",
+    lead: "A measurable full funnel in studios and run clubs: the app lets people discover brand challenges, join one and finally convert through your voucher. Not a one-off activation at one spot, but measurable engagement across many spots.",
     badge: "In the pilot: you only pay when a customer converts",
     problems: [
       { t: "…digital marketing keeps getting pricier.", d: "Same Meta budget, fewer new customers every quarter." },
