@@ -31,9 +31,11 @@ export function StampCard({
         <Req ok={progress.stamps >= progress.required}>
           {Math.min(progress.stamps, progress.required)}/{progress.required} {labels.stamps}
         </Req>
-        <Req ok={progress.spots >= progress.minSpots}>
-          {Math.min(progress.spots, progress.minSpots)}/{progress.minSpots} {labels.spots}
-        </Req>
+        {progress.minSpots > 1 && (
+          <Req ok={progress.spots >= progress.minSpots}>
+            {Math.min(progress.spots, progress.minSpots)}/{progress.minSpots} {labels.spots}
+          </Req>
+        )}
         {progress.disciplines.map((d) => (
           <Req key={d.tag} ok={d.have >= d.need}>
             {Math.min(d.have, d.need)}/{d.need} {labels.disc[d.tag] || d.tag}

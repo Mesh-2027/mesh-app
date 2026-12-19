@@ -54,7 +54,7 @@ create table if not exists challenges (
   description_de text not null default '',
   description_en text not null default '',
   stamps_required int not null default 6,
-  min_spots int not null default 3,
+  min_spots int not null default 1,
   discipline_minimums jsonb not null default '{}'::jsonb,
   voucher_code text not null default '',
   voucher_text_de text not null default '',

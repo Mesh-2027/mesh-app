@@ -23,7 +23,7 @@ export default async function MePage() {
     required: p.required,
     complete: !!e.completed_at,
     reqs: [
-      { label: `${Math.min(p.spots, p.minSpots)}/${p.minSpots} Spots`, ok: p.spots >= p.minSpots },
+      ...(p.minSpots > 1 ? [{ label: `${Math.min(p.spots, p.minSpots)}/${p.minSpots} Spots`, ok: p.spots >= p.minSpots }] : []),
       ...p.disciplines.map((d) => ({ label: `${Math.min(d.have, d.need)}/${d.need} ${t.disc[d.tag] || d.tag}`, ok: d.have >= d.need })),
     ],
   }));

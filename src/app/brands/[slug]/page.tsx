@@ -121,7 +121,7 @@ export default async function BrandProfile({ params, searchParams }: PageProps<"
                     <div key={c.id} className="rounded-3xl bg-burgundy p-5 text-white">
                       <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-70">{t.brand.challenge}</p>
                       <p className="slab mt-1 text-lg font-bold">{loc(c, "title", lang)}</p>
-                      <p className="mt-1 text-sm opacity-85">{fill(t.brand.rulesShort, { n: String(c.stamps_required), s: String(c.min_spots) })}</p>
+                      <p className="mt-1 text-sm opacity-85">{fill(c.min_spots > 1 ? t.brand.rulesShort : t.brand.rulesShortNoSpots, { n: String(c.stamps_required), s: String(c.min_spots) })}</p>
                       <Link href={`/challenges/${c.slug}`} className="mt-4 block rounded-xl bg-white py-3 text-center font-extrabold text-burgundy">
                         {mine ? t.brand.toCard : reward ? `${t.brand.join} · ${reward}` : t.brand.join} <Arrow />
                       </Link>

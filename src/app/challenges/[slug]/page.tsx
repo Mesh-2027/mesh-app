@@ -76,7 +76,7 @@ export default async function ChallengePage({ params }: PageProps<"/challenges/[
         <h2 className="mb-3 font-bold">{t.me.rulesTitle}</h2>
         <ul className="space-y-2 text-sm">
           <li>✓ {fill(t.me.ruleStamps, { n: String(c.stamps_required) })}</li>
-          <li>✓ {fill(t.me.ruleSpots, { n: String(c.min_spots) })}</li>
+          {c.min_spots > 1 && <li>✓ {fill(t.me.ruleSpots, { n: String(c.min_spots) })}</li>}
           {Object.entries(c.discipline_minimums || {}).map(([d, n]) => (
             <li key={d}>✓ {fill(t.me.ruleDisc, { n: String(n), d: t.disc[d] || d })}</li>
           ))}

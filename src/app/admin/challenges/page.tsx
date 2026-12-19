@@ -54,7 +54,7 @@ export default async function ChallengesAdmin({ searchParams }: PageProps<"/admi
                 </p>
                 <p className="text-sm text-neutral-600">{c.brand_name}</p>
                 <p className="mt-1 text-xs">
-                  {c.stamps_required} stamps · ≥{c.min_spots} spots{mins.length ? ` · ${mins.join(" · ")}` : ""}
+                  {c.stamps_required} stamps{c.min_spots > 1 ? ` · ≥${c.min_spots} spots` : ""}{mins.length ? ` · ${mins.join(" · ")}` : ""}
                 </p>
                 <p className="mt-1 text-xs text-neutral-600">
                   Shared code: <code>{c.voucher_code || "–"}</code>
