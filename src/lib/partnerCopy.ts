@@ -49,7 +49,7 @@ const de = {
     ],
     steps: [
       { t: "Schild mit QR-Code an den Empfang", d: "Wir schicken dir ein Schild für Empfang oder Treffpunkt. Kein Setup, keine Anbindung an dein Buchungssystem." },
-      { t: "Gäste scannen und sammeln Stempel", d: "6 Check-ins an mindestens 3 verschiedenen Spots: Über die ganze Challenge kommen immer wieder neue Leute, nicht nur an einem Aktionstag." },
+      { t: "Gäste scannen und sammeln Stempel", d: "6 Check-ins in verschiedenen Spots: Über die ganze Challenge kommen immer wieder neue Leute, nicht nur an einem Aktionstag." },
       { t: "Marken belohnen sie", d: "Wer die Challenge schafft, bekommt den Gutschein der Marke. Bezahlt von der Marke, nicht von dir." },
     ],
     benefits: [
@@ -63,7 +63,7 @@ const de = {
     costNote: "Keine Gebühr, keine Provision. Gäste zahlen wie gewohnt oder kommen über Wellpass, USC, etc.",
     timelineEnd: { t: "Am Ende", d: "Dein Insights-Report" },
     faq: [
-      { q: "Wie funktionieren die Challenges?", a: "Marken starten eigene Challenges in der App. Wer mitmacht, sammelt 6 Stempel an mindestens 3 verschiedenen Spots, per QR-Code am Empfang. Wer die Challenge schafft, bekommt den Gutschein der Marke." },
+      { q: "Wie funktionieren die Challenges?", a: "Marken starten eigene Challenges in der App. Wer mitmacht, sammelt 6 Stempel per QR-Code am Empfang. Wer die Challenge schafft, bekommt den Gutschein der Marke." },
       { q: "Was kostet mich das?", a: "Nichts. Keine Gebühr, keine Provision. Die Gutscheine für deine Gäste bezahlen die Marken." },
       { q: "Was muss ich einrichten?", a: "Nichts Technisches. Ein kleines Schild mit QR-Code am Empfang oder Treffpunkt reicht, keine Anbindung an dein Buchungssystem. Gäste checken wie gewohnt ein und zahlen wie gewohnt, auch über Wellpass, USC & Co., und scannen zusätzlich den QR-Code für ihren Stempel." },
       { q: "Verliere ich Mitglieder an andere Studios?", a: "Nein. Die Challenges bringen Abwechslung in die Routine und ersetzen kein Studio. Deine Mitglieder sammeln auch bei dir Stempel und werden von den Marken belohnt." },
@@ -101,7 +101,7 @@ const de = {
     funnelTitle: "Von der Impression bis zur Conversion, alles in einer App.",
     funnel: [
       { k: "Impressions", t: "Entdecken", d: "Nutzer entdecken deine Brand Challenge in der App und auf Schildern in Studios und Run Clubs. In deinem Brand-Profil lernen sie deine Story und Produkte kennen." },
-      { k: "Engagement", t: "Beitreten und mitmachen", d: "Sie treten deiner Challenge bei und sammeln 6 Stempel an mindestens 3 Spots, die ganze Challenge über mit deiner Marke im Kopf." },
+      { k: "Engagement", t: "Beitreten und mitmachen", d: "Sie treten deiner Challenge bei und sammeln 6 Stempel, die ganze Challenge über mit deiner Marke im Kopf." },
       { k: "Conversion", t: "Voucher einlösen", d: "Wer fertig ist, bekommt deinen Voucher und löst ihn in deinem Shop ein." },
     ],
     funnelNote: "Damit wird das Ganze zu einem messbaren Full Funnel: Du siehst, wie viele deine Challenge gesehen, ihr beigetreten und sie geschafft haben.",
@@ -212,7 +212,7 @@ const en: PartnerCopy = {
     ],
     steps: [
       { t: "A QR sign at your front desk", d: "We send you a sign for your reception or meeting point. No setup, no link to your booking system." },
-      { t: "Guests scan and collect stamps", d: "6 check-ins at 3+ different spots: new people keep coming throughout the challenge, not just on one event day." },
+      { t: "Guests scan and collect stamps", d: "6 check-ins at different spots: new people keep coming throughout the challenge, not just on one event day." },
       { t: "Brands reward them", d: "Whoever finishes the challenge gets the brand's voucher. Paid by the brand, not by you." },
     ],
     benefits: [
@@ -226,7 +226,7 @@ const en: PartnerCopy = {
     costNote: "No fee, no commission. Guests pay as usual or come via Wellpass, USC, etc.",
     timelineEnd: { t: "At the end", d: "Your insights report" },
     faq: [
-      { q: "How do the challenges work?", a: "Brands launch their own challenges in the app. Participants collect 6 stamps at 3+ different spots by scanning the QR code at reception. Whoever finishes gets the brand's voucher." },
+      { q: "How do the challenges work?", a: "Brands launch their own challenges in the app. Participants collect 6 stamps by scanning the QR code at reception. Whoever finishes gets the brand's voucher." },
       { q: "What does it cost me?", a: "Nothing. No fee, no commission. Brands pay for your guests' vouchers." },
       { q: "What do I need to set up?", a: "Nothing technical. A small sign with a QR code at your reception or meeting point is enough, no link to your booking system. Guests check in and pay as usual, also via Wellpass, USC & co., and simply scan the QR code for their stamp." },
       { q: "Will I lose members to other studios?", a: "No. Challenges add variety to people's routine, they don't replace a studio. Your members collect stamps with you too and get rewarded by brands." },
@@ -264,7 +264,7 @@ const en: PartnerCopy = {
     funnelTitle: "From impression to conversion, all in one app.",
     funnel: [
       { k: "Impressions", t: "Discover", d: "People discover your brand challenge in the app and on signs in studios and run clubs. Your brand profile tells them your story and products." },
-      { k: "Engagement", t: "Join and take part", d: "They join your challenge and collect 6 stamps at 3+ spots, with your brand in mind throughout the challenge." },
+      { k: "Engagement", t: "Join and take part", d: "They join your challenge and collect 6 stamps, with your brand in mind throughout the challenge." },
       { k: "Conversion", t: "Redeem the voucher", d: "Finishers get your voucher and redeem it in your shop." },
     ],
     funnelNote: "That makes it a measurable full funnel: you see how many people saw your challenge, joined it and finished it.",
