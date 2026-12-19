@@ -25,7 +25,7 @@ const de = {
     titleA: "Stell dir vor, Marken bezahlen Leute dafür, ",
     titleB: "dein Studio",
     titleC: " oder deinen Run Club zu besuchen.",
-    lead: "Consumer Brands wie Drinks, Snacks oder Sportswear sponsern 6-wöchige Challenges und belohnen Leute mit einem Gutschein fürs Ausprobieren neuer Studios und Run Clubs. Du bekommst neue Gesichter, deine Mitglieder Belohnungen, und dich kostet es nichts.",
+    lead: "Consumer Brands wie Drinks, Snacks oder Sportswear sponsern Challenges und belohnen Leute mit einem Gutschein für den Check-in in Studios und Run Clubs. Du bekommst neue Gesichter, deine Mitglieder Belohnungen, und dich kostet es nichts.",
     badge: "€0 Gebühr · keine Provision",
     problems: [
       { t: "…zahlst du neue Gesichter selbst.", d: "Ads, Flyer, Social Media, etc. kosten Zeit und fressen Marge." },
@@ -188,7 +188,7 @@ const en: PartnerCopy = {
     titleA: "Imagine brands paying people to visit ",
     titleB: "your studio",
     titleC: " or run club.",
-    lead: "Consumer brands like drinks, snacks or sportswear sponsor challenges and reward people with a voucher for trying new studios and run clubs. You get new faces, your members get rewards, and it costs you nothing.",
+    lead: "Consumer brands like drinks, snacks or sportswear sponsor challenges and reward people with a voucher for checking in at studios and run clubs. You get new faces, your members get rewards, and it costs you nothing.",
     badge: "€0 fee · no commission",
     problems: [
       { t: "…you pay for new faces yourself.", d: "Ads, flyers, social media, etc. cost time and eat your margin." },
