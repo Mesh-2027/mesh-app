@@ -101,7 +101,7 @@ const de = {
     funnelTitle: "Von der Impression bis zur Conversion, alles in einer App.",
     funnel: [
       { k: "Impressions", t: "Entdecken", d: "Nutzer entdecken deine Brand Challenge in der App und auf Schildern in Studios und Run Clubs. In deinem Brand-Profil lernen sie deine Story und Produkte kennen." },
-      { k: "Engagement", t: "Beitreten und mitmachen", d: "Sie treten deiner Challenge bei und sammeln 6 Stempel, die ganze Challenge über mit deiner Marke im Kopf." },
+      { k: "Engagement", t: "Beitreten und mitmachen", d: "Sie treten deiner Challenge bei und sammeln 6 Stempel an Spots, die zu deiner Challenge passen, mit deiner Marke im Kopf." },
       { k: "Conversion", t: "Voucher einlösen", d: "Wer fertig ist, bekommt deinen Voucher und löst ihn in deinem Shop ein." },
     ],
     funnelNote: "Damit wird das Ganze zu einem messbaren Full Funnel: Du siehst, wie viele deine Challenge gesehen, ihr beigetreten und sie geschafft haben.",
@@ -264,7 +264,7 @@ const en: PartnerCopy = {
     funnelTitle: "From impression to conversion, all in one app.",
     funnel: [
       { k: "Impressions", t: "Discover", d: "People discover your brand challenge in the app and on signs in studios and run clubs. Your brand profile tells them your story and products." },
-      { k: "Engagement", t: "Join and take part", d: "They join your challenge and collect 6 stamps, with your brand in mind throughout the challenge." },
+      { k: "Engagement", t: "Join and take part", d: "They join your challenge and collect 6 stamps at spots that fit your challenge, with your brand in mind." },
       { k: "Conversion", t: "Redeem the voucher", d: "Finishers get your voucher and redeem it in your shop." },
     ],
     funnelNote: "That makes it a measurable full funnel: you see how many people saw your challenge, joined it and finished it.",
