@@ -218,7 +218,7 @@ export async function saveChallenge(form: FormData) {
   const vals = [
     brandId, title, s(form, "title_en"), s(form, "description_de"), s(form, "description_en"),
     Math.max(1, parseInt(s(form, "stamps_required") || "6", 10)),
-    Math.max(1, parseInt(s(form, "min_spots") || "3", 10)),
+    Math.max(1, parseInt(s(form, "min_spots") || "1", 10)),
     JSON.stringify(mins), s(form, "voucher_code"), s(form, "voucher_text_de"), s(form, "voucher_text_en"),
     extUrl(s(form, "shop_url")), form.get("active") === "on",
   ];

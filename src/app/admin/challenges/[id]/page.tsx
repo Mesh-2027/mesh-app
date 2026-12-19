@@ -39,7 +39,7 @@ export default async function ChallengeEdit({ params, searchParams }: PageProps<
           <legend className="px-1 font-bold">Rules</legend>
           <div className="grid grid-cols-2 gap-4">
             <div><label className="label">Stamps needed</label><input className="input" type="number" min={1} name="stamps_required" defaultValue={c?.stamps_required ?? 6} /></div>
-            <div><label className="label">Min. different spots</label><input className="input" type="number" min={1} name="min_spots" defaultValue={c?.min_spots ?? 3} /></div>
+            <div><label className="label">Min. different spots (1 = no rule)</label><input className="input" type="number" min={1} name="min_spots" defaultValue={c?.min_spots ?? 1} /></div>
           </div>
           <div>
             <p className="label">Discipline minimums (leave 0 for none)</p>
